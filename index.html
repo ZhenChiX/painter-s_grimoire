@@ -10,8 +10,8 @@
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
 <link rel="stylesheet" href="style.css?v=4">
-<script defer src="deck.js?v=4"></script>
-<script defer src="translations.js?v=4"></script>
+<script defer src="deck.js?v=5"></script>
+<script defer src="translations.js?v=5"></script>
 <script defer src="regional.js"></script>
 <script defer src="app.js?v=4"></script>
 </head>
@@ -75,7 +75,7 @@
    <select id="subject" data-label="filter" aria-label="Filter by subject">
     <option value="" data-text="subjects">All subjects</option><option value="Characters" data-text="Characters">Characters</option><option value="Creatures" data-text="Creatures">Creatures</option><option value="Terrain" data-text="Terrain">Terrain</option><option value="Objects" data-text="Objects">Objects</option><option value="Vehicles" data-text="Vehicles">Vehicles</option>
    </select>
-   <select id="theory" data-label="theory" aria-label="Color theory"><option value="" data-text="allTheories">All color theories</option></select>
+   <select id="theory" data-label="theory" aria-label="Color &amp; light"><option value="" data-text="allTheories">All color studies</option></select>
    </div>
    <label class="search" data-icon="search"><input type="search" data-label="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
    <button id="sort" class="action" data-icon="move">Arrange</button>
@@ -95,14 +95,14 @@
  <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
  <h2 id="info-title" data-text="guide">Using the deck</h2>
  <h3 data-text="drawHelp">Draw a palette</h3>
- <p data-text="drawGuide">Pick any card in the fan or shuffle to draw one of 80 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <p data-text="drawGuide">Pick a card or shuffle to draw one of 80 illustrated schemes. Cards appear once per deck. The circular arrow resets draw history.</p>
  <h3 data-text="paintHelp">Paint with five bottles</h3>
- <p data-text="paintGuide">Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
+ <p data-text="paintGuide">Pick one brand for all five paints. A color name like “ivory” refers to the nearest swatch on that card. Tap a swatch for its hex code or a name for the product page. Some Citadel links go to retailers.</p>
  <a id="tutorials" href="https://paint.warhammer.com/" target="_blank" rel="noopener noreferrer" data-text="tutorials" data-icon="external">Warhammer painting guides</a>
  <h3 data-text="collectionHelp">Build your collection</h3>
- <p data-text="collectionGuide">Search by card, paint, code or harmony. Use the heart to save a favorite. Choose Arrange to reorder your collection. Your order, favorites and draw progress stay in this browser.</p>
- <p data-text="fallback" class="language-note"></p>
- <small data-text="credit">Artwork is AI-generated. Swatches represent the target palette. Alternative paints are visual estimates and can vary in opacity and finish. Test mixes on a primed surface before painting your miniature.</small>
+ <p data-text="collectionGuide">Search by card, paint, code or harmony. Tap the heart to save a card. Arrange changes the order. This browser stores your preferences and progress.</p>
+ <p data-text="fallback" class="language-note">Some names and links are in English. Check the paint range, name and product code before buying.</p>
+ <small data-text="credit">The illustrations are AI-generated. The red–yellow–blue wheel is a guide to arranging hues. It cannot predict a paint mix. Value means how light or dark a color looks. Chroma describes how far it looks from a gray of the same value. Test a swatch on your primer and let it dry before judging it.</small>
  <a id="download" class="action" href="painters-grimoire.zip" download hidden data-text="download">Download the offline deck</a>
 </dialog>
 <div id="toast" role="status"></div>

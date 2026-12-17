@@ -36,3 +36,15 @@ Add the same card number to each edition in `translations.js` with a title, scen
 The matches are approximate. Swatches stay fixed as you change brands so you can see the target. Primer, lighting, coverage and finish affect the actual paint. Test a small patch before painting an army.
 
 The illustrations are original AI-generated images. This independent project is unaffiliated with the paint manufacturers. Cinzel, EB Garamond and DM Sans are bundled under the SIL Open Font Licenses in `fonts/`.
+
+## Color and light references
+
+Each card picks one relationship to study. A traditional red–yellow–blue wheel gives painters a shared vocabulary for arranging hues. Which pigments neutralize one another depends on the paints. Try the proposed placement at the size of your miniature and check it from across the table.
+
+For **The Old Mill** (09), the red roof and green moss differ strongly in hue. Their screen swatches have almost the same estimated lightness, about 54 and 55 on the CIELAB L* scale. If the roof disappears into the moss in a grayscale photo, try a narrow shadow beneath the eaves. Return to color to judge the effect. These estimates use the deck’s sRGB hex values with a D65 white point. Actual dried paint, the illustration and a phone photo can each give different results.
+
+- David Briggs explains [value](https://www.huevaluechroma.com/013.php), [chroma and saturation](https://www.huevaluechroma.com/015.php) and [how surrounding colors affect appearance](https://www.huevaluechroma.com/035.php). Compare areas of similar value when judging differences in chroma.
+- His accounts of the [traditional color wheel](https://www.huevaluechroma.com/072.php) and [mixing complements](https://www.huevaluechroma.com/075.php) explain why a pair chosen for visual contrast can give an unexpected mixture.
+- [Golden Artist Colors](https://goldenartistcolors.com/justpaint/defining-warm-and-cool-colors-its-all-relative) discusses warmth and coolness in relation to neighboring colors. The [National Gallery](https://www.nationalgallery.org.uk/paintings/glossary/aerial-perspective) describes how distance affects the appearance of a landscape.
+- For a painted glow, [Light Miniatures](https://www.lightminiatures.com/tutorial-object-source-lighting-osl-and-other-lighting-effects/) shows how to trace light from the source, check for obstructions and control the brightness of the illuminated surfaces.
+- For polished metal, compare [specular and diffuse reflection](https://www.huevaluechroma.com/021.php) with The Army Painter’s demonstrations of [steel](https://thearmypainter.com/blogs/explore/the-army-painter-academy-masterclass-non-metallic-steel) and [gold](https://thearmypainter.com/blogs/explore/the-army-painter-academy-masterclass-non-metallic-gold). Watch how the shape of each highlight changes as the surface turns.

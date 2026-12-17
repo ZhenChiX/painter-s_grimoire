@@ -1458,7 +1458,7 @@ const cards = [
         "Lantern"
       ]
     ],
-    "tip": "Mix both blues in equal parts for lit armor. Add a little ivory to line the edges. Glaze orange over a bone base inside the lantern.",
+    "tip": "Start with the armor blue. Add the stone blue until the planes separate. Underpaint the lantern with the cloak color, then glaze orange around a pale center.",
     "subject": "Characters"
   },
   {
@@ -1490,7 +1490,7 @@ const cards = [
         "Sun"
       ]
     ],
-    "tip": "Stipple the lion with bone over a dark base. Layer red into orange on the raised folds and paint the sun over a bone undercoat.",
+    "tip": "Darken orange with a little black for the lion’s base, then stipple on the stone color. Edge the red folds with orange. Underpaint the yellow sun in pale stone.",
     "subject": "Objects"
   },
   {
@@ -1499,7 +1499,7 @@ const cards = [
     "title": "Mossbound",
     "scene": "An ancient guardian in a fern grove",
     "harmony": "Green value scale",
-    "reason": "Keep the hue mostly green and vary the lightness. Dark branches behind pale leaves give the canopy depth. Group the light leaves in clusters so the canopy reads as one volume.",
+    "reason": "Group the greens into shadow, half-light and sun. A few connected patches of pale leaves describe the canopy better at arm’s length than an outline on every leaf.",
     "paints": [
       [
         "3049",
@@ -1531,7 +1531,7 @@ const cards = [
     "title": "Frostveil",
     "scene": "A shieldmaiden at a glacial rift",
     "harmony": "Cool analogous",
-    "reason": "Close neighbors from blue to cyan hold the ice together. Pale fur separates the figure from the glacier. Soft shadows suit fur, sharp transitions suggest fractured ice.",
+    "reason": "Blue and cyan link the ice to the armor. Break the pale fur into small tufts and give the ice long, sharp facets so the two textures stay distinct.",
     "paints": [
       [
         "3014",
@@ -1586,7 +1586,7 @@ const cards = [
         "Scarf"
       ]
     ],
-    "tip": "Drybrush the lighter sand color over raised scales. Keep the scarf fully saturated against the dusty ochres.",
+    "tip": "Wipe most of the sand color off the brush before skimming the raised scales. Keep the turquoise clean. Darken the collar behind it if the scarf blends into the dunes.",
     "subject": "Characters"
   },
   {
@@ -1595,7 +1595,7 @@ const cards = [
     "title": "Royal Decree",
     "scene": "A court astrologer at the observatory",
     "harmony": "Complementary",
-    "reason": "Yellow and violet sit opposite each other. Use yellow sparingly so each brass detail catches the eye. Against pale silk the same yellow looks quieter than against violet.",
+    "reason": "Yellow and violet are a traditional pairing. The yellow trim is close in value to the pale silk, so place its finest lines against the darker robe.",
     "paints": [
       [
         "3129",
@@ -1650,7 +1650,7 @@ const cards = [
         "Sash"
       ]
     ],
-    "tip": "Wash the bone with a thin tan and brown mix. Leave the face pale and run a ribbon of red through the surrounding neutrals.",
+    "tip": "Run a thin tan and dark brown mix into the sockets. Wick away pools with a clean damp brush. Leave a strip of pale bone beside the sash.",
     "subject": "Characters"
   },
   {
@@ -1659,7 +1659,7 @@ const cards = [
     "title": "Autumn Watch",
     "scene": "A falcon landing among autumn leaves",
     "harmony": "Warm analogous",
-    "reason": "Orange, rust and ochre are close neighbors. Keep the warm leaves darker than the falcon so its wings read from a distance. Squint to check that the bird still separates from the leaves.",
+    "reason": "Rust and orange unite the leaves. The wing needs a larger value gap than the gaps between individual leaves. Squint at the miniature to check the silhouette.",
     "paints": [
       [
         "3080",
@@ -1691,7 +1691,7 @@ const cards = [
     "title": "The Old Mill",
     "scene": "A timber watermill over a little stream",
     "harmony": "Complementary",
-    "reason": "Red and green are complementary. Dull the green riverbank to let the warmer red roof stand out. If roof and bank merge in greyscale, deepen the eaves.",
+    "reason": "The red roof and green moss differ in hue but are close in value. Check a grayscale photo. A dark line under the eaves can restore a lost edge.",
     "paints": [
       [
         "3075",
@@ -1723,7 +1723,7 @@ const cards = [
     "title": "Sunken Kingdom",
     "scene": "A coral shrine at the edge of the tide",
     "harmony": "Warm–cool contrast",
-    "reason": "Red-orange coral stands out against blue-green water. Keep the foam pale and quiet. A thin teal glaze pushes distant coral below the surface.",
+    "reason": "Warm coral stands out in blue-green water. A thin veil of the water color over distant branches softens that contrast and suggests depth.",
     "paints": [
       [
         "3037",
@@ -1755,7 +1755,7 @@ const cards = [
     "title": "Ash and Ember",
     "scene": "A skull-shaped iron furnace pouring slag",
     "harmony": "Value contrast",
-    "reason": "The furnace reads as hot because its pale core sits against near-black iron. Save the highest contrast for the vents. Reflected glow must stay dimmer than its source.",
+    "reason": "The pale vent reads as the source if nearby iron stays darker. Compare two similar plates. The one facing the fire should catch more light.",
     "paints": [
       [
         "3002",
@@ -1786,8 +1786,8 @@ const cards = [
     "genre": "Grimdark",
     "title": "The Plague Garden",
     "scene": "A masked medic in a fungal greenhouse",
-    "harmony": "Complementary",
-    "reason": "Violet and yellow-green sit near opposite sides of the painter’s wheel. One small vial can hold its own against a whole field of spores. Grey the nearest spores to intensify the violet by comparison.",
+    "harmony": "Value contrast",
+    "reason": "The violet vial and olive suit are close in value. Put a pale mushroom cap behind the vial or add a narrow glint to separate its edge.",
     "paints": [
       [
         "3068",
@@ -1819,7 +1819,7 @@ const cards = [
     "title": "Iron Battalion",
     "scene": "A siege tank on a ruined street",
     "harmony": "Muted analogous",
-    "reason": "Olive and khaki share a yellow undertone. A dark track line separates the hull from equally dusty terrain. Let dust soften the lower outline while the turret stays crisp.",
+    "reason": "The olive and green patches break up the hull. Let a common dust color cross their boundaries low down so the camouflage still reads above the tracks.",
     "paints": [
       [
         "3070",
@@ -1874,7 +1874,7 @@ const cards = [
         "Reflections"
       ]
     ],
-    "tip": "Mix orange into brown for copper. Pool dark teal around bolts and stipple mint into the deepest seams.",
+    "tip": "Mix orange into brown for copper. Line the bolt recesses in dark teal. Stipple the lighter patina just outside them, leaving a dark contact shadow.",
     "subject": "Objects"
   },
   {
@@ -1883,7 +1883,7 @@ const cards = [
     "title": "Ghostlight",
     "scene": "A spectral signal over a relay station",
     "harmony": "Cool analogous",
-    "reason": "The sky and signal share neighboring blue and green hues. Make each ring lighter toward the center to suggest a glow. Widen the dim outer rings for a gradual falloff.",
+    "reason": "The rings are the light source here. Keep a narrow mint rim and let the halo fade into the blue sky on both sides of each ring.",
     "paints": [
       [
         "3031",
@@ -1899,14 +1899,14 @@ const cards = [
       ],
       [
         "3046",
-        "Signal"
+        "Halo"
       ],
       [
         "3048",
-        "Halo"
+        "Ring light"
       ]
     ],
-    "tip": "Layer thin bands of teal across the dark sky. Narrow each pass toward the brightest mint edge.",
+    "tip": "Lay in a broad blue-green band. Add a narrower, lighter band inside it, then trace the luminous rim with the lightest mint.",
     "subject": "Terrain"
   },
   {
@@ -1938,7 +1938,7 @@ const cards = [
         "Edge light"
       ]
     ],
-    "tip": "Lay in yellow before masking the diagonal stripes. Sponge brown chips along corners and underline them in pale yellow.",
+    "tip": "Let the yellow cure before masking. Sponge a few brown chips on exposed corners. With light from above, pick out the lower lip of each chip in pale yellow.",
     "subject": "Objects"
   },
   {
@@ -1946,8 +1946,8 @@ const cards = [
     "genre": "Grimdark",
     "title": "Porcelain Dawn",
     "scene": "A porcelain envoy in a shattered cloister",
-    "harmony": "Split-complementary",
-    "reason": "Blue-violet and red-violet flank yellow’s opposite on a traditional wheel. Their muted shadows leave room for bright yellow trim. Keep the two shadow hues close in value to preserve the white silhouette.",
+    "harmony": "Value contrast",
+    "reason": "The gold trim is almost as light as the ceramic. The fine line stands out where it crosses the dark plum undersuit or the navy shadows.",
     "paints": [
       [
         "3011",
@@ -1979,7 +1979,7 @@ const cards = [
     "title": "Midnight Protocol",
     "scene": "A courier leaping between spires",
     "harmony": "Cool analogous",
-    "reason": "Violet, blue and cyan sit next to one another. The visor becomes the focal point when it is the only bright surface. Merge the darkest plates to simplify the silhouette.",
+    "reason": "The visor and nearby reflections share a blue-green hue. A dark gap below the slit separates the brighter source from its weaker reflection.",
     "paints": [
       [
         "3001",
@@ -2011,7 +2011,7 @@ const cards = [
     "title": "Signal Red",
     "scene": "A red-suited breacher cutting through a hull",
     "harmony": "Triadic",
-    "reason": "Red, yellow and blue form a traditional triad. Let red cover the armor and reserve small patches of blue and yellow for details. Give yellow the smallest area because it has the highest value.",
+    "reason": "Red, blue and yellow form a traditional triad. The red plates and blue lens are close in value. A small pale reflection keeps the lens legible beside the yellow sparks.",
     "paints": [
       [
         "3118",
@@ -2043,7 +2043,7 @@ const cards = [
     "title": "The Violet Engine",
     "scene": "A mechanical cathedral crossing the valley",
     "harmony": "Triadic",
-    "reason": "Violet, green and orange form a secondary triad. Separate the two small accents against a broad field of violet. Unequal accent sizes give the eye a clear starting point.",
+    "reason": "Violet, green and orange form a traditional triad. Green glass is close in value to violet enamel. Frame it with the dark mechanism so the two colors stay distinct.",
     "paints": [
       [
         "3129",
@@ -2075,8 +2075,8 @@ const cards = [
     "genre": "Fantasy",
     "subject": "Creatures",
     "scene": "A green dragon coils around a heap of coins",
-    "harmony": "Analogous",
-    "reason": "Yellow and green sit close on the wheel. Separate the dragon from the treasure by keeping the scales darker than the coins. Break the gold into small glints so it reads as many coins.",
+    "harmony": "Value contrast",
+    "reason": "The green ridges and ochre coins are close in value. Where the coins meet the darkest scales, a few yellow glints can pick out individual rims.",
     "tip": "Base the scales in deep green, then stroke the upper edges in brighter green. Tap yellow over ochre coins and dot the eye.",
     "paints": [
       [
@@ -2108,7 +2108,7 @@ const cards = [
     "subject": "Terrain",
     "scene": "A clifftop lighthouse under a coral sky",
     "harmony": "Warm–cool contrast",
-    "reason": "Cold blue cliffs make the warm sky advance. A white stripe divides the two temperatures at the lighthouse. Tint the sunward edge peach to bring the sky onto the tower.",
+    "reason": "The peach sky and blue cliffs set up a temperature contrast. The white tower nearly disappears against the sky, so give its shaded side a cool half-tone.",
     "tip": "Glaze the blue over navy waves and drybrush the crests white. Mix rose into the red for the clouds and leave the roof vivid.",
     "paints": [
       [
@@ -2139,8 +2139,8 @@ const cards = [
     "genre": "Fantasy",
     "subject": "Characters",
     "scene": "An elven merchant with a white peacock",
-    "harmony": "Complementary",
-    "reason": "Green-blue gems stand out against a field of red-purple silk. Pale feathers give the eye somewhere quiet to rest. Tiny hard reflections distinguish gems from the soft sheen of silk.",
+    "harmony": "Warm–cool contrast",
+    "reason": "The teal stones contrast with the wine-red cloth. Keep highlights broad and soft on velvet, small and sharp on polished gems.",
     "tip": "Build the velvet from wine through magenta. Highlight with a little rose. Paint the jewelry teal and add a single ivory glint.",
     "paints": [
       [
@@ -2173,7 +2173,7 @@ const cards = [
     "scene": "A levitating grimoire fed by a stream of blue ink",
     "harmony": "Cool analogous",
     "reason": "Violet, blue and cyan flow into one another. The lightest blue marks the center of the spell. Fade the outer strokes into the page to imply scattered light.",
-    "tip": "Use navy in the spine and violet on the cover. Thin aqua over the pale blue spell, preserving a fine line of light through its center.",
+    "tip": "The pale pages can outshine the spell. Shade them near the binding with thinned navy. Mix page color into the pale blue core and glaze aqua around it.",
     "paints": [
       [
         "3129",
@@ -2204,7 +2204,7 @@ const cards = [
     "subject": "Creatures",
     "scene": "A fishing village rides a giant crab",
     "harmony": "Warm–cool contrast",
-    "reason": "An orange shell reads clearly against cool turquoise water. Warm neutrals tie the village to the creature. Cool the underside of the shell with a trace of the water color.",
+    "reason": "A warm shell separates from turquoise water. A narrow band of reflected turquoise along its lower edge can connect the two without dulling the whole shell.",
     "tip": "Shade the shell with orange mixed with a touch of dark brown. Stipple sand on top and use tiny ivory dots for spray.",
     "paints": [
       [
@@ -2236,7 +2236,7 @@ const cards = [
     "subject": "Creatures",
     "scene": "A white spirit stag beneath the moon",
     "harmony": "Tonal blue",
-    "reason": "A narrow blue range makes lightness the main contrast. Save white for the highest points against the sky. A blue midtone between navy and snow keeps the shaded forms round.",
+    "reason": "A pale flank can merge with the rocks in grayscale. Let a band of mid-blue turn under the belly and save the sharpest whites for the antlers against navy.",
     "tip": "Thin pale blue over the flank. Pull fine white lines along the antlers and leave the far legs blue so they recede.",
     "paints": [
       [
@@ -2269,7 +2269,7 @@ const cards = [
     "scene": "A dwarf rolls a barrel out of a warm cellar",
     "harmony": "Warm analogous",
     "reason": "Reds and yellow-browns share warmth. Make the wood lighter than the beard and darker than the barrel hoops. Wider, softer lights suggest wood beside polished bands.",
-    "tip": "Drag narrow brown streaks down each stave. Mix the sand tone with ivory and dot the hoop rivets for a brass effect.",
+    "tip": "Draw broken grain along the staves. On each hoop, place one short ivory reflection beside a dark brown band. Align these flashes across the barrel.",
     "paints": [
       [
         "3109",
@@ -2300,8 +2300,8 @@ const cards = [
     "subject": "Characters",
     "scene": "A masked runner leaps over snowy rooftops",
     "harmony": "Neutral with accent",
-    "reason": "A single red accent against greys pulls the eye along the scarf. Black against snow keeps the pose legible. Carry the red into shadow with grey to keep the fold continuous.",
-    "tip": "Block in the silhouette with black. Highlight the raised folds in charcoal. Give the scarf a pale base before covering it with red.",
+    "reason": "The scarf and sun share red. Keep the disc flat and vary the scarf from dark red to bright folds, so the moving fabric gets the sharper accents.",
+    "tip": "Block in the figure with black and pick out folds in charcoal. Paint the scarf red over a pale base. Add a little black to red for the deepest creases.",
     "paints": [
       [
         "3001",
@@ -2321,7 +2321,7 @@ const cards = [
       ],
       [
         "3118",
-        "Scarf"
+        "Scarf and sun"
       ]
     ]
   },
@@ -2331,8 +2331,8 @@ const cards = [
     "genre": "Fantasy",
     "subject": "Terrain",
     "scene": "A violet vortex in a mossy stone gateway",
-    "harmony": "Complementary",
-    "reason": "Yellow-green and violet sit opposite each other. Keep the sharpest changes between the foliage and the opening. Reducing contrast outward frames the passage like a vignette.",
+    "harmony": "Value contrast",
+    "reason": "Lime leaves and violet stone make a strong hue contrast. Dark moss is closer in value to the violet. Use that quieter pairing away from the opening.",
     "tip": "Drybrush stone over dark cracks. Stipple two greens around the outside. Mix a little stone into violet for the inner spiral.",
     "paints": [
       [
@@ -2364,7 +2364,7 @@ const cards = [
     "subject": "Creatures",
     "scene": "A phoenix bursts out of a volcanic crater",
     "harmony": "Warm analogous",
-    "reason": "Red through orange to yellow forms a continuous hot range. Black rock makes the bright central shape more intense. Broad red areas let tiny yellow marks read as hotter sparks.",
+    "reason": "Red, orange and yellow form a warm progression. Keep the yellow connected at the core, then split it into smaller strokes as the flames branch.",
     "tip": "Start at yellow and layer outward through orange into red. Darken the feather tips with burgundy and keep the crust nearly black.",
     "paints": [
       [
@@ -2396,7 +2396,7 @@ const cards = [
     "subject": "Vehicles",
     "scene": "A cathedral ship drifting above the clouds",
     "harmony": "Neutral with accent",
-    "reason": "Cool greys give the hull mass. Isolated red lights show its scale against a pale sky. Tighten the spacing of repeated lights toward the stern to suggest distance.",
+    "reason": "The red engines and grey hull have similar values. Put a dark socket around each light. If the ship recedes in perspective, tighten the spacing of distant lights.",
     "tip": "Wash the underside with dark blue. Drybrush the long edges in grey. Base the engine lights in ivory before applying red.",
     "paints": [
       [
@@ -2429,7 +2429,7 @@ const cards = [
     "scene": "An alien queen among glowing eggs",
     "harmony": "Value contrast",
     "reason": "A dark carapace surrounds small, bright yellow-green marks. This concentrates attention at the eyes. Dark gaps between spots preserve each point of light.",
-    "tip": "Edge the shell in charcoal. Feather green toward the eye sockets, add lime and finish with a pale yellow point.",
+    "tip": "Edge the plates in charcoal. Underpaint the eyes pale yellow, glaze lime around them, then restore a pinpoint of yellow. Keep black between the eyes.",
     "paints": [
       [
         "3001",
@@ -2460,7 +2460,7 @@ const cards = [
     "subject": "Characters",
     "scene": "A polar scout in a ruined observatory",
     "harmony": "Complementary",
-    "reason": "Pale blue ice makes orange lenses look warmer. A dark mask preserves the contrast even at tabletop distance. Repeat a weaker orange on the rim to suggest a reflection.",
+    "reason": "Blue and orange separate the goggles from the ice by hue. The navy mask gives the lenses a dark surround, so they still read in grayscale.",
     "tip": "Start the cloak in pale blue and bring the raised fabric to white. Mix orange with white for a tiny reflection on each lens.",
     "paints": [
       [
@@ -2493,7 +2493,7 @@ const cards = [
     "scene": "A rusting suspension bridge in ochre smog",
     "harmony": "Warm analogous",
     "reason": "Red-brown rust and yellow haze make a warm gradient. A dark foreground adds depth to a flat skyline. Mix more haze into each successive span to compress distant values.",
-    "tip": "Sponge the rust over charcoal girders. Add sandy highlights to the far arches and keep the nearest chains dark.",
+    "tip": "Sponge rust over charcoal. For each span farther back, work more of the smog color into both shadow and light. Keep the near chains crisp.",
     "paints": [
       [
         "3109",
@@ -2524,8 +2524,8 @@ const cards = [
     "subject": "Objects",
     "scene": "A brass prosthetic hand lifting a violet crystal",
     "harmony": "Complementary",
-    "reason": "Yellow brass frames a small violet stone. Sharp pale highlights suggest reflective metal without a metallic paint. Reverse the light and dark bands where a curved surface turns.",
-    "tip": "Paint alternating strips of brown and ochre on each finger. Add fine yellow edges. Leave the joints black around the purple gem.",
+    "reason": "Violet sets off the yellow brass. The illusion of polished metal depends on the placement of sharp reflections. Follow the curve of each knuckle from one viewing angle.",
+    "tip": "Lay a narrow pale yellow stroke beside the darkest brown on a knuckle. Widen or shift the stroke as each finger turns. Leave the joints black.",
     "paints": [
       [
         "3075",
@@ -2556,7 +2556,7 @@ const cards = [
     "subject": "Vehicles",
     "scene": "A turquoise racer skims a desert canyon",
     "harmony": "Warm–cool contrast",
-    "reason": "A cool turquoise silhouette separates the racer from warm sand. A red stripe reinforces the direction of motion. Soften its trailing edge to carry the color into the dust.",
+    "reason": "Aqua and sand are nearly equal in value. Let a strip of dark teal show under the fairing to separate the racer from the ground at tabletop distance.",
     "tip": "Layer aqua over dark teal. Paint the stripe red, chip the leading edge with ivory and dust the lower panels with sand.",
     "paints": [
       [
@@ -2589,7 +2589,7 @@ const cards = [
     "scene": "A fractured android head sinking into red water",
     "harmony": "Neutral with accent",
     "reason": "Muted grey stone contrasts with red water. Keeping the cables black separates the marble from both. A narrow red reflection anchors the chin to the waterline.",
-    "tip": "Glaze thin grey veins across ivory. Pool burgundy under the chin and use short horizontal red strokes to suggest ripples.",
+    "tip": "Draw a few branching grey veins on ivory. Soften part of each vein with a thin ivory glaze. Break the red reflection into horizontal strokes below the chin.",
     "paints": [
       [
         "3011",
@@ -2620,7 +2620,7 @@ const cards = [
     "subject": "Vehicles",
     "scene": "A salvage drone floating through orbital wreckage",
     "harmony": "Warm–cool contrast",
-    "reason": "Yellow plating reads brightly against a dark blue background. A blue lens echoes the sky at a much higher value. Surround the lens with navy to keep its pale glint distinct from yellow.",
+    "reason": "Yellow plating stands out against navy by both temperature and value. A blue lens can merge with the grey arms in grayscale. Give it a dark rim and one light catch.",
     "tip": "Keep navy in the recesses. Sponge grey on the edges of the yellow panels. Mix light grey with blue for a narrow lens reflection.",
     "paints": [
       [
@@ -2653,7 +2653,7 @@ const cards = [
     "scene": "A masked priest swings a smoking censer",
     "harmony": "Green value scale",
     "reason": "Muted olive and deep green keep the robes quiet. A brighter yellow-green at the flame makes it feel luminous. Reflect a duller green on folds facing the flame.",
-    "tip": "Shade the bone mask with a thin olive glaze. Work smoky green onto the robe folds facing the candles and dot lime at the wicks.",
+    "tip": "Keep the mask in olive shadow. Paint lime flames and add a tiny core of lime mixed with the mask color. Glaze a weaker green onto folds facing the flame.",
     "paints": [
       [
         "3001",
@@ -2673,7 +2673,7 @@ const cards = [
       ],
       [
         "3058",
-        "Candles"
+        "Flames"
       ]
     ]
   },
@@ -2685,7 +2685,7 @@ const cards = [
     "scene": "A geometric fortress beneath a coral eclipse",
     "harmony": "Warm analogous",
     "reason": "Red-violet, red and orange form a warm sweep. Dark plum cutouts make the lightest peach edges appear brighter. Leave a gap in the rim light wherever a tower blocks the sun.",
-    "tip": "Block buildings in flat plum. Glaze wine on the distant structures. Mix coral and peach for a thin bright ring around the eclipse.",
+    "tip": "Keep the nearest towers plum. Mix peach into the wine red of the distant skyline until it separates in grayscale. Reserve pure peach for the thinnest sunlit rim.",
     "paints": [
       [
         "3133",
@@ -2716,7 +2716,7 @@ const cards = [
     "harmony": "High key",
     "title": "Winged Hare",
     "scene": "Hare among cherry blossoms",
-    "reason": "Whites dominate. A cool lilac sky separates warm feathers from pink petals.",
+    "reason": "High key means most of the scene stays light. Petals and sky nearly match in value. Save the lightest white for the wing crossing both.",
     "tip": "Shade the wing roots peach and leave the top feathers white.",
     "paints": [
       [
@@ -2748,7 +2748,7 @@ const cards = [
     "harmony": "Triadic",
     "title": "Sky Mill",
     "scene": "Windmill on a floating island",
-    "reason": "A wide blue field steadies the red tower. Yellow carries the eye along the sails.",
+    "reason": "The red tower and blue sky almost match in value. Yellow sails cross both, giving the traditional red–yellow–blue triad a clear light shape.",
     "tip": "Use ochre beneath each sail and bright yellow on its leading edge.",
     "paints": [
       [
@@ -2780,8 +2780,8 @@ const cards = [
     "harmony": "Complementary",
     "title": "Shell Archive",
     "scene": "Library in a spiral shell",
-    "reason": "Yellow punctuates the violet spiral. Smaller lights toward the center deepen the curve.",
-    "tip": "Glaze plum beneath each turn and dot the windows pale yellow.",
+    "reason": "Yellow windows punctuate the violet spiral. If you paint the windows smaller toward the center, their repetition can suggest the stairway winding away from you.",
+    "tip": "Keep plum in the recesses. Paint a small yellow window, then place a smaller pale yellow mark inside it. Leave the violet surround visible.",
     "paints": [
       [
         "3133",
@@ -2812,7 +2812,7 @@ const cards = [
     "harmony": "Complementary",
     "title": "Jade Falconer",
     "scene": "Masked hunter with falcon",
-    "reason": "Red gains intensity beside green. The bird needs less area than its handler to draw the eye.",
+    "reason": "The falcon’s red hood stands out against green by hue. Keep the gold trim below the bird quieter so the larger figure shares the focus.",
     "tip": "Keep the hood red and limit mint highlights to the glove and shoulder.",
     "paints": [
       [
@@ -2829,7 +2829,7 @@ const cards = [
       ],
       [
         "3117",
-        "Hood"
+        "Falcon hood"
       ],
       [
         "3084",
@@ -2841,10 +2841,10 @@ const cards = [
     "number": 45,
     "genre": "Fantasy",
     "subject": "Creatures",
-    "harmony": "Achromatic",
+    "harmony": "Grayscale study",
     "title": "Storm Yak",
     "scene": "Yak charging in snow",
-    "reason": "With hue removed, the dark triangular head holds together amid scattered whites.",
+    "reason": "These greys have slight color casts. Treat them as a value study. Keep the head one dark mass and break up the snow around it.",
     "tip": "Block in the fur in charcoal. Flick white snow across it at one angle.",
     "paints": [
       [
@@ -2877,7 +2877,7 @@ const cards = [
     "title": "Twin Koi",
     "scene": "Two circling carp",
     "reason": "Blue and orange compete at full strength. A pale interval keeps the two arcs distinct.",
-    "tip": "Separate the tails with ivory foam and dot white along the current.",
+    "tip": "Leave navy between the two bodies. Where the tails overlap, paint a broken ivory ripple. Add white only at the sharpest crests.",
     "paints": [
       [
         "3019",
@@ -2885,11 +2885,11 @@ const cards = [
       ],
       [
         "3028",
-        "Back"
+        "Blue koi"
       ],
       [
         "3099",
-        "Scales"
+        "Orange koi"
       ],
       [
         "3011",
@@ -2905,10 +2905,10 @@ const cards = [
     "number": 47,
     "genre": "Fantasy",
     "subject": "Objects",
-    "harmony": "Split-complementary",
+    "harmony": "Value contrast",
     "title": "Venom Dirk",
     "scene": "Dagger on velvet",
-    "reason": "Blue-violet and red-violet frame the lime blade. Their shared violet keeps the setting quiet.",
+    "reason": "The lime blade is lighter than both the purple velvet and the pink tassel. Let the tassel echo the velvet’s hue and keep the brightest edge on the blade.",
     "tip": "Glaze plum into the velvet and run pale yellow along one bevel.",
     "paints": [
       [
@@ -2940,8 +2940,8 @@ const cards = [
     "harmony": "Aerial perspective",
     "title": "Dust Caravan",
     "scene": "Riders on a rock bridge",
-    "reason": "Distance narrows the range of values. Even the shadows turn peach in dusty air.",
-    "tip": "Add peach to each farther cliff. Keep the riders sharply brown.",
+    "reason": "In this dust storm, distant lights and shadows both approach the peach of the haze. Depth comes from a smaller value range, even within one warm family.",
+    "tip": "Mix a little more peach into each successive cliff. Save the crispest dark brown silhouettes for the riders.",
     "paints": [
       [
         "3111",
@@ -2972,7 +2972,7 @@ const cards = [
     "harmony": "Complementary",
     "title": "Mushroom Mage",
     "scene": "Mushroom holding a vial",
-    "reason": "A broad orange cap balances the smaller, brighter cyan flask. The cloak echoes the glass in shadow.",
+    "reason": "The red-orange cap covers more area than the cyan flask. A pale glint against the dark cloak gives the smaller shape a stronger local contrast.",
     "tip": "Shade the cap red. Give the vial a single pale yellow glint.",
     "paints": [
       [
@@ -2981,7 +2981,7 @@ const cards = [
       ],
       [
         "3099",
-        "Spots"
+        "Cap rim"
       ],
       [
         "3037",
@@ -3001,11 +3001,11 @@ const cards = [
     "number": 50,
     "genre": "Fantasy",
     "subject": "Objects",
-    "harmony": "Reflected light",
+    "harmony": "Surface reflections",
     "title": "Lion Shield",
     "scene": "Winged golden lion shield",
     "reason": "A sharp change from chocolate to cream suggests polished gold. Ochre carries the local color.",
-    "tip": "Alternate dark and light bands on the mane. Pin white to the brow.",
+    "tip": "Choose the main viewing angle. Follow the brow with a pale yellow band beside dark brown. Narrow the band as the ridge turns away. Add one white glint.",
     "paints": [
       [
         "3073",
@@ -3033,10 +3033,10 @@ const cards = [
     "number": 51,
     "genre": "Fantasy",
     "subject": "Characters",
-    "harmony": "Monochromatic",
+    "harmony": "Cool analogous",
     "title": "Surf Spirit",
     "scene": "Spirit riding a wave",
-    "reason": "In a narrow turquoise range, edge softness separates mist from solid water.",
+    "reason": "The tail leans blue and the depths lean green. The turquoise wave links them. Soften the join at the tail and sharpen the crest to suggest spray.",
     "tip": "Blend the tail into the wave. Break the crest into sharp white flecks.",
     "paints": [
       [
@@ -3065,10 +3065,10 @@ const cards = [
     "number": 52,
     "genre": "Fantasy",
     "subject": "Terrain",
-    "harmony": "Warm–cool contrast",
+    "harmony": "Value contrast",
     "title": "Rose Cottage",
     "scene": "Cottage under roses",
-    "reason": "Warm pink tiles advance over cool vines. The yellow door repeats that warmth at ground level.",
+    "reason": "Pink tiles and teal vines contrast in hue. The mint leaves are as light as the yellow door. Keep some dark foliage around the doorway to frame it.",
     "tip": "Shade overlapping tiles berry red. Pick out mint leaves around the door.",
     "paints": [
       [
@@ -3100,7 +3100,7 @@ const cards = [
     "harmony": "Low key",
     "title": "Ivory Hart",
     "scene": "White stag in red woods",
-    "reason": "Grouped dark reds make a middle value look luminous. The stag can glow without pure white.",
+    "reason": "Low key describes the distribution of values. Let the dark trees fill most of the scene. Against them, the tan coat can look luminous without white.",
     "tip": "Underpaint the coat tan and skim pale yellow over the antlers.",
     "paints": [
       [
@@ -3133,11 +3133,11 @@ const cards = [
     "title": "Swan Galley",
     "scene": "Swan ship under sail",
     "reason": "Blue and violet cool the water beneath the yellow-green sail. Their close values leave the sail dominant.",
-    "tip": "Shade the sail lime and draw yellow along its windward edge.",
+    "tip": "Use navy sparingly in the lime for shaded folds. Bring the ridges back to clean lime. Keep the yellow pennant separate against violet sky.",
     "paints": [
       [
         "3019",
-        "Deck"
+        "Hull"
       ],
       [
         "3129",
@@ -3164,7 +3164,7 @@ const cards = [
     "harmony": "Local light",
     "title": "Forge Master",
     "scene": "Smith forging a sword",
-    "reason": "The blade lights planes facing down. A warm underside reverses the usual daylight pattern.",
+    "reason": "The hot blade lights the underside of the hand. Follow a straight line from blade to knuckle. Where the hammer blocks that line, leave the skin in shadow.",
     "tip": "Glaze orange below the knuckles. Keep pale yellow on the steel.",
     "paints": [
       [
@@ -3197,7 +3197,7 @@ const cards = [
     "title": "Glass Cathedral",
     "scene": "Greenhouse in jungle ruins",
     "reason": "Mist brings distant greens closer in value. A dark frame of foliage makes the glass recede.",
-    "tip": "Mix mint into distant trees and sharpen just the nearest leaves.",
+    "tip": "Mix mist green into the distant trees. Let a few window bars disappear into the haze. Save the darkest green and the sharpest leaf tips for the foreground.",
     "paints": [
       [
         "3049",
@@ -3228,7 +3228,7 @@ const cards = [
     "harmony": "Warm–cool contrast",
     "title": "Moon Clasp",
     "scene": "Crescent brooch on silk",
-    "reason": "A cyan stone is the only cool note on warm silk. The black setting blocks reflected warmth.",
+    "reason": "The cyan stone and tan silk are fairly close in value. A thin black setting gives the gem a dark edge even where it meets a bright fold.",
     "tip": "Build the gem over sand and leave a thin black rim.",
     "paints": [
       [
@@ -3260,7 +3260,7 @@ const cards = [
     "harmony": "Triadic",
     "title": "Ribbon Fool",
     "scene": "Dancing masked jester",
-    "reason": "Orange moves through green and violet in repeated arcs. A near-white mask stops that rhythm.",
+    "reason": "Green and violet are similar in value, so their diamonds can merge at tabletop distance. The lighter orange ribbon keeps the sweep of the pose readable.",
     "tip": "Alternate green and violet diamonds. Carry one orange ribbon to the face.",
     "paints": [
       [
@@ -3293,7 +3293,7 @@ const cards = [
     "title": "Moon Owl",
     "scene": "Owl crossing the moon",
     "reason": "Similar pale values let the wing tips dissolve into sky. A sharper face restores focus.",
-    "tip": "Drybrush white over tan feathers. Trace the facial disc with tan.",
+    "tip": "Drybrush the tan wings lightly with white. Soften a few tips with the sky blue. Leave a clean white facial disc with a fine tan rim.",
     "paints": [
       [
         "3132",
@@ -3321,10 +3321,10 @@ const cards = [
     "number": 60,
     "genre": "Fantasy",
     "subject": "Vehicles",
-    "harmony": "Monochromatic",
+    "harmony": "Tonal reds",
     "title": "Briar Coach",
     "scene": "Stag-drawn carriage",
-    "reason": "Within one red family, a jump in lightness separates the carved trim from flat panels.",
+    "reason": "The wood and wine shadows are both dark. Coral trim separates the carving by value, while a shift toward pink sets the roses apart from the red panels.",
     "tip": "Glaze wine red into seams and catch the rose petals with blush.",
     "paints": [
       [
@@ -3353,10 +3353,10 @@ const cards = [
     "number": 61,
     "genre": "Grimdark",
     "subject": "Vehicles",
-    "harmony": "Saturation contrast",
+    "harmony": "Value contrast",
     "title": "Rosebreaker",
     "scene": "Pink siege tank",
-    "reason": "Pale chips reduce the pink armor’s saturation. The intact lime slit becomes the sharpest color signal.",
+    "reason": "Against violet and pink, the lime visor stands out in hue and value. Keep white chips small and scattered so they do not compete with that continuous strip.",
     "tip": "Stipple white into pink at corners. Keep the visor unbroken.",
     "paints": [
       [
@@ -3389,7 +3389,7 @@ const cards = [
     "title": "Cloud Grid",
     "scene": "Pylons above clouds",
     "reason": "Repeated towers act as a depth gauge. Lighter silhouettes and fewer details imply more air between them.",
-    "tip": "Mix cloud ivory into each successive blue. Omit the far cables.",
+    "tip": "Add ivory to both the tower blue and the sky behind it as you move back. Stop painting cables when they would be thinner than your finest line.",
     "paints": [
       [
         "3019",
@@ -3417,11 +3417,11 @@ const cards = [
     "number": 63,
     "genre": "Grimdark",
     "subject": "Characters",
-    "harmony": "Reflected light",
+    "harmony": "Surface reflections",
     "title": "Rescue Orbit",
     "scene": "Pilot in orange spacesuit",
-    "reason": "Black glass reflects the sky as a hard white band. The same light spreads softly on orange fabric.",
-    "tip": "Curve the stripe around the visor and feather orange over red on the suit.",
+    "reason": "A glossy visor can show a sharp reflection of a bright opening. On matte cloth the form turns through softer halftones. Paint those two kinds of edge differently.",
+    "tip": "Block in the visor with black. Curve a broken white stripe across it, as if reflecting a row of windows. Blend the two oranges over the shoulder.",
     "paints": [
       [
         "3099",
@@ -3449,10 +3449,10 @@ const cards = [
     "number": 64,
     "genre": "Grimdark",
     "subject": "Creatures",
-    "harmony": "Saturation contrast",
+    "harmony": "Chroma contrast",
     "title": "Smog Crawler",
     "scene": "Mechanical centipede in smog",
-    "reason": "Yellow haze pulls brass and olive toward one muted hue. Two red marks escape that compression.",
+    "reason": "The red eyes and olive joints are close in value. The red is stronger in chroma. A pale sliver of fog behind the head helps its shape survive at gaming distance.",
     "tip": "Drybrush pale yellow over the rear segments. Dot red eyes last.",
     "paints": [
       [
@@ -3484,8 +3484,8 @@ const cards = [
     "harmony": "Double complementary",
     "title": "Orbital Dock",
     "scene": "Ship suspended from cranes",
-    "reason": "Blue against amber defines the hull. A smaller red–green pair guides the eye down the cranes.",
-    "tip": "Paint the gantries plum, edge them red and dot green at each joint.",
+    "reason": "Blue against orange defines the hull. Use a smaller red and green pair on the cranes to give the eye a second path to follow.",
+    "tip": "Lay in plum cranes and edge the lit sides with red. Set green lamps into dark joints. Red and green alone can merge when seen from across the table.",
     "paints": [
       [
         "3117",
@@ -3517,7 +3517,7 @@ const cards = [
     "title": "Cube Pilgrim",
     "scene": "Android holding a glowing cube",
     "reason": "The cube lights the fingers more strongly than the distant brow. That falloff locates the source.",
-    "tip": "Reserve white for the core and glaze cyan over the nearest silver planes.",
+    "tip": "First lighten the finger planes facing the cube with pale grey and white. Tint them with thin cyan once dry. If they darken, restore the lights. Keep the core white.",
     "paints": [
       [
         "3019",
@@ -3548,12 +3548,12 @@ const cards = [
     "harmony": "High key",
     "title": "Petal Wreck",
     "scene": "Crashed pink fighter",
-    "reason": "A pale wreck almost vanishes into sand of equal value. A few sage patches recover its outline.",
+    "reason": "The pink hull and peach sand differ only slightly in value. A few darker sage patches can recover the outline without a hard line around the entire wreck.",
     "tip": "Mix ivory into pink and peach. Stipple green along broken seams.",
     "paints": [
       [
         "3144",
-        "Hull"
+        "Fuselage"
       ],
       [
         "3149",
@@ -3580,8 +3580,8 @@ const cards = [
     "harmony": "Split-complementary",
     "title": "Siege Boar",
     "scene": "Armored alien boar",
-    "reason": "Blue and violet flank the complement of yellow-orange. Shared cool shadows bind tusks and plates.",
-    "tip": "Deepen joints with plum. Scumble orange over the ochre snout.",
+    "reason": "Blue and violet sit on either side of blue-violet, opposite yellow-orange on a traditional wheel. The ochre snout links the orange fire to the cooler armor.",
+    "tip": "Deepen the joints with plum. Wipe most of the orange off the brush, then scuff a broken layer over the ochre snout.",
     "paints": [
       [
         "3133",
@@ -3609,11 +3609,11 @@ const cards = [
     "number": 69,
     "genre": "Grimdark",
     "subject": "Vehicles",
-    "harmony": "Saturation contrast",
+    "harmony": "Chroma contrast",
     "title": "Scrap Walker",
     "scene": "Walking excavator",
-    "reason": "Dust lowers chroma across the chassis. One clean orange claw points to the working end.",
-    "tip": "Stipple tan over bone plates and chip the claw only at its teeth.",
+    "reason": "Tan dust and the orange claw are fairly close in value. The cleaner orange attracts attention by chroma. Keep the heaviest dust on the chassis.",
+    "tip": "Stipple tan dust over the pale plates. Use a few dark grey chips to show wear on the teeth of the claw.",
     "paints": [
       [
         "3011",
@@ -3641,11 +3641,11 @@ const cards = [
     "number": 70,
     "genre": "Grimdark",
     "subject": "Objects",
-    "harmony": "Reflected light",
+    "harmony": "Surface reflections",
     "title": "Coral Vat",
     "scene": "Brain coral in a metal vat",
     "reason": "Small white reflections repeat on wet coral. Diffuse teal on rough metal makes the two surfaces feel different.",
-    "tip": "Wash the grooves burgundy. Dot white on upward curves only.",
+    "tip": "Wash the grooves burgundy. Choose a viewing angle and imagine one bright window. Repeat small white reflections on the curves that would mirror it. Leave gaps.",
     "paints": [
       [
         "3107",
@@ -3673,10 +3673,10 @@ const cards = [
     "number": 71,
     "genre": "Grimdark",
     "subject": "Creatures",
-    "harmony": "Saturation contrast",
+    "harmony": "Chroma contrast",
     "title": "Scroll Herald",
     "scene": "Winged automaton with scrolls",
-    "reason": "Warm parchment acts as a muted yellow. A tiny violet lens gains saturation by contrast.",
+    "reason": "The parchment is pale and muted. Against it the violet lens can look more vivid, especially if you keep the surrounding scrolls free of other strong colors.",
     "tip": "Shade scrolls with tan and edge the lens with violet mixed with ivory.",
     "paints": [
       [
@@ -3709,7 +3709,7 @@ const cards = [
     "title": "Moss Sniper",
     "scene": "Camouflaged rifleman",
     "reason": "Overlapping greens break up the outline. A continuous lime line cuts across that camouflage.",
-    "tip": "Stipple sage across armor seams. Pull the sight line in one stroke.",
+    "tip": "Stipple sage across a few armor seams. Leave the darkest green around the sight. On a solid model, paint the lime on the lens rim or weapon housing.",
     "paints": [
       [
         "3049",
@@ -3741,7 +3741,7 @@ const cards = [
     "title": "Furnace Dam",
     "scene": "Molten metal pouring from a dam",
     "reason": "Orange spills onto the nearest violet stone. A cool strip behind each fall makes the hot channel look deeper.",
-    "tip": "Line the channels yellow and glaze adjacent ledges orange.",
+    "tip": "Paint a yellow core inside the orange flow. Lighten a ledge facing the stream before glazing it orange. Leave the underside dark if the ledge blocks the light.",
     "paints": [
       [
         "3129",
@@ -3757,7 +3757,7 @@ const cards = [
       ],
       [
         "3098",
-        "Lava"
+        "Molten iron"
       ],
       [
         "3093",
@@ -3772,8 +3772,8 @@ const cards = [
     "harmony": "Low key",
     "title": "Abyss Bloom",
     "scene": "Glowing abyssal octopus",
-    "reason": "Deep purple nearly merges with black. A few pale spots describe a dome without outlining it.",
-    "tip": "Blend lavender into plum on the crown. Space the ivory dots closer near the edge.",
+    "reason": "A dark sea leaves room for pale markings. As equally spaced spots turn around the dome, their apparent spacing narrows toward the silhouette.",
+    "tip": "Blend lavender into plum over the crown. Place the first few ivory dots near the center, then tighten the spacing as you turn the curve.",
     "paints": [
       [
         "3133",
@@ -3805,7 +3805,7 @@ const cards = [
     "title": "Salt Skimmer",
     "scene": "Hovercraft over turquoise water",
     "reason": "Warm sand on the deck separates it from cool water. A red pennant repeats the warmth at a higher intensity.",
-    "tip": "Shade the hull with teal and drag ivory streaks aft.",
+    "tip": "Tuck a dark teal shadow under the bow. Drag ivory foam back along the hull, breaking the stroke as the wake widens.",
     "paints": [
       [
         "3038",
@@ -3833,10 +3833,10 @@ const cards = [
     "number": 76,
     "genre": "Grimdark",
     "subject": "Characters",
-    "harmony": "Saturation contrast",
+    "harmony": "Chroma contrast",
     "title": "Blue Dispatch",
     "scene": "Officer carrying a flag",
-    "reason": "The scarf and coat can match in value yet separate by chroma. A grey setting makes blue feel purer.",
+    "reason": "The scarf is darker than the tan coat. Check a grayscale photo to see how much closer the gray suit comes to the scarf in value. Switch back to color to compare the intensity of the blue against that gray.",
     "tip": "Mute the coat with grey and keep the raised scarf folds pure blue.",
     "paints": [
       [
@@ -3868,8 +3868,8 @@ const cards = [
     "harmony": "Double complementary",
     "title": "Burning Orbit",
     "scene": "Orbital ring around a planet",
-    "reason": "Red-orange against turquoise defines the main arc. Yellow against purple adds a second, finer rhythm.",
-    "tip": "Lay an orange band over plum. Break the yellow rim at the joints.",
+    "reason": "Red-orange against turquoise defines the main arc. Short yellow marks against the purple shadows repeat the curve at a smaller scale.",
+    "tip": "On the plum base, sketch the brightest sections in yellow. Glaze red-orange over the dry yellow, leaving a thin line exposed. Interrupt it at the joints.",
     "paints": [
       [
         "3098",
@@ -3901,7 +3901,7 @@ const cards = [
     "title": "Iron Reliquary",
     "scene": "Skull chest in ash",
     "reason": "White edges describe steel. The only blue line attracts attention even below the brightest value.",
-    "tip": "Drybrush the relief grey and trace a thin blue seam between black panels.",
+    "tip": "Drybrush the relief grey. Paint a white hairline in the seam, then glaze blue over it. Keep a darker blue fringe and a few white glints on the steel.",
     "paints": [
       [
         "3001",
@@ -3933,7 +3933,7 @@ const cards = [
     "title": "Crystal Miner",
     "scene": "Drilling suit in a crystal cave",
     "reason": "Yellow armor stands out against violet joints. Cooler green reflections tie the suit to the cave.",
-    "tip": "Keep violet in deep gaps. Add mint to edges facing crystals.",
+    "tip": "Leave violet in the joints. On the side nearest a crystal, test a thin mint glaze on one yellow plate. If the whole plate turns green, narrow the reflection.",
     "paints": [
       [
         "3093",
@@ -3965,7 +3965,7 @@ const cards = [
     "title": "Last Anchorage",
     "scene": "Ship graveyard at sunset",
     "reason": "Black wrecks mark the nearest plane. Successive reds approach the sun’s value until the horizon dissolves.",
-    "tip": "Keep the foreground opaque. Glaze peach across the distant ribs.",
+    "tip": "Silhouette the nearest wreck in black. Mix peach into the red for distant ribs and simplify their gaps. Squint to check that the foreground still reads first.",
     "paints": [
       [
         "3001",
