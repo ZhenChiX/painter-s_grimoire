@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08171d">
+<title>Painter’s Grimoire · Miniature Painting Palettes</title>
+<meta name="description" content="Draw a five-paint palette for your next miniature. Eighty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="art/night.webp" as="image">
+<link rel="preload" href="art/back.webp" as="image">
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="deck.js?v=5"></script>
+<script defer src="translations.js?v=6"></script>
+<script defer src="regional.js"></script>
+<script defer src="spotlight.js"></script>
+<script defer src="app.js?v=6"></script>
+</head>
+<body>
+<div class="world"></div>
+<header>
+  <a href="#draw" class="brand"><img src="mark.svg" alt="" width="42" height="46">Painter’s Grimoire</a>
+  <nav data-label="main" aria-label="Main">
+    <a href="#draw" data-icon="deck" data-text="draw">Draw</a>
+    <a href="#collection" data-icon="grid" data-text="collection">Collection</a>
+    <a href="#favorites" data-icon="heart" data-text="favorites">Favorites</a>
+  </nav>
+  <div class="utilities">
+    <label class="language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
+      <b id="languageCode" aria-hidden="true">EN</b>
+      <select id="language" data-label="language" aria-label="Language" title="Language">
+        <option lang="en" value="en">English</option>
+        <option lang="es" value="es">Español</option>
+        <option lang="de" value="de">Deutsch</option>
+        <option lang="fr" value="fr">Français</option>
+        <option lang="ja" value="ja">日本語</option>
+        <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+        <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+      </select>
+    </label>
+    <button id="sound" data-label="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"></button>
+    <span></span>
+    <button id="help" data-icon="help" title="How to use the deck" data-label="guide" aria-label="How to use the deck"></button>
+  </div>
+</header>
+<main>
+<section id="draw">
+ <div class="intro">
+   <h1><span class="ornament"></span><b data-text="heading">Draw a Card</b><span class="ornament"></span></h1>
+   <p data-text="intro">Pick a card to reveal a five-color palette for your miniature.</p>
+ </div>
+ <div id="fan" role="group" data-label="pick" aria-label="Pick a card">
+  <span class="sparkles" aria-hidden="true"></span>
+  <div class="slot far left"><button class="pick" aria-label="Draw card 1 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot near left"><button class="pick" aria-label="Draw card 2 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot top"><button class="pick" aria-label="Draw card 3 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot near right"><button class="pick" aria-label="Draw card 4 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot far right"><button class="pick" aria-label="Draw card 5 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+ </div>
+ <div class="draw-controls">
+  <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
+  <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" data-label="reset" aria-label="Reset deck" data-icon="reset"></button></div>
+ </div>
+</section>
+<section id="library" hidden>
+ <h1 id="heading"></h1>
+ <div class="dock">
+ <div class="tools">
+   <button id="filters" class="action" data-label="filters" title="Filters" aria-expanded="false" aria-controls="facets">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+    <span data-text="filters">Filters</span><b></b>
+   </button>
+   <div id="facets">
+   <div class="categories"><button data-text="All">All</button><button data-text="Fantasy">Fantasy</button><button data-text="Grimdark">Grimdark</button></div>
+   <select id="subject" data-label="filter" aria-label="Filter by subject">
+    <option value="" data-text="subjects">All subjects</option><option value="Characters" data-text="Characters">Characters</option><option value="Creatures" data-text="Creatures">Creatures</option><option value="Terrain" data-text="Terrain">Terrain</option><option value="Objects" data-text="Objects">Objects</option><option value="Vehicles" data-text="Vehicles">Vehicles</option>
+   </select>
+   <select id="theory" data-label="theory" aria-label="Color &amp; light"><option value="" data-text="allTheories">All color studies</option></select>
+   </div>
+   <label class="search" data-icon="search"><input type="search" data-label="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
+   <button id="sort" class="action" data-icon="move">Arrange</button>
+ </div>
+ <div id="reorder" hidden><span data-text="drag">Drag a card or use the arrows to move it.</span><button class="action" id="original" data-text="original">Restore order</button></div>
+ </div>
+ <div id="grid"></div>
+</section>
+</main>
+<dialog id="details" aria-labelledby="card-title"></dialog>
+<dialog id="artwork" data-label="full" aria-label="Full artwork">
+ <button class="close" data-label="close" aria-label="Close artwork" data-icon="x"></button>
+ <div class="viewer"></div>
+</dialog>
+<dialog id="compare" aria-labelledby="compare-title"></dialog>
+<dialog id="info" aria-labelledby="info-title">
+ <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
+ <h2 id="info-title" data-text="guide">Using the deck</h2>
+ <h3 data-text="drawHelp">Draw a palette</h3>
+ <p data-text="drawGuide">Pick a card or shuffle to draw one of 80 illustrated schemes. Cards appear once per deck. The circular arrow resets draw history.</p>
+ <h3 data-text="paintHelp">Paint with five bottles</h3>
+ <p data-text="paintGuide">Pick one brand for all five paints. A color name like “ivory” refers to the nearest swatch on that card. Tap a swatch for its hex code or a name for the product page. Some Citadel links go to retailers.</p>
+ <a id="tutorials" href="https://paint.warhammer.com/" target="_blank" rel="noopener noreferrer" data-text="tutorials" data-icon="external">Warhammer painting guides</a>
+ <h3 data-text="collectionHelp">Build your collection</h3>
+ <p data-text="collectionGuide">Search by card, paint, code or harmony. Tap the heart to save a card. Arrange changes the order. This browser stores your preferences and progress.</p>
+ <p data-text="fallback" class="language-note">Some names and links are in English. Check the paint range, name and product code before buying.</p>
+ <small data-text="credit">The illustrations are AI-generated. The red–yellow–blue wheel is a guide to arranging hues. It cannot predict a paint mix. Value means how light or dark a color looks. Chroma describes how far it looks from a gray of the same value. Test a swatch on your primer and let it dry before judging it.</small>
+ <a id="download" class="action" href="painters-grimoire.zip" download hidden data-text="download">Download the offline deck</a>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to draw a card.</noscript>
+</body>
+</html>
