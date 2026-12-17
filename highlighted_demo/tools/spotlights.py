@@ -247,3 +247,76 @@ emit(poly("87 282 168 174 320 165 276 210 230 239 216 275 263 295 109 299",
 emit(poly("73 247 102 169 144 163 172 213 126 246", "208 252 244 201 306 214 337 277 280 298",
           "311 173 399 83 400 204", "312 400 400 213 400 400"),
      ramp(r-g, 37, 110), .01, 2)
+
+# Subsequent studies use a 200-unit grid and a named feature per region.
+# Select the relevant material first, then pick out local light and hue.
+def study_features():
+    high = np.maximum(np.maximum(r, g), b)
+    low = np.minimum(np.minimum(r, g), b)
+    chroma = high - low
+    neutral = ramp(chroma, 90, 22)
+    hot = ramp(r - b, 4, 55)
+    cold = ramp(b - r, 4, 56)
+    return {
+        'shape': 1,
+        'black': ramp(light, 64, 22),
+        'dark': ramp(light, 110, 42),
+        'mid': ramp(light, 30, 84) * ramp(light, 191, 133),
+        'lit': ramp(light, 76, 165),
+        'pale': ramp(light, 126, 205),
+        'white': ramp(light, 163, 232),
+        'grey': neutral * ramp(light, 41, 103),
+        'warm': hot,
+        'cool': cold,
+        'blue': cold * ramp(b - g, -6, 36),
+        'teal': ramp(g-r, 6, 50) * ramp(b-r, 2, 40),
+        'sea': ramp(g-r, 6, 50) * ramp(b-r, 3, 35) * ramp(light, 117, 50),
+        'aqua': ramp(g-r, 12, 65) * ramp(g, 69, 168),
+        'green': ramp(g-r, -16, 21) * ramp(g-b, -9, 40),
+        'olive': ramp(g-b, 6, 57) * ramp(g-r, -41, 4),
+        'lime': ramp(g-b, 33, 100) * ramp(g, 83, 161),
+        'red': ramp(r-g, 25, 113) * ramp(r-b, 8, 76),
+        'orange': ramp(r-g, 27, 87) * ramp(g, 30, 92) * ramp(g-b, 3, 58),
+        'brown': hot * ramp(light, 156, 90),
+        'gold': gold,
+        'cream': ramp(r-b, -5, 32) * ramp(light, 102, 184),
+        'violet': ramp(b-g, 9, 52) * ramp(r-g, -17, 34),
+        'pink': ramp(r-g, 11, 55) * ramp(b-g, -20, 19),
+    }
+
+
+def study(line, features):
+    # Each | adds an island. Four numbers describe an ellipse. A + retains
+    # shadowed portions of solid objects, a - isolates scattered details.
+    key, paths = line.split(' ', 1)
+    region = poly(*[[2 * int(x) for x in p.split()] for p in paths.split('|')])
+    feature = features[key.rstrip('+-~')]
+    # Soften diffuse shapes such as sky, haze and clouds.
+    if key.endswith('~'):
+        region = gaussian_filter(region, 16)
+    if key == 'shape':
+        emit(region)
+        return
+    peak = np.percentile(feature[region > 0], 94)
+    weight = np.clip(feature / max(.30, peak), 0, 1)
+    floor = .53 if key.endswith('+') else .01 if key.endswith('-') else .16
+    emit(region, weight, floor, 2 if key.endswith('-') else 1)
+
+
+def more_studies():
+    lines = (Path(__file__).with_name('regions.txt')).read_text().splitlines()
+    expected = 11
+    for line in lines:
+        if not line.strip():
+            continue
+        if line.startswith('#'):
+            assert slot == 5 and int(line.split()[1]) == expected
+            start(expected)
+            features = study_features()
+            expected += 1
+        else:
+            study(line, features)
+    assert slot == 5 and expected == 81
+
+
+more_studies()

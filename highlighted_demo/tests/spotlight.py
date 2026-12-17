@@ -25,8 +25,7 @@ def check(page, url, touch):
     swatch = keys.nth(0)
     assert keys.count() == 5
     assert find("#flip .spot-caption").inner_text() == page.evaluate("t.spotTouch" if touch else "t.spotHint")
-    assert find("#grid .spot-badge").count() == 10
-    assert find(".pager span").inner_text() == "1 / 10"
+    assert find(".pager span").inner_text() == "1 / 80"
 
     def press(el):
         el.tap() if touch else el.click()
@@ -95,7 +94,7 @@ def check(page, url, touch):
     assert find("#compare td a").count() == 15
     press(find("#compare .close"))
 
-    for card in range(1, 11):
+    for card in range(1, 4):
         assert find("#flip img").get_attribute("src") == f"art/{card}.webp"
         assert find("#flip [aria-pressed=true]").count() == 0
         assert page.evaluate("""async id => {
@@ -112,15 +111,15 @@ def check(page, url, touch):
             press(keys.nth(i))
             expect(i)
         press(find("#next"))
-    assert find(".pager span").inner_text() == "1 / 10"
+    assert find(".pager span").inner_text() == "4 / 80"
     press(find("#details .close"))
     page.wait_for_url("**/#collection")
     assert find("article").count() == 80
     press(find('[data-show="11"]'))
-    assert keys.count() == 0
+    assert keys.count() == 5
     press(find("#zoom"))
     assert find("#artwork img").get_attribute("src") == "art/11.webp"
-    assert not find("#artwork .spot-controls").count()
+    assert find("#artwork .spot-controls").count() == 1
     press(find("#artwork .close"))
     press(find("#details .close"))
 
@@ -135,6 +134,42 @@ def check(page, url, touch):
             return el.scrollWidth<=el.clientWidth + 1;
         })""")
         press(find("#details .close"))
+    # Check the full tour via the real handlers, without input simulation delays.
+    page.goto(url + "#spotlight")
+    page.wait_for_selector("#details[open]")
+    failures = page.evaluate("""async () => {
+        const problems = [];
+        for (let n=1; n<=80; n++) {
+            const c=byId(n);
+            const art=$('#flip img');
+            const fail = msg => problems.push([n,msg]);
+            if (art.getAttribute('src')!=='art/'+n+'.webp') fail('wrong artwork');
+            const keys=[...details.querySelectorAll('.spot-key')];
+            if (keys.length!==5 || $('#flip .lit')) fail('unexpected selection');
+            const layers=[...details.querySelectorAll('.spot-layer')];
+            await Promise.all(layers.map(async (layer,i)=>{
+                const img=new Image();
+                img.src='spotlights/'+n+'-'+(i+1)+'.webp';
+                await img.decode();
+                if(!getComputedStyle(layer,'::after').maskImage.includes(img.src))fail('mask '+i);
+            }));
+            await new Promise(resolve=>requestAnimationFrame(resolve));
+            for (const [i,key] of keys.entries()){
+                key.click();
+                const row=$('.spot-row .role');
+                if (!row || row.textContent!==key.getAttribute('aria-label') ||
+                    !layers[i].classList.contains('lit') || $('#flip.turned'))fail('selection '+i);
+            }
+            art.click();
+            if (!$('#flip.turned') || $('#flip .lit') || !$('.recipe').innerText.includes(c.tip)
+                || !$('.recipe').innerText.includes(c.reason))fail('guide');
+            $('#turn').click();
+            $('#next').click();
+        }
+        return problems;
+    }""")
+    assert not failures, failures
+    assert find(".pager span").inner_text()=="1 / 80"
     assert not errors, errors
 
 

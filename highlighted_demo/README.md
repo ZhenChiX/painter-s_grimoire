@@ -4,13 +4,13 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 
 ## Color Spotlight demo
 
-[Try the ten-card tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–10. Close the tour to browse all 80. A gold target on a collection card marks a spotlight study.
+[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
 
 Hover over a color beneath the illustration or focus it with Tab to preview its placement. Click, tap, or press Space or Enter to keep it selected. Select it again or press Escape to clear it. The small dot marks a pinned color. **Artwork** opens a larger view with the same controls. The swatches in the paint list still copy hex codes.
 
 Highlights show selected painting examples. On The Last Sentinel, for instance, one blue picks out the knight’s armor and the other picks out stonework. Highlights follow the surface through lighter and darker passages. The choice of paint brand leaves these regions unchanged.
 
-Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
+Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` (01–10) or `tools/regions.txt` (11–80) and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
 
 ## At the painting table
 
@@ -35,7 +35,7 @@ The site uses relative paths and requires no build. GitHub Pages publishes the r
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 
-Add the same card number to each edition in `translations.js` with a title, scene description, color theory, painting tip and five roles in paint order. Run `node --test tests/deck.test.mjs` to check completeness. Run `python tests/draw.py` with Playwright and Chromium installed to exercise desktop and touch controls.
+Add the same card number to each edition in `translations.js` with a title, scene description, color theory, painting tip and five roles in paint order. Run `node --test tests/*.mjs` to check completeness. Run `python tests/draw.py` with Playwright and Chromium installed to exercise desktop and touch controls.
 
 ## Paint references and artwork
 

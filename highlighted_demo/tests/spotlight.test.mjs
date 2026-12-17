@@ -46,3 +46,40 @@ test('image boundaries reject taps redirected from outside the artwork',()=>{
     assert.equal(api.insideArtwork(rect,x,y),valid);
   }
 });
+
+test('each painting role has a distinct WebP mask',()=>{
+  const seen=new Set();
+  for(const c of api.cards){
+    assert.ok(api.hasSpotlight(c.number));
+    for(const i of [1,2,3,4,5]){
+      const path=`../spotlights/${c.number}-${i}.webp`;
+      const bytes=readFileSync(new URL(path,import.meta.url));
+      assert.equal(bytes.toString('ascii',8,12),'WEBP',path);
+      const encoded=bytes.toString('base64');
+      assert.ok(!seen.has(encoded),path);
+      seen.add(encoded);
+    }
+  }
+  assert.equal(seen.size,400);
+  for(const id of [0,-1,NaN,81,1.5,'2'])assert.equal(api.hasSpotlight(id),false);
+});
+
+test('touch cancellation and redirected taps cannot turn the card, keyboard activation can',()=>{
+  const turns=[];
+  const bind=runInNewContext(read('spotlight.js')+'\nbindArtwork',{busy:false,flip:side=>turns.push(side)});
+  const button={getBoundingClientRect:()=>({left:25,right:105,top:10,bottom:90})};
+  bind(button);
+  const tap={detail:1,clientX:30,clientY:45};
+  button.onpointerdown({...tap,clientX:23});
+  button.onclick(tap);
+  button.onpointerdown(tap);
+  button.onpointercancel();
+  button.onclick(tap);
+  button.onpointerdown(tap);
+  button.onclick({...tap,clientY:95});
+  assert.equal(turns.length,0);
+  button.onpointerdown(tap);
+  button.onclick(tap);
+  button.onclick({detail:0});
+  assert.deepEqual(turns,[true,true]);
+});

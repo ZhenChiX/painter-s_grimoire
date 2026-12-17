@@ -2,7 +2,7 @@
 
 // Each mask follows a painting role. The order is common to all brands and languages.
 function hasSpotlight(id){
- return id>=1 && id<=10 && CSS.supports('mask-image','url("")');
+ return Number.isInteger(id) && id>=1 && id<=cards.length && CSS.supports('mask-image','url("")');
 }
 
 function spotlightHint(){
