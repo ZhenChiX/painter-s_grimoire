@@ -533,8 +533,6 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 }
 
 /* Color Spotlight. The selected region uses the original painting, at full color. */
-.spot-badge{position:absolute;top:5%;left:7%;display:grid;place-items:center;width:30px;aspect-ratio:1;background:#07141ae8;color:var(--gold);border:1px solid var(--line);border-radius:50%}
-.spot-badge svg{width:17px;height:17px}
 #flip.turned .turn{transform:rotateY(180deg)}
 #flip.interactive .recipe{text-align:center}
 .turn-hint{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;background:#06161be6;border:1px solid #e1c17f73;color:var(--cream);border-radius:6px;font:500 12px/1.35 DM,sans-serif;padding:6px 9px;transition:opacity .18s}
@@ -578,6 +576,4 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 @media(max-width:570px){
  .spot-caption{font-size:12px}
  .spot-key{height:44px}
- .spot-badge{width:25px}
- .spot-badge svg{width:15px;height:15px}
 }

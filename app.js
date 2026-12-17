@@ -384,7 +384,7 @@ function render(){
  document.querySelectorAll('.categories button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.text===category));
  grid.classList.toggle('arrange',arranging);
  grid.innerHTML=visible.map((id,index)=>`<article draggable="${arranging}" data-id="${id}">
- <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id),true)}${hasSpotlight(id)?`<span class="spot-badge" title="${t.spotlight}" aria-label="${t.spotlight}">${icon('spotlight')}</span>`:''}</button>
+ <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id),true)}</button>
  ${arranging?`<div class="moveRow"><button class="action" data-dir="-1" aria-label="${t.earlier}" ${index===0?'disabled':''}>${icon('prev')}</button>${icon('move')}<button class="action" data-dir="1" aria-label="${t.later}" ${index===visible.length-1?'disabled':''}>${icon('next')}</button></div>`:favoriteButton(id)}</article>`).join('');
  if(!visible.length){
   let none=page==='favorites'&&!favs.size;
