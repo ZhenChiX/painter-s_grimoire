@@ -77,20 +77,68 @@ $('#reset').onclick=reset;
 remaining();
 const glints=[[0,35],[6,14],[20,8],[77,7],[84,12],[95,30],[98,66],[61,94],[21,93],[1,65],[13,79],[94,86],[67,1],[30,1]];
 $('.sparkles').innerHTML=glints.map(([l,t],i)=>`<span class="glint" style="--l:${l}%;--t:${t}%;--size:${i%3===1?14:7}px;--d:-${i*.75}s"></span>`).join('');
-function draw(){
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const sleeves = [...fan.querySelectorAll('.sleeve')];
+
+async function shuffleDeck(){
+ if(reduced.matches || !fan.animate)return;
+ // Move only composited transforms. Preserve the fan angles even if the pointer moves.
+ const turns=sleeves.map((card,i)=>{
+  const side=i%2===0?-1:1, outer=i<2;
+  const rest=getComputedStyle(card).transform;
+  const motion=i===4?[
+   {transform:rest},
+   {transform:'translate3d(0, 4%, 0) scale(.96)',offset:.35},
+   {transform:'translate3d(-38%,-5%,0) rotate(-10deg)',offset:.7},
+   {transform:'translate3d(0,-10%,0) scale(1.09)'}
+  ]:[
+   {transform:rest},
+   {transform:`translate3d(${side*(outer?115:74)}%,6%,0) rotate(${side*14}deg)`,offset:.31},
+   {transform:`translate3d(${-side*(outer?18:8)}%,1%,0) rotate(${-side*5}deg)`,offset:.76},
+   {transform:`translate3d(${side*(outer?14:7)}%,2%,0) rotate(${side*4}deg)`}
+  ];
+  return card.animate(motion,{duration:300,fill:'forwards',easing:'linear'});
+ });
+ await Promise.allSettled(turns.map(a=>a.finished));
+ const origin=sleeves[4].getBoundingClientRect();
+ turns.forEach(a=>a.cancel());
+ return origin;
+}
+
+function turnOver(origin){
+ const target=$('#flip'), rect=target.getBoundingClientRect();
+ const dx=origin.left+origin.width/2-rect.left-rect.width/2;
+ const dy=origin.top+origin.height/2-rect.top-rect.height/2;
+ const start=origin.width/rect.width;
+ const back=document.createElement('span');
+ back.className='flying-back';
+ target.append(back);
+ const opts={duration:320,easing:'cubic-bezier(.37,.14,.24,.98)'};
+ const from='translate3d('+dx+'px,'+dy+'px,0) scale('+start+')';
+ const end='translate3d(0,0,0) scale(1)';
+ target.animate([{transform:from},{transform:end}],opts);
+ back.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],{...opts,fill:'both'})
+     .finished.finally(()=>back.remove());
+ target.querySelector('.turn').animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],opts);
+}
+async function draw(){
  if(busy)return;
  busy=true;
- if(details.open)details.close();
- const pool=drawn.length===ids.length?ids:ids.filter(x=>!drawn.includes(x));
- const id=pool[Math.floor(Math.random()*pool.length)];
- new Image().src=`art/${id}.webp`;
- chime();fan.classList.add('dealing');
- setTimeout(()=>{
-  busy=false;fan.classList.remove('dealing');
+ try{
+  if(details.open)details.close();
+  const pool=drawn.length===ids.length?ids:ids.filter(x=>!drawn.includes(x));
+  const id=pool[Math.floor(Math.random()*pool.length)];
+  const picture=new Image();
+  picture.src='art/'+id+'.webp';
+  picture.decode().catch(()=>{});
+  chime();
+  const origin=await shuffleDeck();
   if(page!=='draw'||info.open)return;
   if(drawn.length===ids.length)drawn=[];
-  drawn.push(id);save('drawn',drawn);remaining();inspect(id,'draw');
- },matchMedia('(prefers-reduced-motion: reduce)').matches?0:710);
+  drawn.push(id);save('drawn',drawn);remaining();
+  inspect(id,'draw');
+  if(origin)turnOver(origin);
+ }finally{busy=false}
 }
 fan.onclick=$('#shuffle').onclick=draw;
 
@@ -188,6 +236,7 @@ grid.onclick=e=>{
 function inspect(id,from){
  const toast=$('#toast');document.body.append(toast);toast.classList.remove('visible');
  current=id; source=from;
+ details.classList.toggle('dealt',from==='draw');
  const c=byId(id), i=visible.indexOf(id);
  const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?'New deck':'Draw again'}</button>`:visible.length===1?'':`<button class="action" id="prev" aria-label="Previous card">${icon('prev')}</button><span>${i+1} / ${visible.length}</span><button class="action" id="next" aria-label="Next card">${icon('next')}</button>`;
  details.innerHTML=`<button class="close" aria-label="Close">${icon('x')}</button>
