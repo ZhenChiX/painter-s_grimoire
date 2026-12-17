@@ -297,10 +297,71 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
 #flip{position:relative}
 .flying-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:4%/3%;background:#072425 url(art/back.webp) center/100% 100%;box-shadow:0 0 0 1px var(--gold),0 8px 30px #0008}
 #details.dealt[open]{animation:none}
-#details.dealt[open] .turn{backface-visibility:hidden}
-#details.dealt[open] #flip[aria-pressed=true] .turn{backface-visibility:visible}
+#flip:has(.flying-back) .turn{backface-visibility:hidden}
 #details.dealt[open] .right-panel{animation:appear .28s .08s backwards}
 #details.dealt[open]::backdrop{animation:fadeIn .2s both}
 @keyframes fadeIn{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#details.dealt[open] .right-panel,#details.dealt[open]::backdrop{animation:none}}
 .left-panel{position:relative;z-index:1}
+/* Brand lists and comparison */
+#subject{font:500 14px DM,sans-serif;min-height:44px;cursor:pointer;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--cream);background:#09191d}
+#subject:focus-visible{outline:2px solid var(--gold)}
+.brands{display:flex;border-radius:6px;background:#031013a6;padding:3px;border:1px solid var(--line);margin-top:15px}
+.brands button{flex:1 1 auto;padding:7px 4px;font-size:14px;font-weight:600;color:var(--dim);border-radius:4px}
+.brands button[aria-pressed=true]{color:#23190b;background:linear-gradient(110deg,#d7ac65,#eed298)}
+.brands button:hover:not([aria-pressed=true]){background:#eec58116;color:var(--gold)}
+.matcher{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:13px;color:var(--dim)}
+.matcher button{color:var(--gold);text-decoration:underline;text-decoration-color:#ae8a52;text-underline-offset:3px}
+.bottles{margin:0 0 18px}
+.row{padding:9px 0}
+.row .sample{box-shadow:inset 0 0 0 1px #ffffff55}
+#compare{width:min(95%,830px);padding:32px 36px 28px;max-width:95%}
+#compare h2{margin:8px 0}
+#compare p{color:var(--dim);font-size:14px}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px;table-layout:fixed}
+th,td{padding:11px 5px;border-top:1px solid var(--line);text-align:left}
+th:first-child{width:18%;font-size:13px}
+th{color:var(--gold);font-weight:500}
+th i{display:block;border-radius:4px;width:40px;height:22px;margin-bottom:4px;box-shadow:inset 0 0 0 1px #fff5}
+td a,td small{display:block}
+td small{color:var(--dim);font-size:12px}
+@media(min-width:801px) and (max-height:800px){
+ .detail-body{padding:22px 32px}
+ .right-panel h2{font-size:35px;margin:6px 0 2px}
+ .brands{margin-top:10px}
+ .row{padding:7px 0}
+ .bottles{margin-bottom:14px}
+}
+@media(max-width:950px){
+ .tools{gap:9px;flex-wrap:wrap}
+ .categories{width:100%}
+ .search{flex:1}
+ .search input{width:100%}
+ .matcher{font-size:12px}
+ .row a{font-size:14px}
+ .brands button{font-size:13px}
+}
+@media(max-width:800px){
+ #compare{padding:25px 18px 18px}
+ #compare h2{font-size:30px}
+ #compare .close{right:0;top:0}
+ .role{display:block}
+ .row a{font-size:15px}
+}
+@media(max-width:570px){
+ .search{order:3;width:100%;flex-basis:100%}
+ #subject{flex:1}
+ #compare{padding:22px 10px 16px}
+ #compare .close{width:32px;height:32px}
+ #compare p{font-size:13px}
+ th,td{padding:9px 3px;overflow-wrap:anywhere;line-height:1.32}
+ table{font-size:12px}td small{font-size:10.5px;margin-top:4px}
+ th:first-child{font-size:11px}
+ .row a{font-size:14px}
+}
+@media(max-width:370px){
+ .matcher{font-size:11px}
+ .row{gap:6px}
+ .role{font-size:10px}
+ .brands button{font-size:12px}
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08171d">
 <title>Painter’s Grimoire · Miniature Painting Palettes</title>
-<meta name="description" content="Draw a five-paint palette for your next miniature. Twenty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
+<meta name="description" content="Draw a five-paint palette for your next miniature. Forty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
@@ -49,6 +49,9 @@
  <h1 id="heading"></h1>
  <div class="tools">
    <div class="categories"><button>All</button><button>Fantasy</button><button>Grimdark</button></div>
+   <select id="subject" aria-label="Filter by subject">
+    <option value="">All subjects</option><option>Characters</option><option>Creatures</option><option>Terrain</option><option>Objects</option><option>Vehicles</option>
+   </select>
    <label class="search" data-icon="search"><input type="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
    <button id="sort" class="action" data-icon="move">Arrange</button>
  </div>
@@ -61,16 +64,17 @@
  <button class="close" aria-label="Close artwork" data-icon="x"></button>
  <img alt="">
 </dialog>
+<dialog id="compare" aria-labelledby="compare-title"></dialog>
 <dialog id="info" aria-labelledby="info-title">
  <button class="close" data-icon="x" aria-label="Close"></button>
  <h2 id="info-title">Using the deck</h2>
  <h3>Draw a palette</h3>
- <p>Shuffle to draw one of 20 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <p>Shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
  <h3>Paint with five bottles</h3>
- <p>Select a paint name for the manufacturer’s page. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
+ <p>Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
  <h3>Build your collection</h3>
  <p>Search by card, paint, code or harmony. Use the heart to save a favorite. Choose Arrange to reorder your collection. Your order, favorites and draw progress stay in this browser.</p>
- <small>Artwork is AI-generated. Swatches are digital approximations. Test mixes on a primed surface before painting your miniature.</small>
+ <small>Artwork is AI-generated. Swatches represent the target palette. Alternative paints are visual estimates and can vary in opacity and finish. Test mixes on a primed surface before painting your miniature.</small>
  <a id="download" class="action" href="painters-grimoire.zip" download hidden>Download the offline deck</a>
 </dialog>
 <div id="toast" role="status"></div>

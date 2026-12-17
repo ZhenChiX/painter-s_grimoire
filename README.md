@@ -1,23 +1,32 @@
 # Painter’s Grimoire
 
-This static miniature painting deck includes 20 illustrated palettes. Use the collection to search or arrange the cards. Draw without repeats, save favorites, flip a card for mixing tips or open an illustration at full size. The question mark opens the guide.
+Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 40 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
+
+## At the painting table
+
+- Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
+- **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
+- Search the collection by card, color harmony, paint name or code across all three brands. Filter by genre and subject. Use **Arrange** to reorder cards by dragging or using the arrows.
+- Favorites, deck order, chosen brand and draw history stay in local browser storage for this site. They do not transfer to another device or host.
 
 ## Run locally
 
-Extract the archive, open a terminal in this directory and run the following command with Python 3 installed.
+Run this command from the directory containing `index.html` with Python 3 installed.
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Visit http://127.0.0.1:8000 in a browser. The artwork, scripts and fonts are bundled. Only the optional manufacturer links need an internet connection. Browser settings can affect clipboard and storage availability.
+Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and fonts are local. Only the product links need internet access. Browser permissions may limit clipboard or storage access.
 
-## Publish or edit
+## Publish and extend
 
-Upload the directory contents to any static web host. No compilation, account service or database is required. All URLs use relative paths. For GitHub Pages, publish the folder containing index.html.
+The site uses relative paths and requires no build. In GitHub **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages availability for private repositories depends on the account plan.
 
-The deck in deck.js contains consecutive IDs starting at 1. Each entry references art/NUMBER.webp and five manufacturer paint records. Change the storage prefix in app.js when replacing or renumbering cards to avoid reusing saved preferences.
+In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 
-## References
+## Paint references and artwork
 
-The illustrations are original AI-generated interpretations. The deck uses real product names, codes and links from The Army Painter Warpaints Fanatic and Vallejo Game Color. The Army Painter swatches are estimates based on the label colors in manufacturer photos. Vallejo colors are visual approximations. Lighting, pigment coverage and primer affect the finished result. Paint instructions are suggestions for mixing the five listed paints.
+[The Army Painter](https://thearmypainter.com/) Warpaints Fanatic is the reference range. Swatches estimate the target color from bottle artwork. [Vallejo](https://vallejocolors.com/) Game Color and [Citadel Colour](https://citadelcolour.com/) Base and Layer alternatives are selected by hue and painting role. Citadel links and stock codes come from [Mighty Lancer Games](https://www.mightylancergames.co.uk/). The product links are stored alongside each paint.
 
-The deck is independent of the manufacturers. Cinzel, EB Garamond and DM Sans are bundled under their respective SIL Open Font Licenses in fonts/.
+The matches are approximate. Swatches stay fixed as you change brands so you can see the target. Primer, lighting, coverage and finish affect the actual paint. Test a small patch before painting an army.
+
+The illustrations are original AI-generated images. This independent project is unaffiliated with the paint manufacturers. Cinzel, EB Garamond and DM Sans are bundled under the SIL Open Font Licenses in `fonts/`.
