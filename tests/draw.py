@@ -45,7 +45,7 @@ def check_draws(page, touch):
     page.wait_for_selector(".chosen .flight")
     page.keyboard.press("Escape")
     page.wait_for_selector(".chosen", state="detached")
-    assert page.locator("#remaining strong").inner_text() == "35"
+    assert int(page.locator("#remaining strong").inner_text()) == page.evaluate("cards.length") - 5
     page.emulate_media(reduced_motion="reduce")
     page.locator("#shuffle").click()
     page.wait_for_selector("#details[open]")
@@ -87,6 +87,32 @@ def check_languages(page):
     assert "Knochenweiß" not in page.locator(".bottles").inner_text()
 
 
+def check_collection(page):
+    page.keyboard.press("Escape")
+    page.locator("#language").select_option("en")
+    assert page.locator("article").count() == 80
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    assert page.evaluate("""() => {
+        const header = document.querySelector('header').getBoundingClientRect();
+        const toolbar = document.querySelector('.dock').getBoundingClientRect();
+        return header.top === 0 && Math.abs(toolbar.top - header.bottom) < 1
+            && document.documentElement.scrollWidth === innerWidth;
+    }""")
+    if page.locator("#filters").is_visible():
+        page.locator("#filters").click()
+    page.locator("#theory").select_option("Aerial perspective")
+    assert page.locator("article").count() == 4
+    page.locator("#subject").select_option("Terrain")
+    page.locator(".categories [data-text=Grimdark]").click()
+    page.locator("#language").select_option("zh-Hant")
+    assert page.locator("#theory").input_value() == "Aerial perspective"
+    assert page.locator("article").count() == 2
+    page.locator('[data-show="80"]').click()
+    assert page.locator("#card-title").inner_text() == "最後錨地"
+    page.locator("#turn").click()
+    assert page.locator("#flip").get_attribute("aria-pressed") == "true"
+
+
 if __name__ == "__main__":
     handler = partial(SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parents[1]))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
@@ -101,6 +127,7 @@ if __name__ == "__main__":
             page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="networkidle")
             check_draws(page, touch)
             check_languages(page)
+            check_collection(page)
             assert not errors, errors
             page.close()
             print(f"Passed at {width}x{height}")

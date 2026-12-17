@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08171d">
 <title>Painter’s Grimoire · Miniature Painting Palettes</title>
-<meta name="description" content="Draw a five-paint palette for your next miniature. Forty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
+<meta name="description" content="Draw a five-paint palette for your next miniature. Eighty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="deck.js"></script>
-<script defer src="translations.js"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="deck.js?v=4"></script>
+<script defer src="translations.js?v=4"></script>
 <script defer src="regional.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -64,15 +64,24 @@
 </section>
 <section id="library" hidden>
  <h1 id="heading"></h1>
+ <div class="dock">
  <div class="tools">
+   <button id="filters" class="action" data-label="filters" title="Filters" aria-expanded="false" aria-controls="facets">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+    <span data-text="filters">Filters</span><b></b>
+   </button>
+   <div id="facets">
    <div class="categories"><button data-text="All">All</button><button data-text="Fantasy">Fantasy</button><button data-text="Grimdark">Grimdark</button></div>
    <select id="subject" data-label="filter" aria-label="Filter by subject">
     <option value="" data-text="subjects">All subjects</option><option value="Characters" data-text="Characters">Characters</option><option value="Creatures" data-text="Creatures">Creatures</option><option value="Terrain" data-text="Terrain">Terrain</option><option value="Objects" data-text="Objects">Objects</option><option value="Vehicles" data-text="Vehicles">Vehicles</option>
    </select>
+   <select id="theory" data-label="theory" aria-label="Color theory"><option value="" data-text="allTheories">All color theories</option></select>
+   </div>
    <label class="search" data-icon="search"><input type="search" data-label="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
    <button id="sort" class="action" data-icon="move">Arrange</button>
  </div>
  <div id="reorder" hidden><span data-text="drag">Drag a card or use the arrows to move it.</span><button class="action" id="original" data-text="original">Restore order</button></div>
+ </div>
  <div id="grid"></div>
 </section>
 </main>
@@ -86,7 +95,7 @@
  <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
  <h2 id="info-title" data-text="guide">Using the deck</h2>
  <h3 data-text="drawHelp">Draw a palette</h3>
- <p data-text="drawGuide">Pick any card in the fan or shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <p data-text="drawGuide">Pick any card in the fan or shuffle to draw one of 80 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
  <h3 data-text="paintHelp">Paint with five bottles</h3>
  <p data-text="paintGuide">Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
  <a id="tutorials" href="https://paint.warhammer.com/" target="_blank" rel="noopener noreferrer" data-text="tutorials" data-icon="external">Warhammer painting guides</a>

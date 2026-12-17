@@ -337,8 +337,8 @@ body:has(dialog[open]) .glint{animation-play-state:paused}
 .flight .face{box-shadow:0 12px 32px #0008,inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b4915299}
 .left-panel{position:relative;z-index:1}
 /* Brand lists and comparison */
-#subject{font:500 14px DM,sans-serif;min-height:44px;cursor:pointer;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--cream);background:#09191d}
-#subject:focus-visible{outline:2px solid var(--gold)}
+#subject,#theory{font:500 14px DM,sans-serif;min-height:44px;cursor:pointer;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--cream);background:#09191d}
+#subject:focus-visible,#theory:focus-visible{outline:2px solid var(--gold)}
 .brands{display:flex;border-radius:6px;background:#031013a6;padding:3px;border:1px solid var(--line);margin-top:15px}
 .brands button{flex:1 1 auto;padding:7px 4px;font-size:14px;font-weight:600;color:var(--dim);border-radius:4px}
 .brands button[aria-pressed=true]{color:#23190b;background:linear-gradient(110deg,#d7ac65,#eed298)}
@@ -473,4 +473,62 @@ html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
  .intro .ornament{display:none}
  .row-actions .pager{width:100%;justify-content:center}
  .brand{font-size:13px}
+}
+
+/* Collection navigation stays within reach while the title scrolls away. */
+header{position:sticky;top:0;z-index:12;background:#061218}
+.dock{position:sticky;top:var(--header);z-index:8;background:#09191d;margin:0 0 18px;padding:10px 0;border-bottom:1px solid var(--line);box-shadow:0 6px 10px #0004}
+.dock:before{content:'';position:absolute;inset:0 -100vmax;background:inherit;z-index:-1;border-bottom:1px solid var(--line)}
+#library{overflow:clip}
+.dock .tools,.dock #reorder{margin:0;gap:10px}
+#facets{display:flex;align-items:center;gap:10px;min-width:0}
+#facets select{max-width:17vw;min-width:0;text-overflow:ellipsis}
+#facets select.filtered,#filters[aria-expanded=true],#filters:has(b:not(:empty)){color:var(--gold);border-color:var(--border)}
+.dock .categories button{padding-inline:12px}
+#filters,#filters b:empty{display:none}
+.dock .search{flex:1;min-width:0}
+.dock .search input{width:100%}
+.dock.editing{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#grid article{scroll-margin-block-start:calc(var(--header) + 90px)}
+#grid .face{height:100%}
+#grid.arrange .face{height:auto}
+#grid .swatches{margin-top:auto}
+#flip .face{justify-content:center}
+#flip .recipe{padding:6.5%;gap:7px;line-height:1.4;font-size:15px;overflow-wrap:anywhere;hyphens:auto}
+#flip .recipe strong{font-size:min(8.5cqw,26px)}
+#flip .recipe span:nth-child(4){margin-top:1%;padding-top:4%}
+#flip .recipe .swatches{margin:1% 0 0}
+@media(max-width:1180px){
+ #filters{display:flex}
+ #facets{width:100%;order:3;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}
+ #facets select{width:100%;max-width:none}
+ #filters[aria-expanded=false]+#facets{display:none}
+ .dock .tools{flex-wrap:wrap}
+ .dock .search{flex:1 1 0;order:0;width:auto}
+ .dock .categories{width:auto}
+ .dock:has([aria-expanded=true])+#grid article{scroll-margin-block-start:calc(var(--header) + 140px)}
+}
+@media(max-width:800px){
+ body.browsing{--header:95px}
+ body.browsing header{grid-template-rows:51px 43px}
+ .dock{padding:7px 0;margin-bottom:12px}
+ .dock .tools,#facets{gap:7px}
+ .dock .search{padding-inline:10px}
+ .dock input{font-size:16px}
+ #facets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #facets .categories{grid-column:1/-1;margin:0}
+ #facets .categories button{flex:1;padding:6px 4px;min-height:38px}
+ .dock:has([aria-expanded=true])+#grid article{scroll-margin-block-start:calc(var(--header) + 180px)}
+ #flip .recipe{font-size:14px}
+}
+@media(max-width:570px){
+ #filters span,.dock:not(.editing) #sort span{display:none}
+ .dock.editing #sort{padding:8px}
+ .dock.editing #reorder{flex-direction:column;font-size:12px;gap:4px}
+ .dock.editing #original{min-height:32px;padding:5px 8px}
+ #facets select{font-size:13px;padding:0 5px}
+}
+@media(max-height:450px) and (max-width:1180px){
+ .dock{max-height:45svh;overflow-y:auto}
+ .dock:before{display:none}
 }

@@ -35,7 +35,16 @@ const brands={ap:'Army Painter',v:'Vallejo',c:'Citadel'};
 let brand=read('brand','ap');
 if(!Object.hasOwn(brands,brand))brand='ap';
 const subject=$('#subject'), comparison=$('#compare');
+const theory=$('#theory'), filters=$('#filters'), dock=$('.dock');
+for(const key of new Set(cards.map(c=>c.harmony))){
+ const option=new Option(key,key);
+ option.dataset.text=key;
+ theory.add(option);
+}
 const languagePicker = $('#language');
+const compactSearch=matchMedia('(max-width:570px)');
+function searchPrompt(){query.placeholder=compactSearch.matches?t.shortSearch:t.search}
+compactSearch.addEventListener('change',searchPrompt);
 const supported = lang => Object.hasOwn(messages,lang);
 function preferredLanguage(){
  const saved=read('language','');
@@ -95,7 +104,12 @@ function updateLanguage(){
   el.setAttribute('aria-label',label);
   if(el.hasAttribute('title'))el.title=label;
  }
- query.placeholder=t.search;
+ searchPrompt();
+ const selected=theory.value;
+ const topics=Array.from(theory.options).slice(1);
+ topics.sort((a,b)=>a.text.localeCompare(b.text,language));
+ theory.append(...topics);
+ theory.value=selected;
  document.querySelectorAll('.pick').forEach((button,i)=>{
   button.setAttribute('aria-label',t.position.replace('{i}',i+1));
  });
@@ -330,30 +344,41 @@ function toggle(id){
 function swatches(c){
  return `<span class="swatches">${paintList(c).map(p=>`<i style="background:${p.hex}" title="${p.role} · ${p.hex}"></i>`).join('')}</span>`
 }
-function art(c){return `<img class="art" src="art/${c.number}.webp" alt="${c.scene}" width="610" height="610" draggable="false">`}
-function face(c){return `${art(c)}<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>${swatches(c)}`}
+function art(c,lazy){return `<img class="art" loading="${lazy?'lazy':'eager'}" src="art/${c.number}.webp" alt="${c.scene}" width="610" height="610" draggable="false">`}
+function face(c,lazy=false){return `${art(c,lazy)}<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>${swatches(c)}`}
 function render(){
  const term=normalize(query.value.trim());
  visible=order.filter(id=>{
   const c=byId(id);
   const match=searchIndex[id-1];
-  return (page!=='favorites'||favs.has(id))&&(category==='All'||category===c.genre)&&(!subject.value||subject.value===c.subject)&&match.includes(term)
+  return (page!=='favorites'||favs.has(id))&&(category==='All'||category===c.genre)&&(!subject.value||subject.value===c.subject)&&(!theory.value||theory.value===c.harmony)&&match.includes(term)
  });
  $('#heading').textContent=page==='favorites'?t.favorites:t.collection;
- $('.categories').hidden=$('.search').hidden=subject.hidden=arranging;
- $('#sort').hidden=page!=='collection';$('#sort').innerHTML=icon('move')+(arranging?t.done:t.arrange);
+ dock.classList.toggle('editing',arranging);
+ const active=[category!=='All',subject.value,theory.value].filter(Boolean).length;
+ filters.querySelector('b').textContent=active||'';
+ for(const select of [subject,theory]){
+  select.classList.toggle('filtered',!!select.value);
+  select.title=select.selectedOptions[0].textContent;
+ }
+ $('.search').hidden=$('#facets').hidden=filters.hidden=arranging;
+ $('#sort').hidden=page!=='collection';
+ const sortLabel=arranging?t.done:t.arrange;
+ $('#sort').title=sortLabel;
+ $('#sort').setAttribute('aria-label',sortLabel);
+ $('#sort').innerHTML=icon('move')+'<span>'+sortLabel+'</span>';
  $('#reorder').hidden=!arranging;
  document.querySelectorAll('.categories button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.text===category));
  grid.classList.toggle('arrange',arranging);
  grid.innerHTML=visible.map((id,index)=>`<article draggable="${arranging}" data-id="${id}">
- <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id))}</button>
+ <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id),true)}</button>
  ${arranging?`<div class="moveRow"><button class="action" data-dir="-1" aria-label="${t.earlier}" ${index===0?'disabled':''}>${icon('prev')}</button>${icon('move')}<button class="action" data-dir="1" aria-label="${t.later}" ${index===visible.length-1?'disabled':''}>${icon('next')}</button></div>`:favoriteButton(id)}</article>`).join('');
  if(!visible.length){
   let none=page==='favorites'&&!favs.size;
   grid.innerHTML=`<div class="empty"><h2>${none?t.none:t.noMatch}</h2><p>${none?t.heart:t.retry}</p>${none?'<a class="action" href="#collection">' + t.browse + '</a>':'<button class="action" id="clear">' + t.clear + '</button>'}</div>`;
  }
 }
-function clearFilters(){category='All';query.value='';subject.value=''}
+function clearFilters(){category='All';query.value='';subject.value=theory.value='';filters.setAttribute('aria-expanded','false')}
 function route(){
  const target=location.hash.slice(1);
  page=['collection','favorites'].includes(target)?target:'draw';
@@ -372,8 +397,22 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
-$('.categories').onclick=e=>{if(e.target.tagName==='BUTTON'){category=e.target.dataset.text;render()}};
-query.oninput=render;subject.onchange=render;
+// Keep the first result visible when a filter narrows a long collection.
+function refine(){
+ const headerHeight=$('header').offsetHeight;
+ if(dock.getBoundingClientRect().top<=headerHeight+1){
+  window.scrollTo(0,scrollY+grid.getBoundingClientRect().top-dock.offsetHeight-headerHeight-16);
+ }
+ render();
+}
+filters.onclick=()=>filters.setAttribute('aria-expanded',filters.getAttribute('aria-expanded')!=='true');
+dock.onkeydown=e=>{
+ if(e.key==='Escape'&&filters.getAttribute('aria-expanded')==='true'){
+  filters.setAttribute('aria-expanded','false');filters.focus();
+ }
+};
+$('.categories').onclick=e=>{if(e.target.tagName==='BUTTON'){category=e.target.dataset.text;refine()}};
+query.oninput=subject.onchange=theory.onchange=refine;
 $('#sort').onclick=()=>{arranging=!arranging;clearFilters();render()};
 $('#original').onclick=()=>{order=ids.slice();save('order',order);render()};
 function move(id,to){

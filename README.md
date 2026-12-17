@@ -1,6 +1,6 @@
 # Painter’s Grimoire
 
-Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 40 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
+Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
 ## At the painting table
 
@@ -8,7 +8,7 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 - Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide. Reduced motion skips these animations.
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
 - **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
-- Search the collection by card, color harmony, paint name or code across all three brands. Filter by genre and subject. Use **Arrange** to reorder cards by dragging or using the arrows.
+- Search the collection by card, color harmony, paint name or code across all three brands. Combine genre, subject and color theory filters. On narrow screens, tap the sliders beside search to expand the filters. The number on the button counts active filters. Navigation and search stay visible as you scroll. Use **Arrange** to reorder cards by dragging or using the arrows.
 - Favorites, deck order, chosen brand and draw history stay in local browser storage for this site. The heart toggles a card ID in `grimoire.favorites`. Reloading the page keeps this list. The reset arrow only clears draw history.
 
 ## Run locally
