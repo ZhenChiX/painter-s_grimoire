@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08171d">
+<title>Painter’s Grimoire · Miniature Painting Palettes</title>
+<meta name="description" content="Draw a five-paint palette for your next miniature. Twenty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="art/night.webp" as="image">
+<link rel="preload" href="art/back.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="world"></div>
+<header>
+  <a href="#draw" class="brand"><img src="mark.svg" alt="" width="42" height="46">Painter’s Grimoire</a>
+  <nav aria-label="Main">
+    <a href="#draw" data-icon="deck">Draw</a>
+    <a href="#collection" data-icon="grid">Collection</a>
+    <a href="#favorites" data-icon="heart">Favorites</a>
+  </nav>
+  <div class="utilities">
+    <button id="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"></button>
+    <span></span>
+    <button id="help" data-icon="help" title="How to use the deck" aria-label="How to use the deck"></button>
+  </div>
+</header>
+<main>
+<section id="draw">
+ <div class="intro">
+   <h1><span class="ornament"></span>Draw a Card<span class="ornament"></span></h1>
+   <p>Discover a five-color palette for your next miniature.</p>
+ </div>
+ <button id="fan" aria-label="Draw a random palette">
+  <span class="sparkles" aria-hidden="true"></span>
+  <span class="sleeve far left"></span><span class="sleeve far right"></span>
+  <span class="sleeve near left"></span><span class="sleeve near right"></span>
+  <span class="sleeve top"></span>
+ </button>
+ <div class="draw-controls">
+  <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
+  <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" aria-label="Reset deck" data-icon="reset"></button></div>
+ </div>
+</section>
+<section id="library" hidden>
+ <h1 id="heading"></h1>
+ <div class="tools">
+   <div class="categories"><button>All</button><button>Fantasy</button><button>Grimdark</button></div>
+   <label class="search" data-icon="search"><input type="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
+   <button id="sort" class="action" data-icon="move">Arrange</button>
+ </div>
+ <div id="reorder" hidden><span>Drag a card or use the arrows to move it.</span><button class="action" id="original">Restore order</button></div>
+ <div id="grid"></div>
+</section>
+</main>
+<dialog id="details" aria-labelledby="card-title"></dialog>
+<dialog id="artwork" aria-label="Full artwork">
+ <button class="close" aria-label="Close artwork" data-icon="x"></button>
+ <img alt="">
+</dialog>
+<dialog id="info" aria-labelledby="info-title">
+ <button class="close" data-icon="x" aria-label="Close"></button>
+ <h2 id="info-title">Using the deck</h2>
+ <h3>Draw a palette</h3>
+ <p>Shuffle to draw one of 20 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <h3>Paint with five bottles</h3>
+ <p>Select a paint name for the manufacturer’s page. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
+ <h3>Build your collection</h3>
+ <p>Search by card, paint, code or harmony. Use the heart to save a favorite. Choose Arrange to reorder your collection. Your order, favorites and draw progress stay in this browser.</p>
+ <small>Artwork is AI-generated. Swatches are digital approximations. Test mixes on a primed surface before painting your miniature.</small>
+ <a id="download" class="action" href="painters-grimoire.zip" download hidden>Download the offline deck</a>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to draw a card.</noscript>
+</body>
+</html>
