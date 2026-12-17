@@ -5,25 +5,55 @@ function hasSpotlight(id){
  return id>=1 && id<=10 && CSS.supports('mask-image','url("")');
 }
 
+function spotlightHint(){
+ return matchMedia('(hover:hover) and (pointer:fine)').matches ? t.spotHint : t.spotTouch;
+}
+
 function spotlightControls(paints){
  return `<span class="spot-controls" role="group" aria-label="${t.spotlight}">
   <span class="spot-palette">${paints.map((p,i)=>`<button class="spot-key" style="--color:${p.hex}"
     data-spot="${i}" aria-label="${p.role}" aria-pressed="false"><span></span></button>`).join('')}</span>
-  <span class="spot-caption">${icon('spotlight')}<span aria-live="polite">${t.spotHint}</span></span>
+  <span class="spot-caption">${icon('spotlight')}<span aria-live="polite">${spotlightHint()}</span></span>
  </span>`;
 }
 
+// Touch browsers can retarget a tap just outside a button onto its edge.
+// The original pointer coordinates still tell us where the tap began.
+function insideArtwork(rect,x,y){
+ return x>=rect.left && x<rect.right && y>=rect.top && y<rect.bottom;
+}
+
+function bindArtwork(button){
+ let startedInside=false;
+ button.onpointerdown=e=>{
+  startedInside=insideArtwork(button.getBoundingClientRect(),e.clientX,e.clientY);
+ };
+ button.onpointercancel=()=>{startedInside=false};
+ button.onclick=e=>{
+  const allow=e.detail===0 || (startedInside && insideArtwork(button.getBoundingClientRect(),e.clientX,e.clientY));
+  startedInside=false;
+  if(allow && !busy)flip(true);
+ };
+}
+
 // The hit area for turning the card and the five swatches are sibling buttons.
-function spotlightCard(c,recipe){
+function spotlightCard(c){
  return `<div id="flip" class="interactive">
   <div class="turn">
    <div class="face">
-    <span class="spot-art">${art(c,false)}</span>
+    <button class="spot-art turn-hit" aria-label="${t.turn} · ${c.scene}">
+     ${art(c,false)}
+     <span class="turn-hint">${icon('flip')}${t.turn}</span>
+    </button>
     ${faceTitle(c)}
-    <button class="turn-hit" aria-label="${t.turn}"></button>
-    ${spotlightControls(paintList(c))}
+    ${hasSpotlight(c.number)?spotlightControls(paintList(c)):swatches(c)}
    </div>
-   <div class="recipe" inert>${recipe}<button class="turn-hit" aria-label="${t.front}"></button></div>
+   <div class="recipe" inert>
+    <span class="overline">${t.theory}</span>
+    <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
+    <span class="overline">${t.tip}</span><span>${c.tip}</span>
+    <button id="turn" class="action">${icon('flip')}${t.front}</button>
+   </div>
   </div>
  </div>`;
 }
@@ -35,7 +65,7 @@ function createSpotlight(c){
  const masks=paints.map((_,i)=>{
   const img=new Image();
   img.src=`spotlights/${c.number}-${i+1}.webp`;
-  img.addEventListener('load',renderSpot);
+  img.addEventListener('load',renderSpot,{once:true});
   return img;
  });
 
@@ -53,7 +83,7 @@ function createSpotlight(c){
     btn.setAttribute('aria-pressed',String(pinned===i));
    });
    const label=root.querySelector('.spot-caption span');
-   const caption=paints[selected]?.role ?? t.spotHint;
+   const caption=paints[selected]?.role ?? spotlightHint();
    if(label.textContent!==caption)label.textContent=caption;
   }
   details.querySelectorAll('.bottles .row').forEach((row,i)=>row.classList.toggle('spot-row',i===selected));

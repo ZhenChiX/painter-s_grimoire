@@ -150,7 +150,6 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
 #flip{width:100%;perspective:1400px;color:var(--cream);border-radius:13px}
 .turn{display:grid;width:100%;transition:transform .34s ease;transform-style:preserve-3d}
 .turn>*{backface-visibility:hidden;grid-area:1/1;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b4915299,0 10px 27px #0006}
-#flip[aria-pressed=true] .turn{transform:rotateY(180deg)}
 .recipe{transform:rotateY(180deg);justify-content:center;gap:14px;padding:9%;align-items:center;font-size:clamp(14px,1.55vw,16px);color:#dbe5de}
 .recipe strong{font:500 10cqw/1.1 Book,serif;color:var(--cream)}
 .recipe span:nth-child(4){margin-top:3%;border-top:1px solid var(--line);padding-top:7%;width:100%}
@@ -538,9 +537,13 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 .spot-badge svg{width:17px;height:17px}
 #flip.turned .turn{transform:rotateY(180deg)}
 #flip.interactive .recipe{text-align:center}
-.interactive .turn-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit}
-.turn-hit:focus-visible{outline-offset:-6px}
+.turn-hint{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;background:#06161be6;border:1px solid #e1c17f73;color:var(--cream);border-radius:6px;font:500 12px/1.35 DM,sans-serif;padding:6px 9px;transition:opacity .18s}
+.turn-hint svg{width:16px;height:16px;color:var(--gold)}
+.turn-hit.dim .turn-hint{opacity:0}
+.turn-hit:focus-visible{outline-offset:2px}
+#turn{margin-top:5%;min-height:44px;font-size:14px}
 .spot-art{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden;border-radius:2%;isolation:isolate}
+.turn-hit .art{pointer-events:auto}
 .spot-art .art{transition:filter .22s ease}
 .spot-art.dim .art{filter:saturate(.23) brightness(.44)}
 .spot-layer,.spot-layer:after{position:absolute;inset:0;pointer-events:none}
@@ -555,8 +558,14 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 .spot-key.lit span{box-shadow:0 0 0 1.5px #0a1716,0 0 0 3px var(--gold),0 1px 14px #f1b14d48;transform:translateY(-2px)}
 .spot-key[aria-pressed=true]:after{content:"";position:absolute;width:6px;height:6px;bottom:10px;border-radius:50%;background:#fff5d8;box-shadow:0 0 0 1px #08151dbb}
 .spot-key:focus-visible{outline-offset:0;outline:2px dashed white}
-.spot-caption{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--gold);font-size:13px;line-height:1.3;min-height:20px}
-.spot-caption svg{width:15px;height:15px}
+.spot-caption{display:flex;font-weight:500;text-wrap:balance;text-align:center;align-items:center;justify-content:center;gap:6px;color:var(--gold);font-size:13px;line-height:1.3;min-height:20px}
+.spot-caption svg{width:16px;height:16px}
+.spot-controls:has(.lit) .spot-caption{color:var(--cream)}
+.spot-key:hover span{cursor:pointer}
+@media(hover:hover) and (pointer:fine){
+ .spot-key:hover:before{content:"";position:absolute;width:12px;height:12px;border:1.5px solid white;border-radius:50%;box-shadow:0 0 0 1px #08151dab,inset 0 0 0 1px #08151dab;transform:translateY(-2px);z-index:1}
+ .spot-key[aria-pressed=true]:hover:before{display:none}
+}
 .bottles .row{position:relative}
 .bottles .row:before{content:"";position:absolute;inset:2px -8px;border-radius:6px;background:linear-gradient(90deg,#dca65122,#f8dca215);box-shadow:inset 2px 0 var(--gold);opacity:0;pointer-events:none;transition:opacity .2s}
 .bottles .spot-row:before{opacity:1}

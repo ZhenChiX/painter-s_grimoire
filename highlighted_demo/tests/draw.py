@@ -109,8 +109,9 @@ def check_collection(page):
     assert page.locator("article").count() == 2
     page.locator('[data-show="80"]').click()
     assert page.locator("#card-title").inner_text() == "最後錨地"
-    page.locator("#turn").click()
-    assert page.locator("#flip").get_attribute("aria-pressed") == "true"
+    page.locator("#flip img").click()
+    assert page.locator("#flip.turned").count() == 1
+    assert page.evaluate("document.querySelector('.recipe').textContent.includes(byId(80).tip)")
 
 
 if __name__ == "__main__":

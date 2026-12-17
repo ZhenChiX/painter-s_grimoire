@@ -24,6 +24,7 @@ def check(page, url, touch):
     keys = find("#flip .spot-key")
     swatch = keys.nth(0)
     assert keys.count() == 5
+    assert find("#flip .spot-caption").inner_text() == page.evaluate("t.spotTouch" if touch else "t.spotHint")
     assert find("#grid .spot-badge").count() == 10
     assert find(".pager span").inner_text() == "1 / 10"
 
@@ -71,9 +72,22 @@ def check(page, url, touch):
     expect(2)
     press(keys.nth(2))
     assert find(".spot-row").count() == 0
-    press(find(".face .turn-hit"))
+    for sel in (".cardName", ".overline", ".spot-caption", ".face"):
+        node = find("#flip " + sel).first
+        if sel == ".face":
+            node.tap(position={"x": 6, "y": 40}) if touch else node.click(position={"x": 6, "y": 40})
+        else:
+            press(node)
+        assert not find("#flip.turned").count(), sel
+    press(find("#flip img"))
     assert find("#flip.turned .face[inert]").count()
-    press(find(".recipe .turn-hit"))
+    assert page.evaluate("""() => {
+        const text = document.querySelector('.recipe').innerText;
+        return text.includes(byId(1).tip) && text.includes(byId(1).reason) && !text.includes('undefined');
+    }""")
+    press(find(".recipe strong"))
+    assert find("#flip.turned").count()
+    press(find("#turn"))
     assert not find("#flip.turned").count()
     press(find(".sample").first)
     assert page.evaluate("navigator.clipboard.readText()") == "#0e355c"
@@ -113,7 +127,7 @@ def check(page, url, touch):
     for lang in ["de", "es", "fr", "ja", "zh-Hant", "zh-Hans", "en"]:
         find("#language").select_option(lang)
         press(find('[data-show="3"]'))
-        assert find(".spot-caption").inner_text() == page.evaluate("t.spotHint")
+        assert find(".spot-caption").inner_text() == page.evaluate("spotlightHint()")
         press(keys.nth(0))
         expect(0)
         assert page.evaluate("""() => ['.sheet','.spot-controls','.recipe'].every(sel=>{

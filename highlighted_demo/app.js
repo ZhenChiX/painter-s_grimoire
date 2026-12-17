@@ -498,16 +498,11 @@ function inspect(id,from){
  details.classList.toggle('dealt',from==='draw');
  const c=byId(id), sequence=readingOrder(), i=sequence.indexOf(id);
  const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?t.newDeck:t.again}</button>`:sequence.length===1?'':`<button class="action" id="prev" aria-label="${t.prev}">${icon('prev')}</button><span>${i+1} / ${sequence.length}</span><button class="action" id="next" aria-label="${t.next}">${icon('next')}</button>`;
- const recipe=`<span class="overline">${t.theory}</span>
-   <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
-   <span class="overline">${t.tip}</span><span>${c.tip}</span>${swatches(c)}`;
  details.innerHTML=`<div class="sheet"><button class="close" aria-label="${t.close}">${icon('x')}</button>
  <div class="detail-body">
  <div class="left-panel">
- ${hasSpotlight(id)?spotlightCard(c):`<button id="flip" aria-label="${t.turn}" aria-pressed="false">
-  <span class="turn"><span class="face">${face(c)}</span><span class="recipe">${recipe}</span></span>
- </button>`}
- <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button><button class="text-btn" id="turn">${icon('flip')}<span>${t.turn}</span></button></div>
+ ${spotlightCard(c)}
+ <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button></div>
  </div>
  <div class="right-panel">
  <div class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${t.card} ${num(c.number)}</div>
@@ -519,24 +514,19 @@ function inspect(id,from){
  ${languageNote()}
  <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}${t.copy}</button><div class="pager">${next}</div></div>
  </div></div></div>`;
+ bindArtwork($('#flip .turn-hit'));
  spotlight=hasSpotlight(id)?createSpotlight(c):null;
  if(!details.open)details.showModal();
 
  $('.sheet').scrollTop=0;
 }
-function flip(){
- const btn=$('#flip');
- const turned=spotlight ? btn.classList.toggle('turned') : btn.getAttribute('aria-pressed')!=='true';
- if(spotlight){
-  spotlight.clear();
-  if(btn.contains(document.activeElement))$('#turn').focus({preventScroll:true});
-  btn.querySelector('.face').inert=turned;
-  btn.querySelector('.recipe').inert=!turned;
- }else{
-  btn.setAttribute('aria-pressed',turned);
-  btn.setAttribute('aria-label',turned?t.front:t.turn);
- }
- $('#turn span').textContent=turned?t.front:t.turn
+function flip(turned){
+ const card=$('#flip');
+ spotlight?.clear();
+ card.classList.toggle('turned',turned);
+ card.querySelector('.face').inert=turned;
+ card.querySelector('.recipe').inert=!turned;
+ card.querySelector(turned?'#turn':'.turn-hit').focus({preventScroll:true});
 }
 function step(dir){
  const sequence=readingOrder(),n=sequence.length;if(n<2)return;
@@ -557,7 +547,7 @@ details.addEventListener('click',e=>{
  if(busy)return;
  if(b.dataset.fav){toggle(current);message(favs.has(current)?t.saved:t.removed)}
  if(b.dataset.hex)copy(b.dataset.hex,t.hexDone+' '+b.dataset.hex);
- if(b.id==='flip'||b.id==='turn'||b.classList.contains('turn-hit'))flip();
+ if(b.id==='turn')flip(false);
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);
  if(b.id==='zoom'){
   if(spotlight)spotlight.zoom();
