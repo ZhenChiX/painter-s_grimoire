@@ -20,8 +20,8 @@ const paths={
  flip:'<path d="M6 8V3h12v5M6 16v5h12v-5M5 10q-9 5 7 5t7-5M5 7v4H1"/>'
 };
 function icon(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[k]}</svg>`}
-document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const ids=cards.map(c=>c.number),byId=n=>cards[n-1], num=n=>String(n).padStart(2,'0');
+
+const ids=cards.map(c=>c.number),byId=n=>localCards[n-1], num=n=>String(n).padStart(2,'0');
 const details=$('#details'),info=$('#info'),grid=$('#grid'),query=$('input'),fan=$('#fan');
 function read(key,fallback){
  try{return JSON.parse(localStorage.getItem('grimoire.'+key))??fallback}catch{return fallback}
@@ -35,14 +35,92 @@ const brands={ap:'Army Painter',v:'Vallejo',c:'Citadel'};
 let brand=read('brand','ap');
 if(!Object.hasOwn(brands,brand))brand='ap';
 const subject=$('#subject'), comparison=$('#compare');
-const paintList=(card,key=brand)=>card.paints.map(([id,role])=>{
- const [name,code,series,source]=paints[id][key];
- return {role,name,code,series,source,hex:paints[id].hex,brand:brands[key]};
-});
-const searchIndex=cards.map(c=>[c.title,c.scene,c.harmony,c.genre,c.subject,
- ...Object.keys(brands).flatMap(k=>paintList(c,k).flatMap(p=>[p.name,p.code,p.brand,p.series,p.role]))
-].join(' ').toLowerCase());
-
+const languagePicker = $('#language');
+const supported = lang => Object.hasOwn(messages,lang);
+function preferredLanguage(){
+ const saved=read('language','');
+ if(supported(saved))return saved;
+ for(const tag of navigator.languages){
+  const base=tag.split('-')[0];
+  if(base==='zh')return /Hant|TW|HK|MO/i.test(tag)?'zh-Hant':'zh-Hans';
+  if(supported(base))return base;
+ }
+ return 'en';
+}
+let language=preferredLanguage();
+let t=messages[language];
+let localCards,searchIndex;
+const regions={es:'es-ES',de:'de-DE',fr:'fr-FR',ja:'en-JP'};
+function product(key,record){
+ const [english,code,series,link]=record;
+ let name=english,source=link;
+ if(vallejoNames[language]){
+  if(key==='v'){
+   name=vallejoNames[language][code] || english;
+   source=link.replace('/en/',language==='es'?'/':'/'+language+'/');
+  }
+  if(key==='ap')source=link.replace('/products/','/en-'+language+'/products/');
+ }
+ if(key==='c' && regions[language] && citadelPages[code]){
+  source='https://www.warhammer.com/'+regions[language]+'/shop/'+citadelPages[code];
+ }
+ return {name,english,code,series,source};
+}
+function paintList(card,key=brand){
+ return card.paints.map(([id,role],index)=>({
+  ...product(key,paints[id][key]),
+  role:card.roles?.[index] || role,
+  hex:paints[id].hex,
+  brand:brands[key]
+ }));
+}
+function normalize(text){
+ return text.normalize('NFKC').toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');
+}
+function updateLanguage(){
+ t=messages[language];
+ document.documentElement.lang=language;
+ document.title='Painter’s Grimoire · '+t.title;
+ $('meta[name="description"]').content=t.intro;
+ languagePicker.value=language;
+ const guideLocale = {es:'es/',de:'de/',fr:'fr/',ja:'ja/','zh-Hans':'zh-hans/'};
+ $('#tutorials').href='https://paint.warhammer.com/'+(guideLocale[language]||'');
+ $('#languageCode').textContent=({'zh-Hans':'简','zh-Hant':'繁'})[language]||language.toUpperCase();
+ for(const el of document.querySelectorAll('[data-text]')){
+  el.textContent=t[el.dataset.text];
+  if(el.dataset.icon)el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));
+ }
+ for(const el of document.querySelectorAll('[data-label]')){
+  const label=t[el.dataset.label];
+  el.setAttribute('aria-label',label);
+  if(el.hasAttribute('title'))el.title=label;
+ }
+ query.placeholder=t.search;
+ document.querySelectorAll('.pick').forEach((button,i)=>{
+  button.setAttribute('aria-label',t.position.replace('{i}',i+1));
+ });
+ localCards=cards.map(card=>({...card,...cardTranslations[language]?.[card.number]}));
+ searchIndex=localCards.map((card,i)=>normalize([
+  cards[i].title,cards[i].scene,card.title,card.scene,card.harmony,t[card.harmony],
+  card.genre,t[card.genre],card.subject,t[card.subject],...card.paints.map(pair=>pair[1]),
+  ...Object.keys(brands).flatMap(k=>paintList(card,k).flatMap(p=>[p.name,p.english,p.code,p.brand,p.series,p.role]))
+ ].join(' ')));
+}
+function languageNote(){
+ return language==='en'?'':'<p class="language-note">'+t.fallback+'</p>';
+}
+document.querySelectorAll('[data-icon]:not([data-text])').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+updateLanguage();
+languagePicker.onchange=()=>{
+ if(busy){languagePicker.value=language;return}
+ language=languagePicker.value;
+ save('language',language);
+ updateLanguage();
+ soundState();
+ remaining();
+ hand.forEach(({id,flight})=>flight.querySelector('.face').innerHTML=face(byId(id)));
+ if(page!=='draw')render();
+};
 let page,category='All',arranging=false,visible=[],busy=false,current,source,toastTimeout,synth;
 function message(text){
  const el=$('#toast');
@@ -52,7 +130,7 @@ function message(text){
 }
 function soundState(){
  $('#sound').innerHTML=icon(audio?'sound':'mute');
- $('#sound').title=audio?'Mute sound':'Turn on sound';
+ $('#sound').title=audio?t.mute:t.unmute;
  $('#sound').setAttribute('aria-pressed',audio);
 }
 function chime(){
@@ -80,12 +158,12 @@ for(const d of [details,info,artwork,comparison])d.addEventListener('click',e=>{
 });
 function remaining(){
  const n=ids.length-drawn.length;
- $('#remaining').innerHTML=icon('stack')+`<strong>${n}</strong> of ${ids.length} cards remaining`;
- $('#shuffle').innerHTML=icon('shuffle')+(n?'Shuffle & Draw':'Shuffle Again');
+ $('#remaining').innerHTML=icon('stack')+t.remaining.replace('{n}',`<strong>${n}</strong>`).replace('{total}',ids.length);
+ $('#shuffle').innerHTML=icon('shuffle')+(n?t.shuffle:t.reshuffle);
 }
 function reset(){
  if(busy)return;
- drawn=[];save('drawn',drawn);deal();remaining();message('All '+ids.length+' cards are back in the deck');
+ drawn=[];save('drawn',drawn);deal();remaining();message(t.restored.replace('{total}',ids.length));
 }
 $('#reset').onclick=reset;
 remaining();
@@ -239,13 +317,13 @@ $('#shuffle').onclick=()=>draw();
 
 function favoriteButton(id){
  const selected=favs.has(id);
- return `<button class="fav" data-fav="${id}" aria-label="Favorite ${byId(id).title}" aria-pressed="${selected}" title="${selected?'Remove from favorites':'Add to favorites'}">${icon('heart')}</button>`;
+ return `<button class="fav" data-fav="${id}" aria-label="${t.favorites} · ${byId(id).title}" aria-pressed="${selected}" title="${selected?t.remove:t.add}">${icon('heart')}</button>`;
 }
 function toggle(id){
  if(favs.has(id))favs.delete(id);else favs.add(id);
  save('favorites',[...favs]);
  document.querySelectorAll('[data-fav="'+id+'"]').forEach(btn=>{
-  btn.setAttribute('aria-pressed',favs.has(id));btn.title=favs.has(id)?'Remove from favorites':'Add to favorites';
+  btn.setAttribute('aria-pressed',favs.has(id));btn.title=favs.has(id)?t.remove:t.add;
  });
  if(page==='favorites'&&!details.open)render();
 }
@@ -253,26 +331,26 @@ function swatches(c){
  return `<span class="swatches">${paintList(c).map(p=>`<i style="background:${p.hex}" title="${p.role} · ${p.hex}"></i>`).join('')}</span>`
 }
 function art(c){return `<img class="art" src="art/${c.number}.webp" alt="${c.scene}" width="610" height="610" draggable="false">`}
-function face(c){return `${art(c)}<span class="overline">${c.genre} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>${swatches(c)}`}
+function face(c){return `${art(c)}<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>${swatches(c)}`}
 function render(){
- const term=query.value.trim().toLowerCase();
+ const term=normalize(query.value.trim());
  visible=order.filter(id=>{
   const c=byId(id);
   const match=searchIndex[id-1];
   return (page!=='favorites'||favs.has(id))&&(category==='All'||category===c.genre)&&(!subject.value||subject.value===c.subject)&&match.includes(term)
  });
- $('#heading').textContent=page==='favorites'?'Favorites':'Collection';
+ $('#heading').textContent=page==='favorites'?t.favorites:t.collection;
  $('.categories').hidden=$('.search').hidden=subject.hidden=arranging;
- $('#sort').hidden=page!=='collection';$('#sort').innerHTML=icon('move')+(arranging?'Done':'Arrange');
+ $('#sort').hidden=page!=='collection';$('#sort').innerHTML=icon('move')+(arranging?t.done:t.arrange);
  $('#reorder').hidden=!arranging;
- document.querySelectorAll('.categories button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===category));
+ document.querySelectorAll('.categories button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.text===category));
  grid.classList.toggle('arrange',arranging);
  grid.innerHTML=visible.map((id,index)=>`<article draggable="${arranging}" data-id="${id}">
  <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id))}</button>
- ${arranging?`<div class="moveRow"><button class="action" data-dir="-1" aria-label="Move earlier" ${index===0?'disabled':''}>${icon('prev')}</button>${icon('move')}<button class="action" data-dir="1" aria-label="Move later" ${index===visible.length-1?'disabled':''}>${icon('next')}</button></div>`:favoriteButton(id)}</article>`).join('');
+ ${arranging?`<div class="moveRow"><button class="action" data-dir="-1" aria-label="${t.earlier}" ${index===0?'disabled':''}>${icon('prev')}</button>${icon('move')}<button class="action" data-dir="1" aria-label="${t.later}" ${index===visible.length-1?'disabled':''}>${icon('next')}</button></div>`:favoriteButton(id)}</article>`).join('');
  if(!visible.length){
   let none=page==='favorites'&&!favs.size;
-  grid.innerHTML=`<div class="empty"><h2>${none?'No favorites yet':'No matching cards'}</h2><p>${none?'Use the heart on a card to save it here.':'Try a different paint, card name or category.'}</p>${none?'<a class="action" href="#collection">Browse collection</a>':'<button class="action" id="clear">Clear filters</button>'}</div>`;
+  grid.innerHTML=`<div class="empty"><h2>${none?t.none:t.noMatch}</h2><p>${none?t.heart:t.retry}</p>${none?'<a class="action" href="#collection">' + t.browse + '</a>':'<button class="action" id="clear">' + t.clear + '</button>'}</div>`;
  }
 }
 function clearFilters(){category='All';query.value='';subject.value=''}
@@ -294,7 +372,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
-$('.categories').onclick=e=>{if(e.target.tagName==='BUTTON'){category=e.target.textContent;render()}};
+$('.categories').onclick=e=>{if(e.target.tagName==='BUTTON'){category=e.target.dataset.text;render()}};
 query.oninput=render;subject.onchange=render;
 $('#sort').onclick=()=>{arranging=!arranging;clearFilters();render()};
 $('#original').onclick=()=>{order=ids.slice();save('order',order);render()};
@@ -331,9 +409,9 @@ grid.onclick=e=>{
 
 function rows(c){
  return paintList(c).map(p=>`<div class="row">
-  <button class="sample" data-hex="${p.hex}" style="background:${p.hex}" title="Copy target color ${p.hex}" aria-label="Copy ${p.role} target color ${p.hex}">${icon('copy')}</button>
-  <a target="_blank" rel="noopener noreferrer" href="${p.source}" title="${p.brand} · ${p.series} · ${p.code}">
-  <div>${p.name} ${icon('external')}</div><small>${p.series} · ${p.code}</small></a>
+  <button class="sample" data-hex="${p.hex}" style="background:${p.hex}" title="${t.copyHex} ${p.hex}" aria-label="${t.copyHex} · ${p.role} ${p.hex}">${icon('copy')}</button>
+  <a target="_blank" rel="noopener noreferrer" href="${p.source}" title="${p.english} · ${p.brand} · ${p.series} · ${p.code}">
+  <div>${p.name} ${icon('external')}</div><small>${p.english!==p.name?p.english+' · ':''}${p.series} · ${p.code}</small></a>
   <span class="role">${p.role}</span></div>`).join('');
 }
 function selectBrand(key){
@@ -341,17 +419,17 @@ function selectBrand(key){
  save('brand',brand);
  document.querySelectorAll('[data-brand]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.brand===key));
  $('.bottles').innerHTML=rows(byId(current));
- $('#listType').textContent=key==='ap'?'Reference paints':'Approximate alternatives';
+ $('#listType').textContent=key==='ap'?t.ref:t.alt;
 }
 function compare(){
  const card=byId(current);
- comparison.innerHTML=`<button class="close" aria-label="Close comparison">${icon('x')}</button>
- <div class="overline">Five-color comparison</div><h2 id="compare-title">${card.title}</h2>
- <p>Read down one brand for a complete set. Vallejo and Citadel are approximate matches to the Army Painter palette.</p>
- <table><thead><tr><th scope="col">Target</th>${Object.values(brands).map(b=>`<th scope="col">${b}</th>`).join('')}</tr></thead>
+ comparison.innerHTML=`<button class="close" aria-label="${t.close}">${icon('x')}</button>
+ <div class="overline">${t.comparison}</div><h2 id="compare-title">${card.title}</h2>
+ <p>${t.explain}</p>${languageNote()}
+ <table><thead><tr><th scope="col">${t.target}</th>${Object.values(brands).map(b=>`<th scope="col">${b}</th>`).join('')}</tr></thead>
  <tbody>${paintList(card).map((p,i)=>`<tr><th scope="row"><i style="background:${p.hex}"></i>${p.role}</th>${Object.keys(brands).map(k=>{
  const alt=paintList(card,k)[i];
- return `<td><a target="_blank" rel="noopener noreferrer" href="${alt.source}">${alt.name}<small>${alt.series}</small><small>${alt.code}</small></a></td>`
+ return `<td><a target="_blank" rel="noopener noreferrer" title="${alt.english}" href="${alt.source}">${alt.name}<small>${alt.series}</small><small>${alt.code}</small></a></td>`
  }).join('')}</tr>`).join('')}</tbody></table>`;
  $('#compare .close').onclick=()=>comparison.close();
  comparison.showModal();comparison.scrollTop=0;
@@ -361,26 +439,27 @@ function inspect(id,from){
  current=id; source=from;
  details.classList.toggle('dealt',from==='draw');
  const c=byId(id), i=visible.indexOf(id);
- const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?'New deck':'Draw again'}</button>`:visible.length===1?'':`<button class="action" id="prev" aria-label="Previous card">${icon('prev')}</button><span>${i+1} / ${visible.length}</span><button class="action" id="next" aria-label="Next card">${icon('next')}</button>`;
- details.innerHTML=`<div class="sheet"><button class="close" aria-label="Close">${icon('x')}</button>
+ const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?t.newDeck:t.again}</button>`:visible.length===1?'':`<button class="action" id="prev" aria-label="${t.prev}">${icon('prev')}</button><span>${i+1} / ${visible.length}</span><button class="action" id="next" aria-label="${t.next}">${icon('next')}</button>`;
+ details.innerHTML=`<div class="sheet"><button class="close" aria-label="${t.close}">${icon('x')}</button>
  <div class="detail-body">
  <div class="left-panel">
- <button id="flip" aria-label="Flip card for painting guide" aria-pressed="false">
+ <button id="flip" aria-label="${t.turn}" aria-pressed="false">
    <span class="turn"><span class="face">${face(c)}</span>
-   <span class="recipe"><span class="overline">Color theory</span>
-   <strong>${c.harmony}</strong><span>${c.reason}</span>
-   <span class="overline">Painting tip</span><span>${c.tip}</span>${swatches(c)}</span></span>
+   <span class="recipe"><span class="overline">${t.theory}</span>
+   <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
+   <span class="overline">${t.tip}</span><span>${c.tip}</span>${swatches(c)}</span></span>
  </button>
- <div class="artBtns"><button class="text-btn" id="zoom" aria-label="View full artwork" title="View full artwork">${icon('expand')} Artwork</button><button class="text-btn" id="turn">${icon('flip')}<span>Flip for tips</span></button></div>
+ <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button><button class="text-btn" id="turn">${icon('flip')}<span>${t.turn}</span></button></div>
  </div>
  <div class="right-panel">
- <div class="overline">${c.genre} &nbsp; ✦ &nbsp; Card ${num(c.number)}</div>
+ <div class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${t.card} ${num(c.number)}</div>
  <h2 id="card-title">${c.title}</h2>
- <div class="harmony">${c.harmony}</div>
- <div class="brands" role="group" aria-label="Paint brand">${Object.entries(brands).map(([k,name])=>`<button data-brand="${k}" aria-pressed="${brand===k}">${name}</button>`).join('')}</div>
- <div class="matcher"><span id="listType">${brand==='ap'?'Reference paints':'Approximate alternatives'}</span><button id="showCompare">Compare brands</button></div>
+ <div class="harmony">${t[c.harmony]}</div>
+ <div class="brands" role="group" aria-label="${t.brand}">${Object.entries(brands).map(([k,name])=>`<button data-brand="${k}" aria-pressed="${brand===k}">${name}</button>`).join('')}</div>
+ <div class="matcher"><span id="listType">${brand==='ap'?t.ref:t.alt}</span><button id="showCompare">${t.compare}</button></div>
  <div class="bottles" aria-live="polite">${rows(c)}</div>
- <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}Copy paints</button><div class="pager">${next}</div></div>
+ ${languageNote()}
+ <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}${t.copy}</button><div class="pager">${next}</div></div>
  </div></div></div>`;
  if(!details.open)details.showModal();
 
@@ -389,8 +468,8 @@ function inspect(id,from){
 function flip(){
  const btn=$('#flip'),turned=btn.getAttribute('aria-pressed')!=='true';
  btn.setAttribute('aria-pressed',turned);
- btn.setAttribute('aria-label',turned?'Show card artwork':'Flip card for painting guide');
- $('#turn span').textContent=turned?'Show front':'Flip for tips'
+ btn.setAttribute('aria-label',turned?t.front:t.turn);
+ $('#turn span').textContent=turned?t.front:t.turn
 }
 function step(dir){
  const n=visible.length;if(n<2)return;
@@ -402,15 +481,15 @@ async function copy(value,notice){
  catch{
   const field=document.createElement('textarea');field.value=value;details.append(field);
   field.select();const success=document.execCommand('copy');field.remove();
-  if(success)message(notice);else prompt('Copy this text',value)
+  if(success)message(notice);else prompt(t.manual,value)
  }
 }
 details.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('close'))details.close();
  if(busy)return;
- if(b.dataset.fav){toggle(current);message(favs.has(current)?'Saved to favorites':'Removed from favorites')}
- if(b.dataset.hex)copy(b.dataset.hex,'Copied '+b.dataset.hex);
+ if(b.dataset.fav){toggle(current);message(favs.has(current)?t.saved:t.removed)}
+ if(b.dataset.hex)copy(b.dataset.hex,t.hexDone+' '+b.dataset.hex);
  if(b.id==='flip'||b.id==='turn')flip();
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);
  if(b.id==='zoom'){
@@ -421,7 +500,7 @@ details.addEventListener('click',e=>{
  if(b.id==='showCompare')compare();
  if(b.id==='again')draw();
  if(b.id==='copy'){
-  const c=byId(current);copy([c.title,...paintList(c).map(p=>p.name+' — '+p.brand+' '+p.series+' '+p.code+' ('+p.role+')')].join('\n'),'Five paints copied')
+  const c=byId(current);copy([c.title,...paintList(c).map(p=>p.name+(p.name===p.english?'':' ('+p.english+')')+' — '+p.brand+' '+p.series+' '+p.code+' ('+p.role+')')].join('\n'),t.copied)
  }
 });
 details.onclose=()=>{if(page==='favorites')render()};

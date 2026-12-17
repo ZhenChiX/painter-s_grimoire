@@ -5,6 +5,32 @@ import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { cards, paints } = runInNewContext(read('deck.js') + '\n({cards, paints})');
+const { messages, cardTranslations } = runInNewContext(
+  read('translations.js') + '\n({messages, cardTranslations})'
+);
+
+test('Each language has complete controls, guides and five paint roles per card', () => {
+  const markup = read('index.html').toString();
+  const languages = [...markup.matchAll(/<option lang="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(languages.sort(), Object.keys(messages).sort());
+  const placeholders = value => (value.match(/\{\w+\}/g) || []).sort();
+  for (const lang of languages) {
+    const strings = messages[lang];
+    for (const [key, source] of Object.entries(messages.en)) {
+      assert.ok(strings[key]?.trim(), lang + ' ' + key);
+      assert.deepEqual(placeholders(strings[key]), placeholders(source), lang + ' ' + key);
+    }
+    for (const { number, genre, subject, harmony } of cards) {
+      const label = lang + ' card ' + number;
+      assert.ok(strings[genre] && strings[subject] && strings[harmony], label);
+      if (lang === 'en') continue;
+      const card = cardTranslations[lang][number];
+      for (const key of ['title', 'scene', 'tip', 'reason']) assert.ok(card?.[key]?.trim(), label + ' ' + key);
+      assert.equal(card.roles.length, 5, label);
+      assert.ok(card.roles.every(role => role.trim()), label);
+    }
+  }
+});
 const ranges = {
   ap: ['thearmypainter.com', 'Warpaints Fanatic'],
   v: ['vallejocolors.com', 'Game Color'],
@@ -19,7 +45,7 @@ test('Every card has unique artwork, a title, a guide and a supported subject', 
   for (const [i, card] of cards.entries()) {
     assert.equal(card.number, i + 1);
     assert.ok(card.title && card.scene && card.harmony && card.tip && card.reason);
-    assert.ok(markup.includes('<option>' + card.subject + '</option>'));
+    assert.ok(markup.includes('<option value="' + card.subject + '"'));
     assert.ok(['Fantasy', 'Grimdark'].includes(card.genre));
     const art = read('art/' + card.number + '.webp');
     assert.equal(art.toString('ascii', 8, 12), 'WEBP');

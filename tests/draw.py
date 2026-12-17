@@ -59,6 +59,34 @@ def check_draws(page, touch):
     assert page.locator("article").count() == 1
 
 
+def check_languages(page):
+    saved = page.locator("article").get_attribute("data-id")
+    picker = page.locator("#language")
+    for lang in ("es", "fr", "ja", "zh-Hant", "zh-Hans", "de"):
+        picker.select_option(lang)
+        assert page.locator("html").get_attribute("lang") == lang
+        assert page.locator("article").get_attribute("data-id") == saved
+    page.reload()
+    assert picker.input_value() == "de"
+    page.locator('a[href="#collection"]').click()
+    page.wait_for_selector('[data-show="1"]')
+    for term in ("Knochenweiß", "Bone White", "72.034"):
+        page.locator("input").fill(term)
+        assert page.locator('[data-show="1"]').count() == 1
+    page.locator('[data-show="1"]').click()
+    page.locator('[data-brand="v"]').click()
+    assert "Knochenweiß" in page.locator(".bottles").inner_text()
+    assert "Bone White" in page.locator(".bottles").inner_text()
+    assert page.locator("#details .language-note").is_visible()
+    page.keyboard.press("Escape")
+    page.locator("input").fill("")
+    picker.select_option("ja")
+    page.locator('[data-show="1"]').click()
+    assert page.locator("#card-title").inner_text() == "最後の番人"
+    assert "Bone White" in page.locator(".bottles").inner_text()
+    assert "Knochenweiß" not in page.locator(".bottles").inner_text()
+
+
 if __name__ == "__main__":
     handler = partial(SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parents[1]))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
@@ -72,6 +100,7 @@ if __name__ == "__main__":
             page.on("pageerror", lambda error: errors.append(error))
             page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="networkidle")
             check_draws(page, touch)
+            check_languages(page)
             assert not errors, errors
             page.close()
             print(f"Passed at {width}x{height}")

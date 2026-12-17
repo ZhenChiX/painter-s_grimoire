@@ -9,32 +9,47 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="deck.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="translations.js"></script>
+<script defer src="regional.js"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <div class="world"></div>
 <header>
   <a href="#draw" class="brand"><img src="mark.svg" alt="" width="42" height="46">Painter’s Grimoire</a>
-  <nav aria-label="Main">
-    <a href="#draw" data-icon="deck">Draw</a>
-    <a href="#collection" data-icon="grid">Collection</a>
-    <a href="#favorites" data-icon="heart">Favorites</a>
+  <nav data-label="main" aria-label="Main">
+    <a href="#draw" data-icon="deck" data-text="draw">Draw</a>
+    <a href="#collection" data-icon="grid" data-text="collection">Collection</a>
+    <a href="#favorites" data-icon="heart" data-text="favorites">Favorites</a>
   </nav>
   <div class="utilities">
-    <button id="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"></button>
+    <label class="language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
+      <b id="languageCode" aria-hidden="true">EN</b>
+      <select id="language" data-label="language" aria-label="Language" title="Language">
+        <option lang="en" value="en">English</option>
+        <option lang="es" value="es">Español</option>
+        <option lang="de" value="de">Deutsch</option>
+        <option lang="fr" value="fr">Français</option>
+        <option lang="ja" value="ja">日本語</option>
+        <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+        <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+      </select>
+    </label>
+    <button id="sound" data-label="sound" aria-label="Sound effects" aria-pressed="false" title="Turn on sound"></button>
     <span></span>
-    <button id="help" data-icon="help" title="How to use the deck" aria-label="How to use the deck"></button>
+    <button id="help" data-icon="help" title="How to use the deck" data-label="guide" aria-label="How to use the deck"></button>
   </div>
 </header>
 <main>
 <section id="draw">
  <div class="intro">
-   <h1><span class="ornament"></span>Draw a Card<span class="ornament"></span></h1>
-   <p>Pick a card to reveal a five-color palette for your miniature.</p>
+   <h1><span class="ornament"></span><b data-text="heading">Draw a Card</b><span class="ornament"></span></h1>
+   <p data-text="intro">Pick a card to reveal a five-color palette for your miniature.</p>
  </div>
- <div id="fan" role="group" aria-label="Pick a card">
+ <div id="fan" role="group" data-label="pick" aria-label="Pick a card">
   <span class="sparkles" aria-hidden="true"></span>
   <div class="slot far left"><button class="pick" aria-label="Draw card 1 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
   <div class="slot near left"><button class="pick" aria-label="Draw card 2 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
@@ -44,40 +59,42 @@
  </div>
  <div class="draw-controls">
   <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
-  <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" aria-label="Reset deck" data-icon="reset"></button></div>
+  <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" data-label="reset" aria-label="Reset deck" data-icon="reset"></button></div>
  </div>
 </section>
 <section id="library" hidden>
  <h1 id="heading"></h1>
  <div class="tools">
-   <div class="categories"><button>All</button><button>Fantasy</button><button>Grimdark</button></div>
-   <select id="subject" aria-label="Filter by subject">
-    <option value="">All subjects</option><option>Characters</option><option>Creatures</option><option>Terrain</option><option>Objects</option><option>Vehicles</option>
+   <div class="categories"><button data-text="All">All</button><button data-text="Fantasy">Fantasy</button><button data-text="Grimdark">Grimdark</button></div>
+   <select id="subject" data-label="filter" aria-label="Filter by subject">
+    <option value="" data-text="subjects">All subjects</option><option value="Characters" data-text="Characters">Characters</option><option value="Creatures" data-text="Creatures">Creatures</option><option value="Terrain" data-text="Terrain">Terrain</option><option value="Objects" data-text="Objects">Objects</option><option value="Vehicles" data-text="Vehicles">Vehicles</option>
    </select>
-   <label class="search" data-icon="search"><input type="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
+   <label class="search" data-icon="search"><input type="search" data-label="search" aria-label="Search cards or paints" placeholder="Search cards or paints"></label>
    <button id="sort" class="action" data-icon="move">Arrange</button>
  </div>
- <div id="reorder" hidden><span>Drag a card or use the arrows to move it.</span><button class="action" id="original">Restore order</button></div>
+ <div id="reorder" hidden><span data-text="drag">Drag a card or use the arrows to move it.</span><button class="action" id="original" data-text="original">Restore order</button></div>
  <div id="grid"></div>
 </section>
 </main>
 <dialog id="details" aria-labelledby="card-title"></dialog>
-<dialog id="artwork" aria-label="Full artwork">
- <button class="close" aria-label="Close artwork" data-icon="x"></button>
+<dialog id="artwork" data-label="full" aria-label="Full artwork">
+ <button class="close" data-label="close" aria-label="Close artwork" data-icon="x"></button>
  <img alt="">
 </dialog>
 <dialog id="compare" aria-labelledby="compare-title"></dialog>
 <dialog id="info" aria-labelledby="info-title">
- <button class="close" data-icon="x" aria-label="Close"></button>
- <h2 id="info-title">Using the deck</h2>
- <h3>Draw a palette</h3>
- <p>Pick any card in the fan or shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
- <h3>Paint with five bottles</h3>
- <p>Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
- <h3>Build your collection</h3>
- <p>Search by card, paint, code or harmony. Use the heart to save a favorite. Choose Arrange to reorder your collection. Your order, favorites and draw progress stay in this browser.</p>
- <small>Artwork is AI-generated. Swatches represent the target palette. Alternative paints are visual estimates and can vary in opacity and finish. Test mixes on a primed surface before painting your miniature.</small>
- <a id="download" class="action" href="painters-grimoire.zip" download hidden>Download the offline deck</a>
+ <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
+ <h2 id="info-title" data-text="guide">Using the deck</h2>
+ <h3 data-text="drawHelp">Draw a palette</h3>
+ <p data-text="drawGuide">Pick any card in the fan or shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <h3 data-text="paintHelp">Paint with five bottles</h3>
+ <p data-text="paintGuide">Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
+ <a id="tutorials" href="https://paint.warhammer.com/" target="_blank" rel="noopener noreferrer" data-text="tutorials" data-icon="external">Warhammer painting guides</a>
+ <h3 data-text="collectionHelp">Build your collection</h3>
+ <p data-text="collectionGuide">Search by card, paint, code or harmony. Use the heart to save a favorite. Choose Arrange to reorder your collection. Your order, favorites and draw progress stay in this browser.</p>
+ <p data-text="fallback" class="language-note"></p>
+ <small data-text="credit">Artwork is AI-generated. Swatches represent the target palette. Alternative paints are visual estimates and can vary in opacity and finish. Test mixes on a primed surface before painting your miniature.</small>
+ <a id="download" class="action" href="painters-grimoire.zip" download hidden data-text="download">Download the offline deck</a>
 </dialog>
 <div id="toast" role="status"></div>
 <noscript>Enable JavaScript to draw a card.</noscript>

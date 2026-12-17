@@ -138,6 +138,8 @@ dialog[open]{animation:appear .3s both}
 h2{font:500 38px/1.1 Book,serif;letter-spacing:-.02em}
 h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px 0 5px}
 #info p,#info small{color:var(--dim);line-height:1.6}
+#tutorials{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#tutorials svg{width:15px;height:15px}
 #info small{display:block;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
 .close{position:absolute;right:12px;top:12px;color:#ded7c3;z-index:4}
 .close svg{width:24px;height:24px}
@@ -395,4 +397,80 @@ td small{color:var(--dim);font-size:12px}
  .row{gap:6px}
  .role{font-size:10px}
  .brands button{font-size:12px}
+}
+
+/* Language picker and translated card layouts */
+.intro h1 b{font:inherit}
+.language{display:flex;align-items:center;gap:6px;position:relative;padding:7px 8px;cursor:pointer;border-radius:6px;color:var(--gold)}
+.language:hover{background:#fff1}
+.language:focus-within{outline:2px solid var(--gold)}
+.language b{font:600 13px DM,sans-serif}
+.language:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:16px DM,sans-serif}
+.language option{background:#091b20;color:var(--cream)}
+.utilities .language svg{width:19px;height:19px}
+.language-note,#compare .language-note,#info .language-note{font:400 12px/1.45 DM,sans-serif;color:#d7c49d;margin:10px 0 14px}
+:lang(en) #info .language-note{display:none}
+.bottles:has(+ .language-note){margin-bottom:0}
+html:not(:lang(en)) .recipe{padding:7%;gap:8px;line-height:1.4;overflow-wrap:anywhere;hyphens:auto}
+html:not(:lang(en)) .recipe strong{font-size:8.2cqw}
+html:not(:lang(en)) .recipe .swatches{margin-top:1%}
+html:not(:lang(en)) .recipe span:nth-child(4){margin-top:1%;padding-top:4%}
+html:not(:lang(en)) .cardName{font-size:9.25cqw}
+html:not(:lang(en)) .face .overline{font-size:clamp(7px,3.6cqw,12px);letter-spacing:.12em}
+html:not(:lang(en)) .row-actions{flex-wrap:wrap}
+html:not(:lang(en)) .role{display:block;max-width:28%;overflow-wrap:anywhere}
+html:not(:lang(en)) td,html:not(:lang(en)) th{overflow-wrap:anywhere}
+html:not(:lang(en)) .row a{overflow-wrap:anywhere;min-width:0}
+html:not(:lang(en)) .matcher{gap:10px}
+html:not(:lang(en)) .matcher button{text-align:right}
+html:not(:lang(en)) .tools{flex-wrap:wrap}
+html:not(:lang(en)) #toast{white-space:normal;text-align:center;width:max-content;max-width:90vw}
+:is(:lang(zh),:lang(ja)) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Noto Serif CJK TC","Songti TC","Yu Mincho",serif;letter-spacing:.02em}
+html:lang(ja) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Yu Mincho","Noto Serif CJK JP",serif}
+html:lang(zh-Hans) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Songti SC","Noto Serif CJK SC",serif}
+html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
+@media(max-width:1150px) and (min-width:801px){
+ nav{gap:10px}
+ .brand{font-size:17px;gap:6px}
+ .utilities{gap:3px}
+ header{padding-inline:2%}
+}
+@media(max-width:950px) and (min-width:801px){
+ nav a{gap:5px;font-size:14px}
+ .brand img{width:26px}
+ html:not(:lang(en)) .recipe{font-size:13px}
+}
+@media(max-width:540px){
+ .language{gap:4px;padding:6px}
+ .utilities{gap:1px}
+ nav{gap:2vw}
+ .categories button{padding:8px;font-size:13px}
+ .intro h1{font-size:clamp(31px,8.6vw,42px)}
+ .intro .ornament{width:7vw}
+ html:not(:lang(en)) .recipe{gap:6px;font-size:13px}
+ .artBtns{gap:12px}
+ .artBtns .text-btn{font-size:12px}
+ #shuffle{padding-inline:24px}
+ .tools select{min-width:0}
+ #reorder{flex-wrap:wrap;text-align:center}
+ .pager .primary{padding-inline:10px}
+}
+@media(max-width:390px){
+ .utilities .language svg{display:none}
+ .utilities button{width:30px}
+ .brand img{width:25px}
+ .brand{font-size:14px;gap:4px}
+ nav{gap:2vw}
+ nav a{gap:4px;font-size:12px}
+ .row-actions .action{padding-inline:6px}
+ html:not(:lang(en)) .recipe{font-size:12.5px}
+ .categories button{padding-inline:4px}
+ .primary{font-size:16px}
+}
+@media(max-width:350px){
+ nav svg{display:none}
+ .intro .ornament{display:none}
+ .row-actions .pager{width:100%;justify-content:center}
+ .brand{font-size:13px}
 }

@@ -4,6 +4,7 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 
 ## At the painting table
 
+- Use the language menu in the header to choose English, Spanish, German, French, Japanese, Traditional Chinese or Simplified Chinese. On the first visit the site checks your browser languages and falls back to English. Your selection stays in `grimoire.language` and all languages share the same favorites, card order and draw history.
 - Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide. Reduced motion skips these animations.
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
 - **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
@@ -16,7 +17,7 @@ Run this command from the directory containing `index.html` with Python 3 instal
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and fonts are local. Only the product links need internet access. Browser permissions may limit clipboard or storage access.
+Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are local. Only the external product and tutorial links need internet access. Browser permissions may limit clipboard or storage access.
 
 ## Publish and extend
 
@@ -24,9 +25,13 @@ The site uses relative paths and requires no build. GitHub Pages publishes the r
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 
+Add the same card number to each edition in `translations.js` with a title, scene description, color theory, painting tip and five roles in paint order. Run `node --test tests/deck.test.mjs` to check completeness. Run `python tests/draw.py` with Playwright and Chromium installed to exercise desktop and touch controls.
+
 ## Paint references and artwork
 
-[The Army Painter](https://thearmypainter.com/) Warpaints Fanatic is the reference range. Swatches estimate the target color from bottle artwork. [Vallejo](https://vallejocolors.com/) Game Color and [Citadel Colour](https://citadelcolour.com/) Base and Layer alternatives are selected by hue and painting role. Citadel links and stock codes come from [Mighty Lancer Games](https://www.mightylancergames.co.uk/). The product links are stored alongside each paint.
+[The Army Painter](https://thearmypainter.com/) Warpaints Fanatic is the reference range. Swatches estimate the target color from bottle artwork. [Vallejo](https://vallejocolors.com/) Game Color and [Citadel Colour](https://citadelcolour.com/) Base and Layer alternatives are selected by hue and painting role.
+
+`regional.js` maps Vallejo codes to Spanish, German and French catalog names and records known Warhammer product pages. The site keeps English names searchable, including when a local name is displayed. The Army Painter regional listings use English names. Citadel uses English names, with regional Warhammer links where available and [Mighty Lancer Games](https://www.mightylancergames.co.uk/) as the default listing and source of stock codes. [Warhammer painting guides](https://paint.warhammer.com/) have their own language options.
 
 The matches are approximate. Swatches stay fixed as you change brands so you can see the target. Primer, lighting, coverage and finish affect the actual paint. Test a small patch before painting an army.
 
