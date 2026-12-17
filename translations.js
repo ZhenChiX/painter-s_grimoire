@@ -1,7 +1,8 @@
 const messages = {
   "en": {
     "spotlight": "Color Spotlight",
-    "spotHint": "Choose a color to highlight",
+    "spotHint": "Hover or click to highlight a color",
+    "spotTouch": "Tap a color to highlight it",
     "language": "Language",
     "title": "Miniature painting palettes",
     "main": "Main",
@@ -109,7 +110,8 @@ const messages = {
   },
   "es": {
     "spotlight": "Destacar colores",
-    "spotHint": "Elige un color para resaltarlo",
+    "spotHint": "Pasa el cursor o haz clic en un color",
+    "spotTouch": "Toca un color para resaltarlo",
     "language": "Idioma",
     "title": "Paletas para pintar miniaturas",
     "main": "Principal",
@@ -217,7 +219,8 @@ const messages = {
   },
   "de": {
     "spotlight": "Farben hervorheben",
-    "spotHint": "Farbe zum Hervorheben wählen",
+    "spotHint": "Farbe mit der Maus zeigen oder anklicken",
+    "spotTouch": "Farbe zum Hervorheben antippen",
     "language": "Sprache",
     "title": "Farbpaletten für Miniaturen",
     "main": "Hauptmenü",
@@ -325,7 +328,8 @@ const messages = {
   },
   "fr": {
     "spotlight": "Repérage des couleurs",
-    "spotHint": "Choisis une couleur à repérer",
+    "spotHint": "Survole une couleur ou clique dessus",
+    "spotTouch": "Touche une couleur pour la repérer",
     "language": "Langue",
     "title": "Palettes pour figurines",
     "main": "Navigation",
@@ -433,7 +437,8 @@ const messages = {
   },
   "ja": {
     "spotlight": "配色の見どころ",
-    "spotHint": "色を選んで塗る場所を確認",
+    "spotHint": "色にカーソルを合わせるかクリック",
+    "spotTouch": "色をタップして塗る場所を確認",
     "language": "言語",
     "title": "ミニチュア塗装の配色集",
     "main": "メインメニュー",
@@ -541,7 +546,8 @@ const messages = {
   },
   "zh-Hant": {
     "spotlight": "用色位置",
-    "spotHint": "選個顏色，看看用在哪裡",
+    "spotHint": "滑鼠移到色塊上或點選，查看用色位置",
+    "spotTouch": "輕點色塊，查看用色位置",
     "language": "語言",
     "title": "微縮模型配色",
     "main": "主選單",
@@ -649,7 +655,8 @@ const messages = {
   },
   "zh-Hans": {
     "spotlight": "用色位置",
-    "spotHint": "选个颜色，看看涂在哪里",
+    "spotHint": "悬停或点击色块，查看用色位置",
+    "spotTouch": "点按色块，查看用色位置",
     "language": "语言",
     "title": "微缩模型配色",
     "main": "主菜单",
