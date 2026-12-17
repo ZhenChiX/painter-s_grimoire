@@ -4,10 +4,11 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 
 ## At the painting table
 
+- Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide. Reduced motion skips these animations.
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
 - **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
 - Search the collection by card, color harmony, paint name or code across all three brands. Filter by genre and subject. Use **Arrange** to reorder cards by dragging or using the arrows.
-- Favorites, deck order, chosen brand and draw history stay in local browser storage for this site. They do not transfer to another device or host.
+- Favorites, deck order, chosen brand and draw history stay in local browser storage for this site. The heart toggles a card ID in `grimoire.favorites`. Reloading the page keeps this list. The reset arrow only clears draw history.
 
 ## Run locally
 
@@ -19,7 +20,7 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and fonts are local. 
 
 ## Publish and extend
 
-The site uses relative paths and requires no build. In GitHub **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages availability for private repositories depends on the account plan.
+The site uses relative paths and requires no build. GitHub Pages publishes the root of `gh-pages`. After testing a new `main` revision, fast-forward `gh-pages` to the same commit to publish it.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 

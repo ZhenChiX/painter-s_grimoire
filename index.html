@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="deck.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -32,14 +32,16 @@
 <section id="draw">
  <div class="intro">
    <h1><span class="ornament"></span>Draw a Card<span class="ornament"></span></h1>
-   <p>Discover a five-color palette for your next miniature.</p>
+   <p>Pick a card to reveal a five-color palette for your miniature.</p>
  </div>
- <button id="fan" aria-label="Draw a random palette">
+ <div id="fan" role="group" aria-label="Pick a card">
   <span class="sparkles" aria-hidden="true"></span>
-  <span class="sleeve far left"></span><span class="sleeve far right"></span>
-  <span class="sleeve near left"></span><span class="sleeve near right"></span>
-  <span class="sleeve top"></span>
- </button>
+  <div class="slot far left"><button class="pick" aria-label="Draw card 1 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot near left"><button class="pick" aria-label="Draw card 2 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot top"><button class="pick" aria-label="Draw card 3 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot near right"><button class="pick" aria-label="Draw card 4 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+  <div class="slot far right"><button class="pick" aria-label="Draw card 5 of 5"></button><span class="sleeve" aria-hidden="true"></span></div>
+ </div>
  <div class="draw-controls">
   <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
   <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" aria-label="Reset deck" data-icon="reset"></button></div>
@@ -69,7 +71,7 @@
  <button class="close" data-icon="x" aria-label="Close"></button>
  <h2 id="info-title">Using the deck</h2>
  <h3>Draw a palette</h3>
- <p>Shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
+ <p>Pick any card in the fan or shuffle to draw one of 40 illustrated schemes. Each card appears once before the deck refills. Use the circular arrow to start fresh at any time.</p>
  <h3>Paint with five bottles</h3>
  <p>Choose one brand for all five colors. Compare shows suggested alternatives by role. Paint names open product references, including retailer listings for Citadel. Copy a swatch’s hex code for digital work, or copy the entire paint list. Flip the card for color theory and a recipe using just those five paints.</p>
  <h3>Build your collection</h3>

@@ -85,76 +85,157 @@ function remaining(){
 }
 function reset(){
  if(busy)return;
- drawn=[];save('drawn',drawn);remaining();message('All '+ids.length+' cards are back in the deck');
+ drawn=[];save('drawn',drawn);deal();remaining();message('All '+ids.length+' cards are back in the deck');
 }
 $('#reset').onclick=reset;
 remaining();
 const glints=[[0,35],[6,14],[20,8],[77,7],[84,12],[95,30],[98,66],[61,94],[21,93],[1,65],[13,79],[94,86],[67,1],[30,1]];
 $('.sparkles').innerHTML=glints.map(([l,t],i)=>`<span class="glint" style="--l:${l}%;--t:${t}%;--size:${i%3===1?14:7}px;--d:-${i*.75}s"></span>`).join('');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const sleeves = [...fan.querySelectorAll('.sleeve')];
+const slots = [...fan.querySelectorAll('.slot')];
+const sleeves = slots.map(slot=>slot.querySelector('.sleeve'));
+let hand = [];
+
+// Deal before the click so each position has a real face ready for the turn.
+function deal(){
+ const available = drawn.length===ids.length ? ids : ids.filter(id=>!drawn.includes(id));
+ const pool = available.slice();
+ hand = slots.map((slot)=>{
+  // With fewer than five remaining, keep all positions playable.
+  if(!pool.length)pool.push(...available);
+  const [id] = pool.splice(Math.floor(Math.random()*pool.length),1);
+  const flight=document.createElement('span');
+  flight.className='flight';
+  flight.setAttribute('aria-hidden','true');
+  flight.innerHTML=`<span class="card-back"></span><span class="face">${face(byId(id))}</span>`;
+  slot.querySelector('.flight')?.remove();
+  slot.append(flight);
+  flight.querySelector('img').decode().catch(()=>{});
+  return {id,flight};
+ });
+}
+deal();
 
 async function shuffleDeck(){
- if(reduced.matches || !fan.animate)return;
- // Move only composited transforms. Preserve the fan angles even if the pointer moves.
- const turns=sleeves.map((card,i)=>{
-  const side=i%2===0?-1:1, outer=i<2;
-  const rest=getComputedStyle(card).transform;
-  const motion=i===4?[
+ fan.classList.add('shuffling');
+ const moves = sleeves.map((sleeve,i)=>{
+  const rest=getComputedStyle(sleeve).transform;
+  const side=i%2 ? -1 : 1;
+  return sleeve.animate([
    {transform:rest},
-   {transform:'translate3d(0, 4%, 0) scale(.96)',offset:.35},
-   {transform:'translate3d(-38%,-5%,0) rotate(-10deg)',offset:.7},
-   {transform:'translate3d(0,-10%,0) scale(1.09)'}
-  ]:[
-   {transform:rest},
-   {transform:`translate3d(${side*(outer?115:74)}%,6%,0) rotate(${side*14}deg)`,offset:.31},
-   {transform:`translate3d(${-side*(outer?18:8)}%,1%,0) rotate(${-side*5}deg)`,offset:.76},
-   {transform:`translate3d(${side*(outer?14:7)}%,2%,0) rotate(${side*4}deg)`}
-  ];
-  return card.animate(motion,{duration:300,fill:'forwards',easing:'linear'});
+   {transform:'translate(0,6%) rotate(0deg)',offset:.34},
+   {transform:'translate('+side*(30+i*8)+'%,-2%) rotate('+side*9+'deg)',offset:.65},
+   {transform:rest}
+  ],{duration:280,easing:'ease-in-out'});
  });
- await Promise.allSettled(turns.map(a=>a.finished));
- const origin=sleeves[4].getBoundingClientRect();
- turns.forEach(a=>a.cancel());
- return origin;
+ await Promise.allSettled(moves.map(m=>m.finished));
+ fan.classList.remove('shuffling');
 }
 
-function turnOver(origin){
- const target=$('#flip'), rect=target.getBoundingClientRect();
- const dx=origin.left+origin.width/2-rect.left-rect.width/2;
- const dy=origin.top+origin.height/2-rect.top-rect.height/2;
- const start=origin.width/rect.width;
- const back=document.createElement('span');
- back.className='flying-back';
- target.append(back);
- const opts={duration:320,easing:'cubic-bezier(.37,.14,.24,.98)'};
- const from='translate3d('+dx+'px,'+dy+'px,0) scale('+start+')';
- const end='translate3d(0,0,0) scale(1)';
- target.animate([{transform:from},{transform:end}],opts);
- back.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],{...opts,fill:'both'})
-     .finished.finally(()=>back.remove());
- target.querySelector('.turn').animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],opts);
+function pose(sleeve){
+ const rect=sleeve.getBoundingClientRect();
+ const matrix=new DOMMatrixReadOnly(getComputedStyle(sleeve).transform);
+ const scale=Math.hypot(matrix.a,matrix.b);
+ return {x:rect.left+rect.width/2, y:rect.top+rect.height/2,
+  width:sleeve.offsetWidth*scale,height:sleeve.offsetHeight*scale,
+  angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI};
 }
-async function draw(){
- if(busy)return;
+
+function at(x,y,angle,sx,sy=sx){
+ return 'translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scale('+sx+','+sy+')';
+}
+
+// Only transform the two preloaded sides of the chosen card. The paint
+// sheet is created after the flip, so laying out its rows cannot stall it.
+async function reveal(index){
+ const slot=slots[index], start=pose(sleeves[index]);
+ const {flight}=hand[index];
+ const front=flight.querySelector('.face'), back=flight.querySelector('.card-back');
+ slot.classList.add('chosen');
+ const w=flight.offsetWidth,h=flight.offsetHeight;
+ const scale=Math.min(start.width*1.22/w,innerHeight*.65/h);
+ const mx=Math.max(w*scale*.54,Math.min(innerWidth-w*scale*.54,start.x));
+ const my=Math.max(h*scale*.53,Math.min(innerHeight-h*scale*.53,start.y-start.height*.06));
+ const raised=at(mx-w/2,my-h/2,0,scale);
+ const timing={duration:420,easing:'cubic-bezier(.35,.06,.25,1)',fill:'both'};
+ const lift=flight.animate([
+  {transform:at(start.x-w/2,start.y-h/2,start.angle,start.width/w,start.height/h)},
+  {transform:raised}
+ ],{...timing,easing:'cubic-bezier(.2,.65,.24,1)'});
+ const turns=[
+  back.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],timing),
+  front.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],timing)
+ ];
+ const cancel=()=>lift.cancel();
+ const escape=e=>{if(e.key==='Escape')cancel()};
+ window.addEventListener('keydown',escape);
+ window.addEventListener('hashchange',cancel);
+ try{
+  await lift.finished;
+  return page==='draw' ? {mx,my,width:w*scale,height:h*scale} : null;
+ }catch{
+  return null;
+ }finally{
+  window.removeEventListener('keydown',escape);
+  window.removeEventListener('hashchange',cancel);
+  lift.cancel();
+  turns.forEach(a=>a.cancel());
+  slot.classList.remove('chosen');
+ }
+}
+
+// Move the actual face to its reading position, outside the sheet's scroll area.
+async function settle(slot,from){
+ const flip=$('#flip'), target=flip.getBoundingClientRect();
+ const {width:w,height:h}=target;
+ const flight=document.createElement('div');
+ flight.className='flight';
+ flight.setAttribute('aria-hidden','true');
+ flight.style.width=w+'px';
+ flight.style.height=h+'px';
+ flight.append(flip.querySelector('.face').cloneNode(true));
+ details.append(flight);
+ slot.classList.add('empty-slot');
+ details.classList.add('revealing');
+ const travel=flight.animate([
+  {transform:at(from.mx-w/2,from.my-h/2,0,from.width/w,from.height/h)},
+  {transform:at(target.left,target.top,0,1)}
+ ],{duration:235,easing:'cubic-bezier(.28,.05,.18,1)',fill:'both'});
+ const cancel=()=>travel.cancel();
+ details.addEventListener('close',cancel);
+ try{
+  await travel.finished.catch(()=>{});
+ }finally{
+  details.removeEventListener('close',cancel);
+  flight.remove();
+  details.classList.remove('revealing');
+  slot.classList.remove('empty-slot');
+ }
+}
+async function draw(index){
+ if(busy || page!=='draw')return;
  busy=true;
  try{
   if(details.open)details.close();
-  const pool=drawn.length===ids.length?ids:ids.filter(x=>!drawn.includes(x));
-  const id=pool[Math.floor(Math.random()*pool.length)];
-  const picture=new Image();
-  picture.src='art/'+id+'.webp';
-  picture.decode().catch(()=>{});
   chime();
-  const origin=await shuffleDeck();
+  const animate=!reduced.matches && !!fan.animate && !!window.DOMMatrixReadOnly;
+  if(index===undefined){
+   if(animate)await shuffleDeck();
+   index=Math.floor(Math.random()*slots.length);
+  }
   if(page!=='draw'||info.open)return;
+  const raised=animate ? await reveal(index) : null;
+  if(animate&&!raised)return;
+  const {id}=hand[index];
   if(drawn.length===ids.length)drawn=[];
   drawn.push(id);save('drawn',drawn);remaining();
   inspect(id,'draw');
-  if(origin)turnOver(origin);
+  if(raised)await settle(slots[index],raised);
+  deal();
  }finally{busy=false}
 }
-fan.onclick=$('#shuffle').onclick=draw;
+slots.forEach((slot,index)=>slot.querySelector('.pick').onclick=()=>draw(index));
+$('#shuffle').onclick=()=>draw();
 
 function favoriteButton(id){
  const selected=favs.has(id);
@@ -281,7 +362,7 @@ function inspect(id,from){
  details.classList.toggle('dealt',from==='draw');
  const c=byId(id), i=visible.indexOf(id);
  const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?'New deck':'Draw again'}</button>`:visible.length===1?'':`<button class="action" id="prev" aria-label="Previous card">${icon('prev')}</button><span>${i+1} / ${visible.length}</span><button class="action" id="next" aria-label="Next card">${icon('next')}</button>`;
- details.innerHTML=`<button class="close" aria-label="Close">${icon('x')}</button>
+ details.innerHTML=`<div class="sheet"><button class="close" aria-label="Close">${icon('x')}</button>
  <div class="detail-body">
  <div class="left-panel">
  <button id="flip" aria-label="Flip card for painting guide" aria-pressed="false">
@@ -300,10 +381,10 @@ function inspect(id,from){
  <div class="matcher"><span id="listType">${brand==='ap'?'Reference paints':'Approximate alternatives'}</span><button id="showCompare">Compare brands</button></div>
  <div class="bottles" aria-live="polite">${rows(c)}</div>
  <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}Copy paints</button><div class="pager">${next}</div></div>
- </div></div>`;
+ </div></div></div>`;
  if(!details.open)details.showModal();
 
- details.scrollTop=0;
+ $('.sheet').scrollTop=0;
 }
 function flip(){
  const btn=$('#flip'),turned=btn.getAttribute('aria-pressed')!=='true';
@@ -327,6 +408,7 @@ async function copy(value,notice){
 details.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('close'))details.close();
+ if(busy)return;
  if(b.dataset.fav){toggle(current);message(favs.has(current)?'Saved to favorites':'Removed from favorites')}
  if(b.dataset.hex)copy(b.dataset.hex,'Copied '+b.dataset.hex);
  if(b.id==='flip'||b.id==='turn')flip();
