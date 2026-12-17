@@ -9,11 +9,12 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="deck.js?v=5"></script>
-<script defer src="translations.js?v=5"></script>
+<script defer src="translations.js?v=6"></script>
 <script defer src="regional.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="spotlight.js"></script>
+<script defer src="app.js?v=6"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -88,7 +89,7 @@
 <dialog id="details" aria-labelledby="card-title"></dialog>
 <dialog id="artwork" data-label="full" aria-label="Full artwork">
  <button class="close" data-label="close" aria-label="Close artwork" data-icon="x"></button>
- <img alt="">
+ <div class="viewer"></div>
 </dialog>
 <dialog id="compare" aria-labelledby="compare-title"></dialog>
 <dialog id="info" aria-labelledby="info-title">

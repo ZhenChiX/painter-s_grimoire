@@ -1,5 +1,7 @@
 const messages = {
   "en": {
+    "spotlight": "Color Spotlight",
+    "spotHint": "Choose a color to highlight",
     "language": "Language",
     "title": "Miniature painting palettes",
     "main": "Main",
@@ -106,6 +108,8 @@ const messages = {
     "shortSearch": "Search"
   },
   "es": {
+    "spotlight": "Destacar colores",
+    "spotHint": "Elige un color para resaltarlo",
     "language": "Idioma",
     "title": "Paletas para pintar miniaturas",
     "main": "Principal",
@@ -212,6 +216,8 @@ const messages = {
     "shortSearch": "Buscar"
   },
   "de": {
+    "spotlight": "Farben hervorheben",
+    "spotHint": "Farbe zum Hervorheben wählen",
     "language": "Sprache",
     "title": "Farbpaletten für Miniaturen",
     "main": "Hauptmenü",
@@ -318,6 +324,8 @@ const messages = {
     "shortSearch": "Suchen"
   },
   "fr": {
+    "spotlight": "Repérage des couleurs",
+    "spotHint": "Choisis une couleur à repérer",
     "language": "Langue",
     "title": "Palettes pour figurines",
     "main": "Navigation",
@@ -424,6 +432,8 @@ const messages = {
     "shortSearch": "Rechercher"
   },
   "ja": {
+    "spotlight": "配色の見どころ",
+    "spotHint": "色を選んで塗る場所を確認",
     "language": "言語",
     "title": "ミニチュア塗装の配色集",
     "main": "メインメニュー",
@@ -530,6 +540,8 @@ const messages = {
     "shortSearch": "検索"
   },
   "zh-Hant": {
+    "spotlight": "用色位置",
+    "spotHint": "選個顏色，看看用在哪裡",
     "language": "語言",
     "title": "微縮模型配色",
     "main": "主選單",
@@ -636,6 +648,8 @@ const messages = {
     "shortSearch": "搜尋"
   },
   "zh-Hans": {
+    "spotlight": "用色位置",
+    "spotHint": "选个颜色，看看涂在哪里",
     "language": "语言",
     "title": "微缩模型配色",
     "main": "主菜单",

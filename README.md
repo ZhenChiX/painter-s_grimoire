@@ -2,6 +2,16 @@
 
 Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
+## Color Spotlight demo
+
+[Try the ten-card tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–10. Close the tour to browse all 80. A gold target on a collection card marks a spotlight study.
+
+Hover over a color beneath the illustration or focus it with Tab to preview its placement. Click, tap, or press Space or Enter to keep it selected. Select it again or press Escape to clear it. The small dot marks a pinned color. **Artwork** opens a larger view with the same controls. The swatches in the paint list still copy hex codes.
+
+Highlights show selected painting examples. On The Last Sentinel, for instance, one blue picks out the knight’s armor and the other picks out stonework. Highlights follow the surface through lighter and darker passages. The choice of paint brand leaves these regions unchanged.
+
+Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
+
 ## At the painting table
 
 - Use the language menu in the header to choose English, Spanish, German, French, Japanese, Traditional Chinese or Simplified Chinese. On the first visit the site checks your browser languages and falls back to English. Your selection stays in `grimoire.language` and all languages share the same favorites, card order and draw history.
@@ -21,7 +31,7 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are 
 
 ## Publish and extend
 
-The site uses relative paths and requires no build. GitHub Pages publishes the root of `gh-pages`. After testing a new `main` revision, fast-forward `gh-pages` to the same commit to publish it.
+The site uses relative paths and requires no build. GitHub Pages publishes the root of `gh-pages`. This demo is a snapshot of `highlighted_demo` in the `highlighted_demo/` subdirectory of `gh-pages`. The stable site stays at the root. Refresh the subdirectory separately when publishing later demo changes.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 

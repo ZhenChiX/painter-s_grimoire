@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const paths={
+ spotlight:'<circle cx="12" cy="12" r="7.6"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
  expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  deck:'<rect x="7" y="3" width="13" height="17" rx="2" transform="rotate(12 13 11)"/><path d="M6 6 2 8l5 13 3-1M13 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -160,6 +161,16 @@ function chime(){
 $('#sound').onclick=()=>{audio=!audio;save('audio',audio);soundState();chime()};
 soundState();
 const artwork=$('#artwork');
+let spotlight=null;
+for(const dialog of [details,artwork]){
+ dialog.addEventListener('cancel',e=>{
+  if(spotlight?.clear())e.preventDefault();
+ });
+}
+artwork.addEventListener('close',()=>{
+ artwork.querySelector('.viewer').replaceChildren();
+ spotlight?.leaveZoom();
+});
 $('#artwork .close').onclick=()=>artwork.close();
 if(location.hostname.endsWith('.preview.chatgpt.site')||location.hostname.endsWith('--preview.chatgpt.site')||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
  fetch('painters-grimoire.zip',{method:'HEAD'}).then(r=>{$('#download').hidden=!r.ok||r.headers.get('content-type')?.includes('text/html')}).catch(()=>{});
@@ -283,6 +294,7 @@ async function settle(slot,from){
  const flight=document.createElement('div');
  flight.className='flight';
  flight.setAttribute('aria-hidden','true');
+ flight.inert=true;
  flight.style.width=w+'px';
  flight.style.height=h+'px';
  flight.append(flip.querySelector('.face').cloneNode(true));
@@ -345,7 +357,8 @@ function swatches(c){
  return `<span class="swatches">${paintList(c).map(p=>`<i style="background:${p.hex}" title="${p.role} · ${p.hex}"></i>`).join('')}</span>`
 }
 function art(c,lazy){return `<img class="art" loading="${lazy?'lazy':'eager'}" src="art/${c.number}.webp" alt="${c.scene}" width="610" height="610" draggable="false">`}
-function face(c,lazy=false){return `${art(c,lazy)}<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>${swatches(c)}`}
+function faceTitle(c){return `<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>`}
+function face(c,lazy=false){return `${art(c,lazy)}${faceTitle(c)}${swatches(c)}`}
 function render(){
  const term=normalize(query.value.trim());
  visible=order.filter(id=>{
@@ -371,7 +384,7 @@ function render(){
  document.querySelectorAll('.categories button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.text===category));
  grid.classList.toggle('arrange',arranging);
  grid.innerHTML=visible.map((id,index)=>`<article draggable="${arranging}" data-id="${id}">
- <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id),true)}</button>
+ <button class="face" data-show="${id}" ${arranging?'disabled':''}>${face(byId(id),true)}${hasSpotlight(id)?`<span class="spot-badge" title="${t.spotlight}" aria-label="${t.spotlight}">${icon('spotlight')}</span>`:''}</button>
  ${arranging?`<div class="moveRow"><button class="action" data-dir="-1" aria-label="${t.earlier}" ${index===0?'disabled':''}>${icon('prev')}</button>${icon('move')}<button class="action" data-dir="1" aria-label="${t.later}" ${index===visible.length-1?'disabled':''}>${icon('next')}</button></div>`:favoriteButton(id)}</article>`).join('');
  if(!visible.length){
   let none=page==='favorites'&&!favs.size;
@@ -380,7 +393,8 @@ function render(){
 }
 function clearFilters(){category='All';query.value='';subject.value=theory.value='';filters.setAttribute('aria-expanded','false')}
 function route(){
- const target=location.hash.slice(1);
+ const demo=location.hash==='#spotlight' && hasSpotlight(1);
+ const target=demo?'collection':location.hash.slice(1);
  page=['collection','favorites'].includes(target)?target:'draw';
  if(comparison.open)comparison.close();
  if(artwork.open)artwork.close();
@@ -394,6 +408,7 @@ function route(){
  }
  if(page!=='draw')render();
  window.scrollTo(0,0);
+ if(demo)inspect(1,'spotlight');
 }
 addEventListener('hashchange',route);
 route();
@@ -459,6 +474,7 @@ function selectBrand(key){
  document.querySelectorAll('[data-brand]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.brand===key));
  $('.bottles').innerHTML=rows(byId(current));
  $('#listType').textContent=key==='ap'?t.ref:t.alt;
+ spotlight?.renderSpot();
 }
 function compare(){
  const card=byId(current);
@@ -473,21 +489,24 @@ function compare(){
  $('#compare .close').onclick=()=>comparison.close();
  comparison.showModal();comparison.scrollTop=0;
 }
+function readingOrder(){
+ return source==='spotlight' ? ids.filter(hasSpotlight) : visible;
+}
 function inspect(id,from){
  const toast=$('#toast');document.body.append(toast);toast.classList.remove('visible');
  current=id; source=from;
  details.classList.toggle('dealt',from==='draw');
- const c=byId(id), i=visible.indexOf(id);
- const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?t.newDeck:t.again}</button>`:visible.length===1?'':`<button class="action" id="prev" aria-label="${t.prev}">${icon('prev')}</button><span>${i+1} / ${visible.length}</span><button class="action" id="next" aria-label="${t.next}">${icon('next')}</button>`;
+ const c=byId(id), sequence=readingOrder(), i=sequence.indexOf(id);
+ const next=from==='draw'?`<button class="primary" id="again">${icon('shuffle')}${drawn.length===ids.length?t.newDeck:t.again}</button>`:sequence.length===1?'':`<button class="action" id="prev" aria-label="${t.prev}">${icon('prev')}</button><span>${i+1} / ${sequence.length}</span><button class="action" id="next" aria-label="${t.next}">${icon('next')}</button>`;
+ const recipe=`<span class="overline">${t.theory}</span>
+   <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
+   <span class="overline">${t.tip}</span><span>${c.tip}</span>${swatches(c)}`;
  details.innerHTML=`<div class="sheet"><button class="close" aria-label="${t.close}">${icon('x')}</button>
  <div class="detail-body">
  <div class="left-panel">
- <button id="flip" aria-label="${t.turn}" aria-pressed="false">
-   <span class="turn"><span class="face">${face(c)}</span>
-   <span class="recipe"><span class="overline">${t.theory}</span>
-   <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
-   <span class="overline">${t.tip}</span><span>${c.tip}</span>${swatches(c)}</span></span>
- </button>
+ ${hasSpotlight(id)?spotlightCard(c):`<button id="flip" aria-label="${t.turn}" aria-pressed="false">
+  <span class="turn"><span class="face">${face(c)}</span><span class="recipe">${recipe}</span></span>
+ </button>`}
  <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button><button class="text-btn" id="turn">${icon('flip')}<span>${t.turn}</span></button></div>
  </div>
  <div class="right-panel">
@@ -500,19 +519,28 @@ function inspect(id,from){
  ${languageNote()}
  <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}${t.copy}</button><div class="pager">${next}</div></div>
  </div></div></div>`;
+ spotlight=hasSpotlight(id)?createSpotlight(c):null;
  if(!details.open)details.showModal();
 
  $('.sheet').scrollTop=0;
 }
 function flip(){
- const btn=$('#flip'),turned=btn.getAttribute('aria-pressed')!=='true';
- btn.setAttribute('aria-pressed',turned);
- btn.setAttribute('aria-label',turned?t.front:t.turn);
+ const btn=$('#flip');
+ const turned=spotlight ? btn.classList.toggle('turned') : btn.getAttribute('aria-pressed')!=='true';
+ if(spotlight){
+  spotlight.clear();
+  if(btn.contains(document.activeElement))$('#turn').focus({preventScroll:true});
+  btn.querySelector('.face').inert=turned;
+  btn.querySelector('.recipe').inert=!turned;
+ }else{
+  btn.setAttribute('aria-pressed',turned);
+  btn.setAttribute('aria-label',turned?t.front:t.turn);
+ }
  $('#turn span').textContent=turned?t.front:t.turn
 }
 function step(dir){
- const n=visible.length;if(n<2)return;
- inspect(visible[(visible.indexOf(current)+dir+n)%n],source);
+ const sequence=readingOrder(),n=sequence.length;if(n<2)return;
+ inspect(sequence[(sequence.indexOf(current)+dir+n)%n],source);
  $(dir>0?'#next':'#prev').focus({preventScroll:true})
 }
 async function copy(value,notice){
@@ -529,11 +557,14 @@ details.addEventListener('click',e=>{
  if(busy)return;
  if(b.dataset.fav){toggle(current);message(favs.has(current)?t.saved:t.removed)}
  if(b.dataset.hex)copy(b.dataset.hex,t.hexDone+' '+b.dataset.hex);
- if(b.id==='flip'||b.id==='turn')flip();
+ if(b.id==='flip'||b.id==='turn'||b.classList.contains('turn-hit'))flip();
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);
  if(b.id==='zoom'){
-  const img=$('#artwork img');img.src='art/'+current+'.webp';img.alt=byId(current).scene;
-  artwork.showModal()
+  if(spotlight)spotlight.zoom();
+  else{
+   artwork.querySelector('.viewer').innerHTML=art(byId(current),false);
+   artwork.showModal();
+  }
  }
  if(b.dataset.brand)selectBrand(b.dataset.brand);
  if(b.id==='showCompare')compare();
@@ -542,7 +573,10 @@ details.addEventListener('click',e=>{
   const c=byId(current);copy([c.title,...paintList(c).map(p=>p.name+(p.name===p.english?'':' ('+p.english+')')+' — '+p.brand+' '+p.series+' '+p.code+' ('+p.role+')')].join('\n'),t.copied)
  }
 });
-details.onclose=()=>{if(page==='favorites')render()};
+details.onclose=()=>{
+ if(!details.open && location.hash==='#spotlight')history.replaceState(null,'','#collection');
+ if(page==='favorites')render();
+};
 details.onkeydown=e=>{
- if(source==='collection'&&visible.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(source!=='draw'&&readingOrder().length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 };

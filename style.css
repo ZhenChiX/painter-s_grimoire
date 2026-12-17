@@ -275,7 +275,7 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
  .brand{font-size:15px}
  .row-actions .action{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .artBtns{display:flex;align-items:center;gap:20px}
 .artBtns .text-btn{padding:4px 0;font-size:14px}
@@ -531,4 +531,44 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 @media(max-height:450px) and (max-width:1180px){
  .dock{max-height:45svh;overflow-y:auto}
  .dock:before{display:none}
+}
+
+/* Color Spotlight. The selected region uses the original painting, at full color. */
+.spot-badge{position:absolute;top:5%;left:7%;display:grid;place-items:center;width:30px;aspect-ratio:1;background:#07141ae8;color:var(--gold);border:1px solid var(--line);border-radius:50%}
+.spot-badge svg{width:17px;height:17px}
+#flip.turned .turn{transform:rotateY(180deg)}
+#flip.interactive .recipe{text-align:center}
+.interactive .turn-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit}
+.turn-hit:focus-visible{outline-offset:-6px}
+.spot-art{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden;border-radius:2%;isolation:isolate}
+.spot-art .art{transition:filter .22s ease}
+.spot-art.dim .art{filter:saturate(.23) brightness(.44)}
+.spot-layer,.spot-layer:after{position:absolute;inset:0;pointer-events:none}
+.spot-layer{opacity:0;transition:opacity .21s ease}
+
+.spot-layer:after{content:"";inset:1px;background:var(--picture) center/cover;mask:var(--mask) center/100% 100% no-repeat}
+.spot-layer.lit{opacity:1;filter:brightness(1.07) drop-shadow(0 0 2px #ffe7a567) drop-shadow(0 0 6px var(--tint))}
+.spot-controls{display:flex;align-items:center;flex-direction:column;gap:6px;position:relative;z-index:2}
+.spot-palette{display:flex;gap:0;width:100%;max-width:390px}
+.spot-key{flex:1;min-width:0;padding:4px 3px;height:46px;position:relative;border-radius:6px}
+.spot-key span{height:100%;width:100%;background:var(--color);border-radius:4px;box-shadow:inset 0 0 0 1px #fff4;transition:transform .2s,box-shadow .2s}
+.spot-key.lit span{box-shadow:0 0 0 1.5px #0a1716,0 0 0 3px var(--gold),0 1px 14px #f1b14d48;transform:translateY(-2px)}
+.spot-key[aria-pressed=true]:after{content:"";position:absolute;width:6px;height:6px;bottom:10px;border-radius:50%;background:#fff5d8;box-shadow:0 0 0 1px #08151dbb}
+.spot-key:focus-visible{outline-offset:0;outline:2px dashed white}
+.spot-caption{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--gold);font-size:13px;line-height:1.3;min-height:20px}
+.spot-caption svg{width:15px;height:15px}
+.bottles .row{position:relative}
+.bottles .row:before{content:"";position:absolute;inset:2px -8px;border-radius:6px;background:linear-gradient(90deg,#dca65122,#f8dca215);box-shadow:inset 2px 0 var(--gold);opacity:0;pointer-events:none;transition:opacity .2s}
+.bottles .spot-row:before{opacity:1}
+.spot-row .role{color:var(--gold);font-weight:600}
+#artwork .viewer{display:flex;flex-direction:column;align-items:center}
+#artwork .spot-art{width:min(91vw,calc(94svh - 112px),930px);border-radius:0}
+#artwork .spot-art img{width:100%;border-radius:0}
+#artwork .spot-controls{width:min(88vw,400px);padding:11px 12px 13px}
+#artwork .viewer>.art{border:none;border-radius:0}
+@media(max-width:570px){
+ .spot-caption{font-size:12px}
+ .spot-key{height:44px}
+ .spot-badge{width:25px}
+ .spot-badge svg{width:15px;height:15px}
 }
