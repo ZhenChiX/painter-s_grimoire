@@ -354,6 +354,7 @@ async function settle(slot,from){
 }
 async function draw(index){
  if(busy || page!=='draw')return;
+ const startHash=location.hash;
  busy=true;
  try{
   if(details.open)details.close();
@@ -363,9 +364,10 @@ async function draw(index){
    if(animate)await shuffleDeck();
    index=Math.floor(Math.random()*slots.length);
   }
-  if(page!=='draw'||info.open)return;
+  if(page!=='draw'||location.hash!==startHash||info.open)return;
   const raised=animate ? await reveal(index) : null;
-  if(animate&&!raised)return;
+  // A suppressed animation can finish before the browser dispatches hashchange.
+  if(location.hash!==startHash || (animate&&!raised))return;
   const {id}=hand[index];
   if(drawn.length===ids.length)drawn=[];
   drawn.push(id);save('drawn',drawn);remaining();

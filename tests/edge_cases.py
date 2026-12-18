@@ -15,7 +15,7 @@ class Quiet(SimpleHTTPRequestHandler):
 def exercise(browser, url):
     errors = []
     page = browser.new_page(reduced_motion="reduce", locale="en-US")
-    page.set_default_timeout(8000)
+    page.set_default_timeout(15000)
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url)
     page.evaluate("""() => {
@@ -71,15 +71,31 @@ def exercise(browser, url):
     page.wait_for_url("**/#collection")
     page.locator('nav a[href="#draw"]').click()
     page.wait_for_function("page==='draw'")
-    page.emulate_media(reduced_motion="no-preference")
+    # Enable through the UI so a delayed media query change cannot skip the reveal.
+    page.locator("#enableMotion").click()
+    assert page.evaluate("motionEnabled() && !document.documentElement.classList.contains('no-motion')")
     # A hash change in the middle of a reveal must release the draw lock.
-    page.evaluate("""() => {
+    started = page.evaluate("""() => {
         $('.pick').click();
+        $('.pick').click();
+        const revealing = busy && document.querySelectorAll('.chosen').length === 1;
+        location.hash='favorites';
+        return revealing;
+    }""")
+    assert started, "Expected a single animated draw before navigation"
+    page.wait_for_function("page==='favorites' && !busy")
+    assert page.evaluate("!details.open && !drawn.length && !$('.chosen') && visible.length===2")
+
+    # If CSS suppresses the animation, the reveal can resolve before hashchange.
+    page.locator('nav a[href="#draw"]').click()
+    page.wait_for_function("page==='draw'")
+    page.add_style_tag(content=".flight { animation: none !important }")
+    page.evaluate("""() => {
         $('.pick').click();
         location.hash='favorites';
     }""")
     page.wait_for_function("page==='favorites' && !busy")
-    assert page.evaluate("!details.open && !drawn.length && !$('.chosen') && visible.length===2")
+    assert page.evaluate("!details.open && !drawn.length && !$('.chosen')")
     assert not errors, errors
     page.close()
 

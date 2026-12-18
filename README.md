@@ -47,6 +47,8 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are 
 
 [Production](https://painters-grimoire.techdemo.workers.dev/) uses `main` through Cloudflare Workers Builds. The static Worker is defined in `wrangler.jsonc`. Keep `.assetsignore` in sync when adding runtime files. It limits the published files to the app, artwork, fonts and spotlight masks. Use `npx wrangler dev` to test the same asset rules locally. Cloudflare Web Analytics loads only on the production hostname. The three tabs use hash links for static hosting, so path reports can group these views under the same URL.
 
+Cloudflare's [branch control](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) uses `main` for production with `npx wrangler deploy`. With Preview Builds enabled, every other branch also triggers `npx wrangler preview`, which requires the empty `previews` block in `wrangler.jsonc`. For production-only Cloudflare builds, disable Preview Builds under Settings → Build → Branch control. GitHub Pages operates independently.
+
 [GitHub Pages](https://zhenchix.github.io/painter-s_grimoire/) is the review site. Publish the runtime files from `highlighted_demo` at the root of `gh-pages` including `.nojekyll`, `index.html`, root CSS, JS and SVG files, and the `art`, `fonts` and `spotlights` directories. There is no build step. Keep `main` unchanged until review is complete.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
