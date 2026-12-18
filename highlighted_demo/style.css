@@ -71,7 +71,32 @@ h1{font:500 clamp(54px,5.6vw,86px)/1.08 Book,Georgia,serif;letter-spacing:-.035e
 .slot.chosen .sleeve,.slot.empty-slot .sleeve{visibility:hidden}
 .slot .flight{width:320px;height:450px;display:none}
 .slot.chosen .flight{display:block;z-index:20}
-.slot .flight .face{transform:rotateY(-180deg)}
+.slot.chosen .flight .face{animation:showFace 420ms linear both}
+.slot.chosen .card-back{animation:hideBack 420ms linear both}
+@keyframes shuffleSleeve{
+ 34%{transform:translate(0,6%) rotate(0deg)}
+ 65%{transform:translate(var(--scatter),-2%) rotate(var(--tilt))}
+}
+@keyframes moveCard{from{transform:var(--from)}to{transform:var(--to)}}
+/* Stop each surface at the edge, even with backface culling disabled. */
+@keyframes hideBack{
+ from{transform:rotateY(0);animation-timing-function:ease-in}
+ 50%{transform:rotateY(90deg);visibility:visible}
+ 50.01%,to{transform:rotateY(90deg);visibility:hidden}
+}
+@keyframes showFace{
+ from,49.99%{transform:rotateY(-90deg);visibility:hidden}
+ 50%{transform:rotateY(-90deg);visibility:visible;animation-timing-function:ease-out}
+ to{transform:rotateY(0)}
+}
+@keyframes foldAway{
+ from{transform:perspective(1400px) rotateY(0)}
+ to{transform:perspective(1400px) rotateY(var(--edge))}
+}
+@keyframes foldOpen{
+ from{transform:perspective(1400px) rotateY(calc(-1 * var(--edge)))}
+ to{transform:perspective(1400px) rotateY(0)}
+}
 .slot .face .overline{font-size:13px}
 .sparkles{position:absolute;inset:0;pointer-events:none}
 .glint{height:var(--size);width:var(--size);top:var(--t);left:var(--l);filter:drop-shadow(0 0 5px #ffde96);animation:twinkle 3.8s infinite alternate ease-in-out;animation-delay:var(--d);background:#ffe2a1}
@@ -91,7 +116,7 @@ h1{font:500 clamp(54px,5.6vw,86px)/1.08 Book,Georgia,serif;letter-spacing:-.035e
 #reset:hover svg{transform:rotate(-50deg)}
 #reset svg{transition:.25s}
 
-#draw{--cw:min(17.1vw,26svh,267px);padding:28px 0 32px;gap:clamp(32px,5.8svh,70px)}
+#draw{--cw:min(17.1vw,26svh,267px);padding:28px 0 32px;gap:clamp(32px,5.8svh,70px);scroll-margin-top:var(--header)}
 #library{max-width:1440px;margin:auto;padding:54px 5% 85px}
 #library h1{font-size:60px;margin:0 auto 35px}
 .tools,#reorder{margin:0 auto 30px;gap:16px}
@@ -105,17 +130,19 @@ input{min-width:0;width:198px;outline:none;background:none;border:0;font-size:15
 input::placeholder{color:#b5bfbf}
 .search:focus-within{border-color:var(--gold)}
 .search input:focus-visible{outline:none}
-#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+/* Scale labels with the number of grid columns. Older WebKit versions can
+   re-enter layout on rotation when every card is a size container. */
+#grid{--label-size:min(2vw,28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
 article{position:relative;transition:transform .25s;box-shadow:0 7px 22px #0004;border-radius:12px}
 article:hover{transform:translateY(-4px)}
-.face,.recipe{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;position:relative;background:linear-gradient(160deg,#143037,#09181e 56%,#102627);width:100%;padding:4%;border-radius:4%/3%;border:1px solid #c99e62;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b491526b;overflow:hidden;text-align:center;container-type:inline-size}
+.face,.recipe{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;position:relative;background:linear-gradient(160deg,#143037,#09181e 56%,#102627);width:100%;padding:4%;border-radius:4%/3%;border:1px solid #c99e62;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b491526b;overflow:hidden;text-align:center}
 article .face:hover{color:var(--cream);border-color:#fee09b;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b491528a,0 5px 30px #f6c56515}
 .art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2%;border:1px solid #cca35a77;pointer-events:none}
 .overline{display:block;font:600 11px/1.4 DM,sans-serif;color:var(--gold);letter-spacing:.19em;text-transform:uppercase}
-.face .overline{font-size:clamp(9px,4.15cqw,13px);margin-top:6cqw}
-.cardName{font:500 10.35cqw/1.3 Book,serif;display:block;letter-spacing:-.015em;margin:1.7cqw -3cqw 4cqw}
-.swatches{display:flex;gap:1.4cqw;margin:0 1cqw 2cqw}
-.swatches i{flex:1;display:block;height:10.7cqw;box-shadow:0 0 0 1px #f9e6bc44 inset;border-radius:1cqw}
+.face .overline{font-size:clamp(9px,calc(var(--label-size,30px) * .4),13px);margin-top:6%}
+.cardName{font:500 var(--label-size,30px)/1.3 Book,serif;display:block;letter-spacing:-.015em;margin:1.7% -3% 4%}
+.swatches{display:flex;gap:1.4%;margin:0 1% 2%}
+.swatches i{flex:1;display:block;padding-top:10.9%;box-shadow:0 0 0 1px #f9e6bc44 inset;border-radius:3px}
 .fav{border:1px solid var(--line)}
 article .fav{position:absolute;right:7%;top:5%;width:35px;height:35px;background:#07141ace;border-color:#fff3}
 .fav[aria-pressed=true]{color:var(--gold)}
@@ -143,17 +170,32 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
 #info small{display:block;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
 .close{position:absolute;right:12px;top:12px;color:#ded7c3;z-index:4}
 .close svg{width:24px;height:24px}
-#details{width:min(94%,930px);overflow:visible;background:transparent;border:none;box-shadow:none}
+/* Card reader. Size the front independently of the length of the painting notes. */
+#details{--view:100vh;width:min(96%,1120px);max-width:100%;max-height:calc(var(--view) - 28px);overflow:visible;background:transparent;border:none;box-shadow:none}
+@supports(height:100dvh){
+ #details{--view:100dvh}
+}
 .sheet{max-height:inherit;overflow:auto;overscroll-behavior:contain;background:linear-gradient(120deg,#183134,#07171c 65%)}
-.detail-body{display:grid;grid-template-columns:42% minmax(0,1fr);gap:5%;padding:40px;align-items:center}
-.left-panel{display:flex;flex-direction:column;align-items:center;min-width:0}
-#flip{width:100%;perspective:1400px;color:var(--cream);border-radius:13px}
-.turn{display:grid;width:100%;transition:transform .34s ease;transform-style:preserve-3d}
-.turn>*{backface-visibility:hidden;grid-area:1/1;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b4915299,0 10px 27px #0006}
-.recipe{transform:rotateY(180deg);justify-content:center;gap:14px;padding:9%;align-items:center;font-size:clamp(14px,1.55vw,16px);color:#dbe5de}
-.recipe strong{font:500 10cqw/1.1 Book,serif;color:var(--cream)}
-.recipe span:nth-child(4){margin-top:3%;border-top:1px solid var(--line);padding-top:7%;width:100%}
-.recipe .swatches{width:100%;margin:5% 0 0}
+.detail-body{display:grid;grid-template-columns:min(46%,max(305px,calc(var(--view) - 310px))) minmax(0,1fr);gap:4%;padding:clamp(18px,3vh,34px) clamp(20px,3vw,36px);align-items:center}
+.left-panel{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#flip{width:100%;color:var(--cream);border-radius:13px}
+.turn{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}
+.turn>*{grid-area:1/1;box-shadow:inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b4915299,0 10px 27px #0006}
+/* Keep the front's footprint on the back. No stacked 3D surfaces in WebKit. */
+#flip .face[inert]{visibility:hidden;opacity:0}
+#flip .recipe[inert]{display:none}
+#flip[data-flipping] .turn{pointer-events:none}
+#details .face{padding:3%}
+#details .face .overline{margin-top:14px;font-size:12px}
+#details .cardName{font-size:min(3.45vw,clamp(25px,calc(8.4vh - 26px),39px));line-height:1.32;margin:0 0 6px}
+html:is(:lang(zh),:lang(ja)) #details .cardName{line-height:1.45}
+#details .spot-palette{max-width:none}
+.recipe{justify-content:center;align-items:center;gap:12px;padding:7%;font-size:clamp(15px,1.3vw,17px);line-height:1.45;color:#dbe5de;overflow-wrap:anywhere;hyphens:auto}
+.recipe strong{font:500 min(3vw,32px)/1.12 Book,serif;color:var(--cream)}
+.recipe span:nth-child(4){margin-top:2%;border-top:1px solid var(--line);padding-top:5%;width:100%}
+#turn{margin-top:4%;min-height:44px;font-size:14px}
+.artBtns{display:flex;align-items:center;justify-content:center;width:100%;margin-top:6px}
+.artBtns .text-btn{padding:4px 10px;margin:0;min-height:44px}
 .text-btn{font-size:14px;color:var(--gold);margin-top:18px}
 .right-panel{min-width:0}
 .right-panel h2{font-size:clamp(34px,3.6vw,46px);margin:9px 0 4px}
@@ -181,18 +223,15 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
  .intro p{font-size:17px;margin-top:6px}
  .draw-controls{gap:17px}
  .primary{min-height:54px}
- .detail-body{padding:28px 34px;grid-template-columns:39% 1fr}
  .row{padding:10px 0}
 }
 @media(max-width:1100px){
- #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #grid{--label-size:2.65vw;grid-template-columns:repeat(3,minmax(0,1fr))}
  header{display:flex;justify-content:space-between;padding:0 3%}
  nav{gap:17px}
  .brand{font-size:18px;gap:9px}
  .brand img{width:34px}
- .detail-body{padding:32px 25px;gap:4%;grid-template-columns:40% minmax(0,1fr)}
  .row{gap:10px}.sample{width:42px;height:42px}
- .recipe{gap:10px}
  .utilities{gap:4px}
  #draw{--cw:min(21vw,25svh)}
 }
@@ -216,13 +255,9 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
  .ornament{width:9vw}
  .intro p{font-size:16px}
  #library{padding:32px 4% 55px}
- #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #grid{--label-size:4.1vw;grid-template-columns:repeat(2,minmax(0,1fr))}
  #library h1{font-size:46px;margin-bottom:24px}
- .detail-body{display:flex;flex-direction:column;gap:25px;padding:27px 22px}
- .left-panel{width:min(82%,310px)}
  .right-panel{width:100%}
- #details{width:min(96%,500px);max-width:96%;max-height:94svh}
- .recipe{padding:8%;font-size:14px;gap:8px;line-height:1.45}
  .role{display:block}
  .close{position:sticky;float:right;right:6px;top:6px;background:#06161bdc;box-shadow:0 0 0 1px var(--line);margin:0 0 -40px -40px}
  .row-actions{gap:7px}
@@ -254,18 +289,14 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
  article .fav{width:29px;height:29px}
  article .fav svg{width:15px}
  .face .overline{font-size:8px}
- article .cardName{font-size:10.3cqw}
  .face{padding:5%}
  #reorder{font-size:13px}
  #original{font-size:12px;flex-shrink:0}
- .recipe{gap:7px}
  .row small{font-size:11px}
  .role{font-size:12px}
 }
 @media(max-width:390px){
  .role,.pager .primary svg{display:none}
- .detail-body{padding:26px 13px}
- .recipe{font-size:13px}
  .utilities{gap:0}
  nav a{font-size:13px;padding:0 3px}
  .ornament{width:6vw}
@@ -274,26 +305,32 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
  .brand{font-size:15px}
  .row-actions .action{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.motion-setting{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-block:12px;border-block:1px solid var(--line);font-weight:500}
+#motion{max-width:100%;min-height:44px;color:var(--cream);background:var(--night);font:16px DM,sans-serif;padding:6px 9px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.enable-motion{display:none;color:var(--gold);font-size:14px;min-height:44px;gap:6px}
+.enable-motion svg{width:16px;height:16px}
+.enable-motion:hover{text-decoration:underline;text-underline-offset:3px}
+.no-motion #enableMotion{display:flex}
+@media(min-width:801px) and (min-height:491px){
+ .no-motion .artBtns .enable-motion{display:flex;margin-left:auto;text-align:start}
+}
+.no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ .glint,dialog[open],#details.revealing .sheet,#details.revealing::backdrop{animation:none!important}
+ *,*::before,*::after{transition:none!important}
+}
 
-.artBtns{display:flex;align-items:center;gap:20px}
-.artBtns .text-btn{padding:4px 0;font-size:14px}
 .artBtns svg{width:17px;height:17px}
 #artwork{border-radius:8px;max-width:95vw;max-height:95svh}
 #artwork img{display:block;width:min(91vw,91svh,930px);height:auto}
 #artwork .close{position:absolute;top:9px;right:9px;margin:0;float:none;background:#06161bdb}
 #download{margin-top:18px;color:var(--gold)}
 @media(min-width:801px) and (max-width:880px){
- .artBtns{gap:10px}
- .artBtns .text-btn{font-size:13px}
  .pager .primary svg{display:none}
 }
 @media(max-width:540px){
  .role{display:block;font-size:11px}
  .row a{min-width:0}
- .left-panel{width:min(87%,310px)}
- .artBtns{gap:16px}
- .artBtns .text-btn{font-size:13px}
 }
 @media(max-width:355px){
  .row .sample{width:33px}
@@ -305,22 +342,13 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
 }
 @media(max-height:690px) and (min-width:801px){
  .row{padding:7px 0}
- .detail-body{padding:22px 34px;grid-template-columns:36% 1fr}
- .recipe{gap:6px;font-size:13px}
  .bottles{margin:14px 0}
 }
-@media(max-width:800px){
+@media(max-width:800px), (max-height:490px){
  .right-panel>h2,.right-panel>.overline{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
  .harmony{display:none}
- .detail-body{gap:0}
  .bottles{margin-top:12px}
  .row{padding:9px 0}
- .recipe{gap:6px}
- .recipe strong{font-size:9cqw}
- .artBtns .text-btn{margin-top:12px}
-}
-@media (min-width:801px) and (max-width:940px) {
- .recipe{font-size:13px;gap:7px}
 }
 
 body:has(dialog[open]) .glint{animation-play-state:paused}
@@ -334,7 +362,6 @@ body:has(dialog[open]) .glint{animation-play-state:paused}
 .flight .face,.card-back{position:absolute;inset:0;backface-visibility:hidden;will-change:transform}
 .card-back{border-radius:5%}
 .flight .face{box-shadow:0 12px 32px #0008,inset 0 0 0 3px #0e1b1d,inset 0 0 0 4px #b4915299}
-.left-panel{position:relative;z-index:1}
 /* Brand lists and comparison */
 #subject,#theory{font:500 14px DM,sans-serif;min-height:44px;cursor:pointer;padding:0 12px;border:1px solid var(--line);border-radius:6px;color:var(--cream);background:#09191d}
 #subject:focus-visible,#theory:focus-visible{outline:2px solid var(--gold)}
@@ -358,7 +385,6 @@ th i{display:block;border-radius:4px;width:40px;height:22px;margin-bottom:4px;bo
 td a,td small{display:block}
 td small{color:var(--dim);font-size:12px}
 @media(min-width:801px) and (max-height:800px){
- .detail-body{padding:22px 32px}
  .right-panel h2{font-size:35px;margin:6px 0 2px}
  .brands{margin-top:10px}
  .row{padding:7px 0}
@@ -411,12 +437,8 @@ td small{color:var(--dim);font-size:12px}
 .language-note,#compare .language-note,#info .language-note{font:400 12px/1.45 DM,sans-serif;color:#d7c49d;margin:10px 0 14px}
 :lang(en) #info .language-note{display:none}
 .bottles:has(+ .language-note){margin-bottom:0}
-html:not(:lang(en)) .recipe{padding:7%;gap:8px;line-height:1.4;overflow-wrap:anywhere;hyphens:auto}
-html:not(:lang(en)) .recipe strong{font-size:8.2cqw}
-html:not(:lang(en)) .recipe .swatches{margin-top:1%}
-html:not(:lang(en)) .recipe span:nth-child(4){margin-top:1%;padding-top:4%}
-html:not(:lang(en)) .cardName{font-size:9.25cqw}
-html:not(:lang(en)) .face .overline{font-size:clamp(7px,3.6cqw,12px);letter-spacing:.12em}
+html:not(:lang(en)) .cardName{font-size:calc(var(--label-size,30px) * .895)}
+html:not(:lang(en)) .face .overline{font-size:clamp(7px,calc(var(--label-size,30px) * .35),12px);letter-spacing:.12em}
 html:not(:lang(en)) .row-actions{flex-wrap:wrap}
 html:not(:lang(en)) .role{display:block;max-width:28%;overflow-wrap:anywhere}
 html:not(:lang(en)) td,html:not(:lang(en)) th{overflow-wrap:anywhere}
@@ -428,7 +450,6 @@ html:not(:lang(en)) #toast{white-space:normal;text-align:center;width:max-conten
 :is(:lang(zh),:lang(ja)) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Noto Serif CJK TC","Songti TC","Yu Mincho",serif;letter-spacing:.02em}
 html:lang(ja) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Yu Mincho","Noto Serif CJK JP",serif}
 html:lang(zh-Hans) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Songti SC","Noto Serif CJK SC",serif}
-html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
 @media(max-width:1150px) and (min-width:801px){
  nav{gap:10px}
  .brand{font-size:17px;gap:6px}
@@ -438,7 +459,6 @@ html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
 @media(max-width:950px) and (min-width:801px){
  nav a{gap:5px;font-size:14px}
  .brand img{width:26px}
- html:not(:lang(en)) .recipe{font-size:13px}
 }
 @media(max-width:540px){
  .language{gap:4px;padding:6px}
@@ -447,9 +467,6 @@ html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
  .categories button{padding:8px;font-size:13px}
  .intro h1{font-size:clamp(31px,8.6vw,42px)}
  .intro .ornament{width:7vw}
- html:not(:lang(en)) .recipe{gap:6px;font-size:13px}
- .artBtns{gap:12px}
- .artBtns .text-btn{font-size:12px}
  #shuffle{padding-inline:24px}
  .tools select{min-width:0}
  #reorder{flex-wrap:wrap;text-align:center}
@@ -463,7 +480,6 @@ html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
  nav{gap:2vw}
  nav a{gap:4px;font-size:12px}
  .row-actions .action{padding-inline:6px}
- html:not(:lang(en)) .recipe{font-size:12.5px}
  .categories button{padding-inline:4px}
  .primary{font-size:16px}
 }
@@ -472,6 +488,38 @@ html:is(:lang(zh),:lang(ja)) .recipe{line-height:1.58}
  .intro .ornament{display:none}
  .row-actions .pager{width:100%;justify-content:center}
  .brand{font-size:13px}
+}
+
+/* Leave room for the hand and draw controls when browser bars are visible. */
+@media(max-width:800px) and (max-height:620px){
+ body:not(.browsing){--header:88px}
+ body:not(.browsing) header{grid-template-rows:46px 41px}
+ #draw{--cw:min(25vw,20svh);padding:10px 0 14px;gap:4svh}
+ .intro h1{font-size:clamp(29px,8vw,36px)}
+ .intro p{font-size:14px;line-height:1.35;max-width:350px;margin:5px auto 0;padding:0 12px}
+ .draw-controls{gap:9px}
+ #shuffle{min-height:48px}
+}
+@media(max-width:509px) and (max-height:520px){
+ .intro p{display:none}
+ .no-motion .draw-controls{gap:5px}
+}
+@media(max-width:509px) and (max-height:450px){
+ .no-motion #draw{--cw:17svh;gap:3svh;padding:6px 0}
+}
+@media(min-width:510px) and (max-height:410px){
+ .world{background-size:cover}
+ #draw{--cw:min(13.2vw,calc(50svh - 58px));display:grid;grid-template-columns:54% minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:10px 0;padding:8px 2%}
+ #fan{grid-area:1/1/3/2}
+ .intro p,.intro .ornament{display:none}
+ .intro h1{font-size:clamp(22px,4.3vw,32px)}
+ .draw-controls{gap:6px}
+ #shuffle{min-height:46px;padding:6px 12px;font-size:14px;gap:8px}
+ .status{font-size:12px;gap:8px}
+}
+@media(min-width:510px) and (max-height:310px){
+ .no-motion .intro{position:absolute;clip-path:inset(50%)}
+ .no-motion .draw-controls{grid-area:1/2/3/3}
 }
 
 /* Collection navigation stays within reach while the title scrolls away. */
@@ -492,11 +540,6 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 #grid .face{height:100%}
 #grid.arrange .face{height:auto}
 #grid .swatches{margin-top:auto}
-#flip .face{justify-content:center}
-#flip .recipe{padding:6.5%;gap:7px;line-height:1.4;font-size:15px;overflow-wrap:anywhere;hyphens:auto}
-#flip .recipe strong{font-size:min(8.5cqw,26px)}
-#flip .recipe span:nth-child(4){margin-top:1%;padding-top:4%}
-#flip .recipe .swatches{margin:1% 0 0}
 @media(max-width:1180px){
  #filters{display:flex}
  #facets{width:100%;order:3;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}
@@ -518,7 +561,6 @@ header{position:sticky;top:0;z-index:12;background:#061218}
  #facets .categories{grid-column:1/-1;margin:0}
  #facets .categories button{flex:1;padding:6px 4px;min-height:38px}
  .dock:has([aria-expanded=true])+#grid article{scroll-margin-block-start:calc(var(--header) + 180px)}
- #flip .recipe{font-size:14px}
 }
 @media(max-width:570px){
  #filters span,.dock:not(.editing) #sort span{display:none}
@@ -532,14 +574,65 @@ header{position:sticky;top:0;z-index:12;background:#061218}
  .dock:before{display:none}
 }
 
+@media(max-width:800px), (max-height:490px){
+ #details{width:min(calc(100% - 8px),530px);max-height:calc(var(--view) - 10px)}
+ #details .sheet{border:0;box-shadow:0 12px 32px #0008}
+ .detail-body{display:flex;flex-direction:column;gap:0;padding:4px}
+ .left-panel{width:100%}
+ .right-panel{width:100%;padding:0 12px 12px}
+ #details .close{position:sticky;float:right;width:44px;height:44px;top:10px;right:10px;margin:0 0 -44px -44px;background:#05151bec;box-shadow:0 0 0 1px var(--line)}
+ #details .face{padding:10px}
+ #details .turn-hit{align-self:center;width:min(100%,max(188px,calc(var(--view) - 202px)))}
+ #details .face .overline{margin-top:12px;font-size:11px}
+ #details .cardName{font-size:min(8.1vw,39px);margin:0 0 4px}
+ .recipe{font-size:15px;padding:40px 6% 18px;gap:8px}
+ .recipe strong{font-size:min(6.9vw,28px)}
+ .recipe span:nth-child(4){margin-top:1%;padding-top:4%}
+ #turn{margin-top:2%}
+ .artBtns{margin-top:6px;padding:0 10px}
+ .artBtns .pager{gap:8px;font-size:13px}
+ .artBtns .action{width:44px;min-height:44px;padding:0}
+}
+@media(max-height:600px) and (max-width:800px), (max-height:490px){
+ #details .face{padding:8px}
+ #details .turn-hit{width:min(100%,max(162px,calc(var(--view) - 158px)))}
+ #details .face .overline{font-size:10px;margin-top:6px;line-height:1.2}
+ #details .cardName{font-size:min(7.2vw,28px);margin:0 0 1px}
+ #details .spot-controls{gap:2px}
+ #details .spot-caption{min-height:17px;font-size:12px}
+ .recipe{font-size:clamp(14px,4vw,15px);line-height:1.4;padding:29px 5% 14px;gap:7px}
+ .recipe .overline:first-child{padding:0 32px}
+ .recipe span:nth-child(4){padding-top:3%}
+}
+@media(min-width:510px) and (max-height:490px){
+ #details{width:min(calc(100% - 12px),850px)}
+ #details .face{--square:min(45vw,calc(var(--view) - 38px));display:grid;grid-template-columns:var(--square) minmax(0,1fr);min-height:calc(var(--square) + 18px);grid-template-rows:1fr auto 1fr;align-items:center;column-gap:14px;padding-right:16px;border-radius:14px}
+ #details .turn-hit{grid-area:1/1/4/2;width:100%}
+ #details .face .overline{align-self:end}
+ #details .cardName{font-size:min(4.1vw,28px);margin:5px 0 12px}
+ #details .spot-controls{align-self:start}
+ #details .spot-key{height:44px}
+ #details .recipe{padding:18px 7%;font-size:14px;gap:5px}
+ #details .recipe span:nth-child(4){margin-top:0;padding-top:8px}
+ #turn{margin-top:4px}
+}
+/* On short landscape screens, read each note down its own column. */
+@media(min-width:510px) and (max-height:300px){
+ #details .recipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:28px auto 1fr auto;gap:4px 26px;align-items:start;padding:12px 20px;line-height:1.32;border-radius:14px}
+ .recipe:after{content:"";position:absolute;inset:16px auto 16px 50%;border-left:1px solid var(--line)}
+ .recipe strong{grid-area:2/1;font-size:21px}
+ .recipe span:first-child{align-self:center;padding:0}
+ .recipe span:nth-child(3){grid-area:3/1/5/2}
+ #details .recipe span:nth-child(4){grid-area:1/2;border:none;padding:0 22px;align-self:center}
+ .recipe span:nth-child(5){grid-area:2/2/4/3}
+ #turn{grid-area:4/2;justify-self:center;margin:0}
+}
+
 /* Color Spotlight. The selected region uses the original painting, at full color. */
-#flip.turned .turn{transform:rotateY(180deg)}
-#flip.interactive .recipe{text-align:center}
 .turn-hint{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;background:#06161be6;border:1px solid #e1c17f73;color:var(--cream);border-radius:6px;font:500 12px/1.35 DM,sans-serif;padding:6px 9px;transition:opacity .18s}
 .turn-hint svg{width:16px;height:16px;color:var(--gold)}
 .turn-hit.dim .turn-hint{opacity:0}
 .turn-hit:focus-visible{outline-offset:2px}
-#turn{margin-top:5%;min-height:44px;font-size:14px}
 .spot-art{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden;border-radius:2%;isolation:isolate}
 .turn-hit .art{pointer-events:auto}
 .spot-art .art{transition:filter .22s ease}
@@ -547,7 +640,7 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 .spot-layer,.spot-layer:after{position:absolute;inset:0;pointer-events:none}
 .spot-layer{opacity:0;transition:opacity .21s ease}
 
-.spot-layer:after{content:"";inset:1px;background:var(--picture) center/cover;mask:var(--mask) center/100% 100% no-repeat}
+.spot-layer:after{content:"";inset:1px;background:var(--picture) center/cover;-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat}
 .spot-layer.lit{opacity:1;filter:brightness(1.07) drop-shadow(0 0 2px #ffe7a567) drop-shadow(0 0 6px var(--tint))}
 .spot-controls{display:flex;align-items:center;flex-direction:column;gap:6px;position:relative;z-index:2}
 .spot-palette{display:flex;gap:0;width:100%;max-width:390px}
@@ -569,11 +662,22 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 .bottles .spot-row:before{opacity:1}
 .spot-row .role{color:var(--gold);font-weight:600}
 #artwork .viewer{display:flex;flex-direction:column;align-items:center}
-#artwork .spot-art{width:min(91vw,calc(94svh - 112px),930px);border-radius:0}
+#artwork .spot-art{width:min(94vw,calc(94svh - 102px),930px);border-radius:0}
 #artwork .spot-art img{width:100%;border-radius:0}
 #artwork .spot-controls{width:min(88vw,400px);padding:11px 12px 13px}
 #artwork .viewer>.art{border:none;border-radius:0}
 @media(max-width:570px){
  .spot-caption{font-size:12px}
  .spot-key{height:44px}
+}
+@media(min-width:510px) and (max-height:490px){
+ #artwork .viewer{flex-direction:row}
+ #artwork .spot-art{width:min(94svh,50vw)}
+ #artwork .spot-controls{width:min(44vw,365px)}
+}
+/* Older Chromium releases understand vh but discard sizes containing svh. */
+@supports not (height:1svh){
+ #draw{--cw:min(24vw,23vh,265px);min-height:calc(100vh - var(--header));gap:4vh}
+ dialog{max-height:94vh}
+ #artwork .spot-art{width:min(94vw,calc(94vh - 102px),930px)}
 }

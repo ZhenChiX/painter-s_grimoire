@@ -1,5 +1,10 @@
 const messages = {
   "en": {
+    "motion": "Card animations",
+    "motionAuto": "Use device setting",
+    "motionOn": "On",
+    "motionOff": "Off",
+    "enableMotion": "Enable card animations",
     "spotlight": "Color Spotlight",
     "spotHint": "Hover or click to highlight a color",
     "spotTouch": "Tap a color to highlight it",
@@ -109,6 +114,11 @@ const messages = {
     "shortSearch": "Search"
   },
   "es": {
+    "motion": "Animaciones de las cartas",
+    "motionAuto": "Según el dispositivo",
+    "motionOn": "Activadas",
+    "motionOff": "Desactivadas",
+    "enableMotion": "Activar las animaciones de las cartas",
     "spotlight": "Destacar colores",
     "spotHint": "Pasa el cursor o haz clic en un color",
     "spotTouch": "Toca un color para resaltarlo",
@@ -218,6 +228,11 @@ const messages = {
     "shortSearch": "Buscar"
   },
   "de": {
+    "motion": "Kartenanimationen",
+    "motionAuto": "Wie im System",
+    "motionOn": "Ein",
+    "motionOff": "Aus",
+    "enableMotion": "Kartenanimationen einschalten",
     "spotlight": "Farben hervorheben",
     "spotHint": "Farbe mit der Maus zeigen oder anklicken",
     "spotTouch": "Farbe zum Hervorheben antippen",
@@ -327,6 +342,11 @@ const messages = {
     "shortSearch": "Suchen"
   },
   "fr": {
+    "motion": "Animations des cartes",
+    "motionAuto": "Selon l’appareil",
+    "motionOn": "Activées",
+    "motionOff": "Désactivées",
+    "enableMotion": "Activer les animations des cartes",
     "spotlight": "Repérage des couleurs",
     "spotHint": "Survole une couleur ou clique dessus",
     "spotTouch": "Touche une couleur pour la repérer",
@@ -436,6 +456,11 @@ const messages = {
     "shortSearch": "Rechercher"
   },
   "ja": {
+    "motion": "カードのアニメーション",
+    "motionAuto": "端末の設定に従う",
+    "motionOn": "オン",
+    "motionOff": "オフ",
+    "enableMotion": "カードのアニメーションをオンにする",
     "spotlight": "配色の見どころ",
     "spotHint": "色にカーソルを合わせるかクリック",
     "spotTouch": "色をタップして塗る場所を確認",
@@ -545,6 +570,11 @@ const messages = {
     "shortSearch": "検索"
   },
   "zh-Hant": {
+    "motion": "卡牌動畫",
+    "motionAuto": "跟隨裝置設定",
+    "motionOn": "開啟",
+    "motionOff": "關閉",
+    "enableMotion": "開啟卡牌動畫",
     "spotlight": "用色位置",
     "spotHint": "滑鼠移到色塊上或點選，查看用色位置",
     "spotTouch": "輕點色塊，查看用色位置",
@@ -654,6 +684,11 @@ const messages = {
     "shortSearch": "搜尋"
   },
   "zh-Hans": {
+    "motion": "卡牌动画",
+    "motionAuto": "跟随设备设置",
+    "motionOn": "开启",
+    "motionOff": "关闭",
+    "enableMotion": "开启卡牌动画",
     "spotlight": "用色位置",
     "spotHint": "悬停或点击色块，查看用色位置",
     "spotTouch": "点按色块，查看用色位置",

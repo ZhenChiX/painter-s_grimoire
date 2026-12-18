@@ -2,12 +2,15 @@
 
 // Each mask follows a painting role. The order is common to all brands and languages.
 function hasSpotlight(id){
- return Number.isInteger(id) && id>=1 && id<=cards.length && CSS.supports('mask-image','url("")');
+ return Number.isInteger(id) && id>=1 && id<=cards.length &&
+  (CSS.supports('mask-image','url("")') || CSS.supports('-webkit-mask-image','url("")'));
 }
 
-function spotlightHint(){
- return matchMedia('(hover:hover) and (pointer:fine)').matches ? t.spotHint : t.spotTouch;
+function canHover(){
+ return matchMedia('(hover:hover) and (pointer:fine)').matches;
 }
+
+function spotlightHint(){return canHover() ? t.spotHint : t.spotTouch}
 
 function spotlightControls(paints){
  return `<span class="spot-controls" role="group" aria-label="${t.spotlight}">
@@ -103,7 +106,10 @@ function createSpotlight(c){
   palette.onfocusout=()=>{preview=null;renderSpot()};
   palette.querySelectorAll('button').forEach((btn,i)=>{
    btn.onpointerenter=e=>{
-    if(e.pointerType==='mouse'){preview=i;renderSpot()}
+    // A touch browser can synthesize a mouse enter under the returning card.
+    if(e.pointerType==='mouse' && canHover() && !card.hasAttribute('data-flipping')){
+     preview=i;renderSpot();
+    }
    };
    btn.onfocus=()=>{
     if(btn.matches(':focus-visible')){preview=i;renderSpot()}

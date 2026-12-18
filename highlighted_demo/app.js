@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const paths={
+ play:'<path d="M6 4l13 8-13 8z"/>',
  spotlight:'<circle cx="12" cy="12" r="7.6"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
  expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  deck:'<rect x="7" y="3" width="13" height="17" rx="2" transform="rotate(12 13 11)"/><path d="M6 6 2 8l5 13 3-1M13 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
@@ -195,6 +196,47 @@ remaining();
 const glints=[[0,35],[6,14],[20,8],[77,7],[84,12],[95,30],[98,66],[61,94],[21,93],[1,65],[13,79],[94,86],[67,1],[30,1]];
 $('.sparkles').innerHTML=glints.map(([l,t],i)=>`<span class="glint" style="--l:${l}%;--t:${t}%;--size:${i%3===1?14:7}px;--d:-${i*.75}s"></span>`).join('');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motionPicker=$('#motion');
+const savedMotion=read('motion','auto');
+motionPicker.value=['on','off'].includes(savedMotion)?savedMotion:'auto';
+function motionEnabled(){
+ return motionPicker.value==='on' || (motionPicker.value==='auto' && !reduced.matches);
+}
+function syncMotion(){
+ document.documentElement.classList.toggle('no-motion',!motionEnabled());
+}
+function chooseMotion(value){
+ motionPicker.value=value;
+ save('motion',value);
+ syncMotion();
+}
+motionPicker.onchange=()=>chooseMotion(motionPicker.value);
+$('#enableMotion').onclick=()=>{chooseMotion('on');$('#shuffle').focus({preventScroll:true})};
+reduced.addEventListener('change',syncMotion);
+syncMotion();
+
+// CSS drives the same motion in every browser. A cancelled or suppressed animation
+// must always release the controls, even if the browser drops the end event.
+function playMotion(node,name,ms,easing,signal){
+ return new Promise(resolve=>{
+  const end=e=>{if(e.target===node && e.animationName===name)finish()};
+  const cancel=()=>finish(false);
+  function finish(completed=true){
+   clearTimeout(timeout);
+   node.removeEventListener('animationend',end);
+   node.removeEventListener('animationcancel',end);
+   signal?.removeEventListener('abort',cancel);
+   node.style.removeProperty('animation');
+   resolve(completed);
+  }
+  const timeout=setTimeout(finish,ms+1000);
+  signal?.addEventListener('abort',cancel,{once:true});
+  node.addEventListener('animationend',end);
+  node.addEventListener('animationcancel',end);
+  node.style.animation=name+' '+ms+'ms '+easing+' both';
+  if(getComputedStyle(node).animationName==='none')finish();
+ });
+}
 const slots = [...fan.querySelectorAll('.slot')];
 const sleeves = slots.map(slot=>slot.querySelector('.sleeve'));
 let hand = [];
@@ -221,27 +263,24 @@ deal();
 
 async function shuffleDeck(){
  fan.classList.add('shuffling');
- const moves = sleeves.map((sleeve,i)=>{
-  const rest=getComputedStyle(sleeve).transform;
-  const side=i%2 ? -1 : 1;
-  return sleeve.animate([
-   {transform:rest},
-   {transform:'translate(0,6%) rotate(0deg)',offset:.34},
-   {transform:'translate('+side*(30+i*8)+'%,-2%) rotate('+side*9+'deg)',offset:.65},
-   {transform:rest}
-  ],{duration:280,easing:'ease-in-out'});
- });
- await Promise.allSettled(moves.map(m=>m.finished));
- fan.classList.remove('shuffling');
+ try{
+  await Promise.all(sleeves.map((sleeve,i)=>{
+   sleeve.style.setProperty('--scatter',(i%2?-1:1)*(30+i*8)+'%');
+   sleeve.style.setProperty('--tilt',(i%2?-9:9)+'deg');
+   return playMotion(sleeve,'shuffleSleeve',280,'ease-in-out');
+  }));
+ }finally{fan.classList.remove('shuffling')}
 }
 
 function pose(sleeve){
  const rect=sleeve.getBoundingClientRect();
- const matrix=new DOMMatrixReadOnly(getComputedStyle(sleeve).transform);
- const scale=Math.hypot(matrix.a,matrix.b);
+ // The first two components carry scale and rotation for both matrix formats.
+ const transform=getComputedStyle(sleeve).transform;
+ const [a,b]=transform==='none'?[1,0]:transform.slice(transform.indexOf('(')+1,-1).split(',').map(Number);
+ const scale=Math.hypot(a,b);
  return {x:rect.left+rect.width/2, y:rect.top+rect.height/2,
   width:sleeve.offsetWidth*scale,height:sleeve.offsetHeight*scale,
-  angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI};
+  angle:Math.atan2(b,a)*180/Math.PI};
 }
 
 function at(x,y,angle,sx,sy=sx){
@@ -253,36 +292,25 @@ function at(x,y,angle,sx,sy=sx){
 async function reveal(index){
  const slot=slots[index], start=pose(sleeves[index]);
  const {flight}=hand[index];
- const front=flight.querySelector('.face'), back=flight.querySelector('.card-back');
  slot.classList.add('chosen');
  const w=flight.offsetWidth,h=flight.offsetHeight;
  const scale=Math.min(start.width*1.22/w,innerHeight*.65/h);
  const mx=Math.max(w*scale*.54,Math.min(innerWidth-w*scale*.54,start.x));
  const my=Math.max(h*scale*.53,Math.min(innerHeight-h*scale*.53,start.y-start.height*.06));
  const raised=at(mx-w/2,my-h/2,0,scale);
- const timing={duration:420,easing:'cubic-bezier(.35,.06,.25,1)',fill:'both'};
- const lift=flight.animate([
-  {transform:at(start.x-w/2,start.y-h/2,start.angle,start.width/w,start.height/h)},
-  {transform:raised}
- ],{...timing,easing:'cubic-bezier(.2,.65,.24,1)'});
- const turns=[
-  back.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(180deg)'}],timing),
-  front.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],timing)
- ];
- const cancel=()=>lift.cancel();
+ flight.style.setProperty('--from',at(start.x-w/2,start.y-h/2,start.angle,start.width/w,start.height/h));
+ flight.style.setProperty('--to',raised);
+ const controller=new AbortController();
+ const cancel=()=>controller.abort();
  const escape=e=>{if(e.key==='Escape')cancel()};
  window.addEventListener('keydown',escape);
  window.addEventListener('hashchange',cancel);
  try{
-  await lift.finished;
-  return page==='draw' ? {mx,my,width:w*scale,height:h*scale} : null;
- }catch{
-  return null;
+  const done=await playMotion(flight,'moveCard',420,'cubic-bezier(.2,.65,.24,1)',controller.signal);
+  return done && page==='draw' ? {mx,my,width:w*scale,height:h*scale} : null;
  }finally{
   window.removeEventListener('keydown',escape);
   window.removeEventListener('hashchange',cancel);
-  lift.cancel();
-  turns.forEach(a=>a.cancel());
   slot.classList.remove('chosen');
  }
 }
@@ -301,14 +329,13 @@ async function settle(slot,from){
  details.append(flight);
  slot.classList.add('empty-slot');
  details.classList.add('revealing');
- const travel=flight.animate([
-  {transform:at(from.mx-w/2,from.my-h/2,0,from.width/w,from.height/h)},
-  {transform:at(target.left,target.top,0,1)}
- ],{duration:235,easing:'cubic-bezier(.28,.05,.18,1)',fill:'both'});
- const cancel=()=>travel.cancel();
+ flight.style.setProperty('--from',at(from.mx-w/2,from.my-h/2,0,from.width/w,from.height/h));
+ flight.style.setProperty('--to',at(target.left,target.top,0,1));
+ const controller=new AbortController();
+ const cancel=()=>controller.abort();
  details.addEventListener('close',cancel);
  try{
-  await travel.finished.catch(()=>{});
+  await playMotion(flight,'moveCard',235,'cubic-bezier(.28,.05,.18,1)',controller.signal);
  }finally{
   details.removeEventListener('close',cancel);
   flight.remove();
@@ -322,7 +349,7 @@ async function draw(index){
  try{
   if(details.open)details.close();
   chime();
-  const animate=!reduced.matches && !!fan.animate && !!window.DOMMatrixReadOnly;
+  const animate=motionEnabled();
   if(index===undefined){
    if(animate)await shuffleDeck();
    index=Math.floor(Math.random()*slots.length);
@@ -392,9 +419,20 @@ function render(){
  }
 }
 function clearFilters(){category='All';query.value='';subject.value=theory.value='';filters.setAttribute('aria-expanded','false')}
+const tourHash=/^#spotlight(?:\/(\d+))?$/;
+const compactReader=matchMedia('(max-width:800px), (max-height:490px)');
+// Keep the previous and next controls near the art in a single-column reader.
+function placePager(){
+ const pager=details.querySelector('.pager');
+ if(pager?.querySelector('#next')){
+  details.querySelector(compactReader.matches?'.artBtns':'.row-actions').append(pager);
+ }
+}
+compactReader.addEventListener('change',placePager);
 function route(){
- const demo=location.hash==='#spotlight' && hasSpotlight(1);
- const target=demo?'collection':location.hash.slice(1);
+ const tour=location.hash.match(tourHash);
+ const demo=tour && Number(tour[1] || 1);
+ const target=tour?'collection':location.hash.slice(1);
  page=['collection','favorites'].includes(target)?target:'draw';
  if(comparison.open)comparison.close();
  if(artwork.open)artwork.close();
@@ -408,7 +446,7 @@ function route(){
  }
  if(page!=='draw')render();
  window.scrollTo(0,0);
- if(demo)inspect(1,'spotlight');
+ if(hasSpotlight(demo))inspect(demo,'spotlight');
 }
 addEventListener('hashchange',route);
 route();
@@ -502,7 +540,8 @@ function inspect(id,from){
  <div class="detail-body">
  <div class="left-panel">
  ${spotlightCard(c)}
- <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button></div>
+ <div class="artBtns"><button class="text-btn" id="zoom" aria-label="${t.full}" title="${t.full}">${icon('expand')} ${t.art}</button>
+ <button class="enable-motion">${icon('play')}${t.enableMotion}</button></div>
  </div>
  <div class="right-panel">
  <div class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${t.card} ${num(c.number)}</div>
@@ -514,23 +553,38 @@ function inspect(id,from){
  ${languageNote()}
  <div class="row-actions">${favoriteButton(id)}<button class="action" id="copy">${icon('copy')}${t.copy}</button><div class="pager">${next}</div></div>
  </div></div></div>`;
+ placePager();
  bindArtwork($('#flip .turn-hit'));
  spotlight=hasSpotlight(id)?createSpotlight(c):null;
  if(!details.open)details.showModal();
 
  $('.sheet').scrollTop=0;
 }
-function flip(turned){
- const card=$('#flip');
+async function flip(turned){
+ const card=$('#flip'), turn=card.querySelector('.turn');
+ if(card.hasAttribute('data-flipping') || card.classList.contains('turned')===turned)return;
+ card.setAttribute('data-flipping','');
  spotlight?.clear();
- card.classList.toggle('turned',turned);
- card.querySelector('.face').inert=turned;
- card.querySelector('.recipe').inert=!turned;
- card.querySelector(turned?'#turn':'.turn-hit').focus({preventScroll:true});
+ // Swap at the edge. No text or composited child ever rotates past 90 degrees.
+ const animate=motionEnabled();
+ turn.style.setProperty('--edge',turned?'90deg':'-90deg');
+ try{
+  if(animate)await playMotion(turn,'foldAway',160,'ease-in');
+  if(!card.isConnected || !details.open)return;
+  card.classList.toggle('turned',turned);
+  card.querySelector('.face').toggleAttribute('inert',turned);
+  card.querySelector('.recipe').toggleAttribute('inert',!turned);
+  $('.sheet').scrollTop=0;
+  card.querySelector(turned?'#turn':'.turn-hit').focus({preventScroll:true});
+  if(animate)await playMotion(turn,'foldOpen',180,'ease-out');
+ }finally{
+  card.removeAttribute('data-flipping');
+ }
 }
 function step(dir){
  const sequence=readingOrder(),n=sequence.length;if(n<2)return;
  inspect(sequence[(sequence.indexOf(current)+dir+n)%n],source);
+ if(source==='spotlight')history.replaceState(null,'','#spotlight/'+current);
  $(dir>0?'#next':'#prev').focus({preventScroll:true})
 }
 async function copy(value,notice){
@@ -547,6 +601,10 @@ details.addEventListener('click',e=>{
  if(busy)return;
  if(b.dataset.fav){toggle(current);message(favs.has(current)?t.saved:t.removed)}
  if(b.dataset.hex)copy(b.dataset.hex,t.hexDone+' '+b.dataset.hex);
+ if(b.classList.contains('enable-motion')){
+  chooseMotion('on');
+  $('#flip.turned #turn, #flip:not(.turned) .turn-hit').focus({preventScroll:true});
+ }
  if(b.id==='turn')flip(false);
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);
  if(b.id==='zoom'){
@@ -564,7 +622,7 @@ details.addEventListener('click',e=>{
  }
 });
 details.onclose=()=>{
- if(!details.open && location.hash==='#spotlight')history.replaceState(null,'','#collection');
+ if(!details.open && tourHash.test(location.hash))history.replaceState(null,'','#collection');
  if(page==='favorites')render();
 };
 details.onkeydown=e=>{

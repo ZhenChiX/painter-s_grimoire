@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="theme-color" content="#08171d">
 <title>Painter’s Grimoire · Miniature Painting Palettes</title>
 <meta name="description" content="Draw a five-paint palette for your next miniature. Eighty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script defer src="deck.js?v=5"></script>
-<script defer src="translations.js?v=8"></script>
+<script defer src="translations.js?v=9"></script>
 <script defer src="regional.js"></script>
-<script defer src="spotlight.js?v=8"></script>
-<script defer src="app.js?v=8"></script>
+<script defer src="spotlight.js?v=9"></script>
+<script defer src="app.js?v=9"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -61,6 +61,7 @@
  <div class="draw-controls">
   <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
   <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" data-label="reset" aria-label="Reset deck" data-icon="reset"></button></div>
+  <button class="enable-motion" id="enableMotion" data-icon="play" data-text="enableMotion">Enable card animations</button>
  </div>
 </section>
 <section id="library" hidden>
@@ -95,6 +96,14 @@
 <dialog id="info" aria-labelledby="info-title">
  <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
  <h2 id="info-title" data-text="guide">Using the deck</h2>
+ <label class="motion-setting">
+  <span data-text="motion">Card animations</span>
+  <select id="motion">
+   <option value="auto" data-text="motionAuto">Use device setting</option>
+   <option value="on" data-text="motionOn">On</option>
+   <option value="off" data-text="motionOff">Off</option>
+  </select>
+ </label>
  <h3 data-text="drawHelp">Draw a palette</h3>
  <p data-text="drawGuide">Pick a card or shuffle to draw one of 80 illustrated schemes. Cards appear once per deck. The circular arrow resets draw history.</p>
  <h3 data-text="paintHelp">Paint with five bottles</h3>
