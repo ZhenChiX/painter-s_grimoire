@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="theme-color" content="#08171d">
 <title>Painter’s Grimoire · Miniature Painting Palettes</title>
+<link rel="canonical" href="https://zhenchix.github.io/painter-s_grimoire/">
 <meta name="description" content="Draw a five-paint palette for your next miniature. Eighty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="deck.js?v=5"></script>
-<script defer src="translations.js?v=5"></script>
-<script defer src="regional.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="translations.js?v=10"></script>
+<script defer src="regional.js?v=10"></script>
+<script defer src="spotlight.js?v=10"></script>
+<script defer src="app.js?v=10"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -33,6 +35,9 @@
         <option lang="es" value="es">Español</option>
         <option lang="de" value="de">Deutsch</option>
         <option lang="fr" value="fr">Français</option>
+        <option lang="it" value="it">Italiano</option>
+        <option lang="pl" value="pl">Polski</option>
+        <option lang="ko" value="ko">한국어</option>
         <option lang="ja" value="ja">日本語</option>
         <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
         <option lang="zh-Hans" value="zh-Hans">简体中文</option>
@@ -60,6 +65,7 @@
  <div class="draw-controls">
   <button class="primary" id="shuffle" data-icon="shuffle">Shuffle &amp; Draw</button>
   <div class="status"><span data-icon="stack" id="remaining"></span><button id="reset" title="Reset deck" data-label="reset" aria-label="Reset deck" data-icon="reset"></button></div>
+  <button class="enable-motion" id="enableMotion" data-icon="play" data-text="enableMotion">Enable card animations</button>
  </div>
 </section>
 <section id="library" hidden>
@@ -88,12 +94,20 @@
 <dialog id="details" aria-labelledby="card-title"></dialog>
 <dialog id="artwork" data-label="full" aria-label="Full artwork">
  <button class="close" data-label="close" aria-label="Close artwork" data-icon="x"></button>
- <img alt="">
+ <div class="viewer"></div>
 </dialog>
 <dialog id="compare" aria-labelledby="compare-title"></dialog>
 <dialog id="info" aria-labelledby="info-title">
  <button class="close" data-icon="x" data-label="close" aria-label="Close"></button>
  <h2 id="info-title" data-text="guide">Using the deck</h2>
+ <label class="motion-setting">
+  <span data-text="motion">Card animations</span>
+  <select id="motion">
+   <option value="auto" data-text="motionAuto">Use device setting</option>
+   <option value="on" data-text="motionOn">On</option>
+   <option value="off" data-text="motionOff">Off</option>
+  </select>
+ </label>
  <h3 data-text="drawHelp">Draw a palette</h3>
  <p data-text="drawGuide">Pick a card or shuffle to draw one of 80 illustrated schemes. Cards appear once per deck. The circular arrow resets draw history.</p>
  <h3 data-text="paintHelp">Paint with five bottles</h3>

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#0c2024" stroke="#eaca88" stroke-width="1.55" stroke-linejoin="round">
-<rect x="11" y="9" width="26" height="34" rx="3" transform="rotate(-21 24 39)"/>
-<rect x="11" y="9" width="26" height="34" rx="3" transform="rotate(21 24 39)"/>
-<rect x="11" y="4" width="26" height="37" rx="2.5"/>
-<path fill="#eaca88" stroke="none" d="m24 8 2 10 5-3-3 5 7 2.5-7 2.5 3 5-5-3-2 10-2-10-5 3 3-5-7-2.5 7-2.5-3-5 5 3Z"/>
-<path stroke="none" d="m24 18 2 4.5-2 4.5-2-4.5Z"/></svg>
