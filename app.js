@@ -26,13 +26,19 @@ function icon(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[k]}
 const ids=cards.map(c=>c.number),byId=n=>localCards[n-1], num=n=>String(n).padStart(2,'0');
 const details=$('#details'),info=$('#info'),grid=$('#grid'),query=$('input'),fan=$('#fan');
 function read(key,fallback){
- try{return JSON.parse(localStorage.getItem('grimoire.'+key))??fallback}catch{return fallback}
+ try{
+  const value=JSON.parse(localStorage.getItem('grimoire.'+key));
+  if(Array.isArray(fallback))return Array.isArray(value) ? value : fallback;
+  return typeof value===typeof fallback ? value : fallback;
+ }catch{return fallback}
 }
 function save(key,val){try{localStorage.setItem('grimoire.'+key,JSON.stringify(val))}catch{}}
-let order=read('order',ids.slice()),favs=new Set(read('favorites',[])),drawn=read('drawn',[]),audio=read('audio',false);
-// Keep the reader’s saved arrangement when a new volume arrives.
-order=[...new Set([...order.filter(i=>ids.includes(i)),...ids])];
-drawn=[...new Set(drawn.filter(i=>ids.includes(i)))];
+// Retain valid card IDs from older decks, ignoring duplicates and stale entries.
+function savedCards(key){
+ return new Set(read(key,[]).filter(id=>ids.includes(id)));
+}
+let order=[...new Set([...savedCards('order'),...ids])];
+let favs=savedCards('favorites'),drawn=[...savedCards('drawn')],audio=read('audio',false);
 const brands={ap:'Army Painter',v:'Vallejo',c:'Citadel'};
 let brand=read('brand','ap');
 if(!Object.hasOwn(brands,brand))brand='ap';
@@ -348,6 +354,7 @@ async function settle(slot,from){
 }
 async function draw(index){
  if(busy || page!=='draw')return;
+ const startHash=location.hash;
  busy=true;
  try{
   if(details.open)details.close();
@@ -357,9 +364,10 @@ async function draw(index){
    if(animate)await shuffleDeck();
    index=Math.floor(Math.random()*slots.length);
   }
-  if(page!=='draw'||info.open)return;
+  if(page!=='draw'||location.hash!==startHash||info.open)return;
   const raised=animate ? await reveal(index) : null;
-  if(animate&&!raised)return;
+  // A suppressed animation can finish before the browser dispatches hashchange.
+  if(location.hash!==startHash || (animate&&!raised))return;
   const {id}=hand[index];
   if(drawn.length===ids.length)drawn=[];
   drawn.push(id);save('drawn',drawn);remaining();
@@ -578,7 +586,7 @@ async function flip(turned){
   card.querySelector('.face').toggleAttribute('inert',turned);
   card.querySelector('.recipe').toggleAttribute('inert',!turned);
   $('.sheet').scrollTop=0;
-  card.querySelector(turned?'#turn':'.turn-hit').focus({preventScroll:true});
+  card.querySelector(turned?'.study':'.turn-hit').focus({preventScroll:true});
   if(animate)await playMotion(turn,'foldOpen',180,'ease-out');
  }finally{
   card.removeAttribute('data-flipping');
@@ -607,6 +615,11 @@ details.addEventListener('click',e=>{
  if(b.classList.contains('enable-motion')){
   chooseMotion('on');
   $('#flip.turned #turn, #flip:not(.turned) .turn-hit').focus({preventScroll:true});
+ }
+ if(b.classList.contains('study')){
+  const changed=b.getAttribute('aria-pressed')!=='true';
+  b.innerHTML=studyPlate(byId(current),changed);
+  b.setAttribute('aria-pressed',String(changed));
  }
  if(b.id==='turn')flip(false);
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);

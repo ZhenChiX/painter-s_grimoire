@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="theme-color" content="#08171d">
 <title>Painter’s Grimoire · Miniature Painting Palettes</title>
-<link rel="canonical" href="https://zhenchix.github.io/painter-s_grimoire/">
+<link rel="canonical" href="https://painters-grimoire.techdemo.workers.dev/">
 <meta name="description" content="Draw a five-paint palette for your next miniature. Eighty illustrated fantasy and grimdark schemes with real paint codes and mixing tips.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="deck.js?v=5"></script>
-<script defer src="translations.js?v=10"></script>
-<script defer src="regional.js?v=10"></script>
-<script defer src="spotlight.js?v=10"></script>
-<script defer src="app.js?v=10"></script>
+<script defer src="translations.js?v=11"></script>
+<script defer src="regional.js?v=11"></script>
+<script defer src="studies.js?v=11"></script>
+<script defer src="spotlight.js?v=11"></script>
+<script defer src="app.js?v=12"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -111,6 +112,7 @@
  <h3 data-text="drawHelp">Draw a palette</h3>
  <p data-text="drawGuide">Pick a card or shuffle to draw one of 80 illustrated schemes. Cards appear once per deck. The circular arrow resets draw history.</p>
  <h3 data-text="paintHelp">Paint with five bottles</h3>
+ <p data-text="studyGuide"></p>
  <p data-text="paintGuide">Pick one brand for all five paints. A color name like “ivory” refers to the nearest swatch on that card. Tap a swatch for its hex code or a name for the product page. Some Citadel links go to retailers.</p>
  <a id="tutorials" href="https://paint.warhammer.com/" target="_blank" rel="noopener noreferrer" data-text="tutorials" data-icon="external">Warhammer painting guides</a>
  <h3 data-text="collectionHelp">Build your collection</h3>
@@ -121,5 +123,15 @@
 </dialog>
 <div id="toast" role="status"></div>
 <noscript>Enable JavaScript to draw a card.</noscript>
+<!-- Cloudflare Web Analytics. Keep local and GitHub previews out of the production report. -->
+<script>
+if (location.hostname === 'painters-grimoire.techdemo.workers.dev') {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"cc567832d6d3448291bd343af719a802"}';
+  document.body.appendChild(beacon);
+}
+</script>
 </body>
 </html>

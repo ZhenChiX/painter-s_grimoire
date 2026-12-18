@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(new URL('../'+path, import.meta.url), 'utf8');
 const api = runInNewContext(
-  ['deck.js','translations.js','spotlight.js'].map(read).join('\n') +
+  ['deck.js','translations.js','studies.js','spotlight.js'].map(read).join('\n') +
   '\n({cards,messages,cardTranslations,spotlightCard,spotlightHint,insideArtwork,hasSpotlight})',
   {
     CSS: {supports:()=>true}, matchMedia:()=>({matches:true}),

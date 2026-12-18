@@ -4,7 +4,7 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 
 ## Color Spotlight
 
-[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
+[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return. On compact screens, use the flip icon at the top left.
 
 Hover over a color beneath the illustration or focus it with Tab to preview its placement. Click, tap, or press Space or Enter to keep it selected. Select it again or press Escape to clear it. The small dot marks a pinned color. **Artwork** opens a larger view with the same controls. The swatches in the paint list still copy hex codes.
 
@@ -12,7 +12,18 @@ Highlights show selected painting examples. On The Last Sentinel, for instance, 
 
 Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` (01–10) or `tools/regions.txt` (11–80) and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
 
-Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` with Playwright’s WebKit installed. The reader tests cover the animated flip, the return button, rotation, localized text and short phone viewports with browser bars visible. Run `python tests/motion.py` to check motion preferences and both halves of a draw. It also accepts `firefox`, `webkit` or `--executable /path/to/browser` for Edge and Brave.
+Run `python tests/edge_cases.py` to check recovery from corrupt or unavailable browser storage, a full deck cycle, tour boundaries and interrupted draws. Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` with Playwright’s WebKit installed. The reader tests cover the animated flip, the return button, rotation, localized text and short phone viewports with browser bars visible. Run `python tests/motion.py` to check motion preferences and both halves of a draw. It also accepts `firefox`, `webkit` or `--executable /path/to/browser` for Edge and Brave.
+
+## Card-back studies
+
+Each back pairs a detail of the painting with an interactive diagram. Tap the diagram or use Space or Enter to compare, then repeat to restore the original. For example, compare the [helmet patina](https://zhenchix.github.io/painter-s_grimoire/#spotlight/14), [reflection bands](https://zhenchix.github.io/painter-s_grimoire/#spotlight/50), or [cloud layers](https://zhenchix.github.io/painter-s_grimoire/#spotlight/62).
+
+- Dots connect selected paint roles on a traditional 12-part artist’s wheel. Positions illustrate the hue families in the lesson. They are approximate.
+- The five bars follow the paint list from left to right. Their heights estimate CIELAB lightness (L*) of the screen swatches, from black at 0 to white at 100.
+- In high-key and low-key compositions, the histogram counts pixels across the entire image in 20 equal L* intervals, dark to light. Tap to compare against the five individual swatches. Painting areas and paint mixing ratios are different quantities.
+- The other diagrams use simplified shapes to isolate a change in the scene, such as muting the accent or removing reflected light. The painting beside the diagram provides a reference.
+
+Each card’s entry in `studies.js` specifies the crop, diagram and comparison. Paint references in that file are numbered 1–5 in card order. Recalculate the five histogram arrays with `python tools/histograms.py` if the source images change.
 
 ## At the painting table
 
@@ -30,11 +41,15 @@ Run this command from the directory containing `index.html` with Python 3 instal
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are local. Only the external product and tutorial links need internet access. Browser permissions may limit clipboard or storage access.
+Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are local. The local copy runs without analytics. Product and tutorial links require internet access. Browser permissions may limit clipboard or storage access.
 
 ## Publish and extend
 
-Merge changes into `main`. GitHub Pages serves [Painter’s Grimoire](https://zhenchix.github.io/painter-s_grimoire/) from the root of the existing `gh-pages` publishing branch. To release, publish a snapshot of the runtime files from `main` there, including `.nojekyll`, `index.html`, the root CSS, JS and SVG files, and the `art`, `fonts` and `spotlights` directories. There is no build step. The collection, favorites and card tour use URL fragments on the same page. The language menu changes the current view in place.
+[Production](https://painters-grimoire.techdemo.workers.dev/) uses `main` through Cloudflare Workers Builds. The static Worker is defined in `wrangler.jsonc`. Keep `.assetsignore` in sync when adding runtime files. It limits the published files to the app, artwork, fonts and spotlight masks. Use `npx wrangler dev` to test the same asset rules locally. Cloudflare Web Analytics loads only on the production hostname. The three tabs use hash links for static hosting, so path reports can group these views under the same URL.
+
+Cloudflare's [branch control](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) uses `main` for production with `npx wrangler deploy`. With Preview Builds enabled, every other branch also triggers `npx wrangler preview`, which requires the empty `previews` block in `wrangler.jsonc`. For production-only Cloudflare builds, disable Preview Builds under Settings → Build → Branch control. GitHub Pages operates independently.
+
+[GitHub Pages](https://zhenchix.github.io/painter-s_grimoire/) is the review site. Publish the runtime files from `highlighted_demo` at the root of `gh-pages` including `.nojekyll`, `index.html`, root CSS, JS and SVG files, and the `art`, `fonts` and `spotlights` directories. There is no build step. Keep `main` unchanged until review is complete.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 

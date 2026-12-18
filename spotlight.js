@@ -53,9 +53,11 @@ function spotlightCard(c){
    </div>
    <div class="recipe" inert>
     <span class="overline">${t.theory}</span>
-    <strong>${t[c.harmony]}</strong><span>${c.reason}</span>
-    <span class="overline">${t.tip}</span><span>${c.tip}</span>
-    <button id="turn" class="action">${icon('flip')}${t.front}</button>
+    <strong>${t[c.harmony]}</strong>
+    <button class="study" aria-pressed="false" aria-describedby="study-description">${studyPlate(c,false)}</button>
+    <span class="reason">${c.reason}</span>
+    <span class="overline bench">${t.tip}</span><span class="tip">${c.tip}</span>
+    <button id="turn" class="action" aria-label="${t.front}" title="${t.front}">${icon('flip')}<span>${t.front}</span></button>
    </div>
   </div>
  </div>`;
@@ -105,9 +107,9 @@ function createSpotlight(c){
   palette.onpointerleave=()=>{preview=null;renderSpot()};
   palette.onfocusout=()=>{preview=null;renderSpot()};
   palette.querySelectorAll('button').forEach((btn,i)=>{
-   btn.onpointerenter=e=>{
-    // A touch browser can synthesize a mouse enter under the returning card.
-    if(e.pointerType==='mouse' && canHover() && !card.hasAttribute('data-flipping')){
+   // A flip can put a swatch under a stationary cursor and fire pointerenter.
+   btn.onpointermove=e=>{
+    if(e.pointerType==='mouse' && canHover() && !card.hasAttribute('data-flipping') && preview!==i){
      preview=i;renderSpot();
     }
    };

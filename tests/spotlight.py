@@ -84,6 +84,17 @@ def check(page, url, touch):
         const text = document.querySelector('.recipe').innerText;
         return text.includes(byId(1).tip) && text.includes(byId(1).reason) && !text.includes('undefined');
     }""")
+    study = find("#flip .study")
+    assert study.get_attribute("aria-pressed") == "false"
+    assert study.get_attribute("aria-describedby") == "study-description"
+    press(study)
+    assert study.get_attribute("aria-pressed") == "true"
+    assert find(".detail-crop.mono").count() == 1
+    if touch:
+        press(study)
+    else:
+        page.keyboard.press("Space")
+    assert study.get_attribute("aria-pressed") == "false"
     press(find(".recipe strong"))
     assert find("#flip.turned").count()
     press(find("#turn"))
@@ -163,6 +174,12 @@ def check(page, url, touch):
             art.click();
             if (!$('#flip.turned') || $('#flip .lit') || !$('.recipe').innerText.includes(c.tip)
                 || !$('.recipe').innerText.includes(c.reason))fail('guide');
+            const toggle=$('#flip .study');
+            const before=toggle.innerHTML;
+            toggle.click();
+            if (toggle.innerHTML===before || !$('#flip.turned') || toggle.getAttribute('aria-pressed')!=='true')fail('study');
+            toggle.click();
+            if (toggle.innerHTML!==before)fail('restore');
             $('#turn').click();
             $('#next').click();
         }

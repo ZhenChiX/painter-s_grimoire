@@ -1,0 +1,14 @@
+# Publish only the static site from the repository root.
+/*
+!/index.html
+!/style.css
+!/mark.svg
+!/app.js
+!/deck.js
+!/regional.js
+!/spotlight.js
+!/studies.js
+!/translations.js
+!/art/
+!/fonts/
+!/spotlights/
