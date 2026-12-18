@@ -123,7 +123,7 @@ def check(page, url, touch):
     press(find("#artwork .close"))
     press(find("#details .close"))
 
-    for lang in ["de", "es", "fr", "ja", "zh-Hant", "zh-Hans", "en"]:
+    for lang in ["de", "es", "fr", "it", "pl", "ko", "ja", "zh-Hant", "zh-Hans", "en"]:
         find("#language").select_option(lang)
         press(find('[data-show="3"]'))
         assert find(".spot-caption").inner_text() == page.evaluate("spotlightHint()")

@@ -188,7 +188,7 @@ h3{color:var(--gold);font:600 16px Cinzel,serif;letter-spacing:.02em;margin:22px
 #details .face{padding:3%}
 #details .face .overline{margin-top:14px;font-size:12px}
 #details .cardName{font-size:min(3.45vw,clamp(25px,calc(8.4vh - 26px),39px));line-height:1.32;margin:0 0 6px}
-html:is(:lang(zh),:lang(ja)) #details .cardName{line-height:1.45}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #details .cardName{line-height:1.45}
 #details .spot-palette{max-width:none}
 .recipe{justify-content:center;align-items:center;gap:12px;padding:7%;font-size:clamp(15px,1.3vw,17px);line-height:1.45;color:#dbe5de;overflow-wrap:anywhere;hyphens:auto}
 .recipe strong{font:500 min(3vw,32px)/1.12 Book,serif;color:var(--cream)}
@@ -449,6 +449,8 @@ html:not(:lang(en)) .tools{flex-wrap:wrap}
 html:not(:lang(en)) #toast{white-space:normal;text-align:center;width:max-content;max-width:90vw}
 :is(:lang(zh),:lang(ja)) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Noto Serif CJK TC","Songti TC","Yu Mincho",serif;letter-spacing:.02em}
 html:lang(ja) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Yu Mincho","Noto Serif CJK JP",serif}
+html:lang(ko) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Noto Serif CJK KR","AppleMyungjo","Batang",serif;letter-spacing:.02em}
+html:lang(ko) :is(.recipe,.language-note,#info p){word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh-Hans) :is(h1,h2,.cardName,.recipe strong,.primary){font-family:"Songti SC","Noto Serif CJK SC",serif}
 @media(max-width:1150px) and (min-width:801px){
  nav{gap:10px}

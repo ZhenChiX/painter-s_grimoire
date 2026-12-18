@@ -61,18 +61,19 @@ function preferredLanguage(){
 let language=preferredLanguage();
 let t=messages[language];
 let localCards,searchIndex;
-const regions={es:'es-ES',de:'de-DE',fr:'fr-FR',ja:'en-JP'};
+const regions={es:'es-ES',de:'de-DE',fr:'fr-FR',it:'it-IT',pl:'en-PL',ja:'en-JP'};
 function product(key,record){
  const [english,code,series,link]=record;
  let name=english,source=link;
- if(vallejoNames[language]){
-  if(key==='v'){
-   name=vallejoNames[language][code] || english;
-   source=link.replace('/en/',language==='es'?'/':'/'+language+'/');
-  }
-  if(key==='ap')source=link.replace('/products/','/en-'+language+'/products/');
+ if(key==='v' && vallejoNames[language]?.[code]){
+  name=vallejoNames[language][code];
+  source=link.replace('/en/',language==='es'?'/':'/'+language+'/');
  }
- if(key==='c' && regions[language] && citadelPages[code]){
+ if(key==='ap' && ['es','de','fr','it','pl'].includes(language)){
+  source=link.replace('/products/','/en-'+language+'/products/');
+ }
+ if(key==='c' && regions[language] && citadelPages[code] &&
+    (!citadelRegionalCodes[language] || citadelRegionalCodes[language].includes(code))){
   source='https://www.warhammer.com/'+regions[language]+'/shop/'+citadelPages[code];
  }
  return {name,english,code,series,source};
@@ -86,7 +87,9 @@ function paintList(card,key=brand){
  }));
 }
 function normalize(text){
- return text.normalize('NFKC').toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');
+ return text.normalize('NFKC').toLowerCase()
+  .replaceAll('ß','ss').replaceAll('ł','l').replaceAll('’',"'")
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');
 }
 function updateLanguage(){
  t=messages[language];
@@ -94,7 +97,7 @@ function updateLanguage(){
  document.title='Painter’s Grimoire · '+t.title;
  $('meta[name="description"]').content=t.intro;
  languagePicker.value=language;
- const guideLocale = {es:'es/',de:'de/',fr:'fr/',ja:'ja/','zh-Hans':'zh-hans/'};
+ const guideLocale = {es:'es/',de:'de/',fr:'fr/',it:'it/',ja:'ja/','zh-Hans':'zh-hans/'};
  $('#tutorials').href='https://paint.warhammer.com/'+(guideLocale[language]||'');
  $('#languageCode').textContent=({'zh-Hans':'简','zh-Hant':'繁'})[language]||language.toUpperCase();
  for(const el of document.querySelectorAll('[data-text]')){

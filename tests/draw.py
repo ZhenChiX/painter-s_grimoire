@@ -62,7 +62,7 @@ def check_draws(page, touch):
 def check_languages(page):
     saved = page.locator("article").get_attribute("data-id")
     picker = page.locator("#language")
-    for lang in ("es", "fr", "ja", "zh-Hant", "zh-Hans", "de"):
+    for lang in ("es", "fr", "it", "pl", "ko", "ja", "zh-Hant", "zh-Hans", "de"):
         picker.select_option(lang)
         assert page.locator("html").get_attribute("lang") == lang
         assert page.locator("article").get_attribute("data-id") == saved
@@ -80,6 +80,35 @@ def check_languages(page):
     assert page.locator("#details .language-note").is_visible()
     page.keyboard.press("Escape")
     page.locator("input").fill("")
+    for lang, title, role, paint in (
+        ("it", "L’ultima sentinella", "Lanterna", "Bianco Osso"),
+        ("pl", "Ostatnia warta", "Latarnia", "Bone White"),
+        ("ko", "마지막 파수꾼", "등불", "Bone White"),
+    ):
+        picker.select_option(lang)
+        if lang == "pl":
+            page.locator("input").fill("Miedziany przyplyw")
+            assert page.locator('[data-show="14"]').count() == 1
+        if lang == "it":
+            page.locator("input").fill("L'ultima sentinella")
+            assert page.locator('[data-show="1"]').count() == 1
+        for term in (title, role, paint):
+            page.locator("input").fill(term)
+            assert page.locator('[data-show="1"]').count() == 1
+        page.locator('[data-show="1"]').click()
+        assert page.locator("#card-title").inner_text() == title
+        bottles = page.locator(".bottles")
+        assert paint in bottles.inner_text() and "Bone White" in bottles.inner_text()
+        assert page.locator("#details .language-note").is_visible()
+        for key, region in (("v", "it" if lang == "it" else "en"),
+                            ("ap", "en-" + lang if lang != "ko" else "")):
+            page.locator(f'[data-brand="{key}"]').click()
+            prefix = ("/" + region if region else "") + "/products/"
+            links = bottles.locator("a").evaluate_all("els => els.map(a => a.pathname)")
+            assert len(links) == 5 and all(link.startswith(prefix) for link in links), links
+        page.locator('[data-brand="v"]').click()
+        page.keyboard.press("Escape")
+        page.locator("input").fill("")
     picker.select_option("ja")
     page.locator('[data-show="1"]').click()
     assert page.locator("#card-title").inner_text() == "最後の番人"

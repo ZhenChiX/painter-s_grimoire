@@ -2,9 +2,9 @@
 
 Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
-## Color Spotlight demo
+## Color Spotlight
 
-[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
+[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
 
 Hover over a color beneath the illustration or focus it with Tab to preview its placement. Click, tap, or press Space or Enter to keep it selected. Select it again or press Escape to clear it. The small dot marks a pinned color. **Artwork** opens a larger view with the same controls. The swatches in the paint list still copy hex codes.
 
@@ -16,7 +16,7 @@ Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` wi
 
 ## At the painting table
 
-- Use the language menu in the header to choose English, Spanish, German, French, Japanese, Traditional Chinese or Simplified Chinese. On the first visit the site checks your browser languages and falls back to English. Your selection stays in `grimoire.language` and all languages share the same favorites, card order and draw history.
+- Use the language menu in the header to choose English, Spanish, German, French, Italian, Polish, Korean, Japanese, Traditional Chinese or Simplified Chinese. On the first visit the site checks your browser languages and falls back to English. Your selection stays in `grimoire.language` and all languages share the same favorites, card order and draw history.
 - Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide.
 - Card animations follow your device’s reduced motion preference by default. Use **? → Card animations** to choose **On**, **Off** or **Use device setting**. When motion is off, **Enable card animations** on the draw screen turns it back on. The choice is saved in this browser as `grimoire.motion`.
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
@@ -34,7 +34,7 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are 
 
 ## Publish and extend
 
-The site uses relative paths and requires no build. GitHub Pages publishes the root of `gh-pages`. This demo is a snapshot of `highlighted_demo` in the `highlighted_demo/` subdirectory of `gh-pages`. The stable site stays at the root. Refresh the subdirectory separately when publishing later demo changes.
+GitHub Pages publishes [Painter’s Grimoire](https://zhenchix.github.io/painter-s_grimoire/) directly from the root of `main`. There is no build step. The collection, favorites and card tour use URL fragments on the same page. The language menu changes the current view in place.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 
@@ -44,7 +44,7 @@ Add the same card number to each edition in `translations.js` with a title, scen
 
 [The Army Painter](https://thearmypainter.com/) Warpaints Fanatic is the reference range. Swatches estimate the target color from bottle artwork. [Vallejo](https://vallejocolors.com/) Game Color and [Citadel Colour](https://citadelcolour.com/) Base and Layer alternatives are selected by hue and painting role.
 
-`regional.js` maps Vallejo codes to Spanish, German and French catalog names and records known Warhammer product pages. The site keeps English names searchable, including when a local name is displayed. The Army Painter regional listings use English names. Citadel uses English names, with regional Warhammer links where available and [Mighty Lancer Games](https://www.mightylancergames.co.uk/) as the default listing and source of stock codes. [Warhammer painting guides](https://paint.warhammer.com/) have their own language options.
+`regional.js` maps Vallejo codes to Spanish, German, French and Italian catalog names and records known Warhammer product pages. The site keeps English names searchable, including when a local name is displayed. The Army Painter regional listings use English names, including the Italian and Polish storefronts. The Korean edition uses English product references. Each localized guide explains the fallback. Citadel uses English names, with regional Warhammer links where available and [Mighty Lancer Games](https://www.mightylancergames.co.uk/) as the default listing and source of stock codes. [Warhammer painting guides](https://paint.warhammer.com/) have their own language options.
 
 The matches are approximate. Swatches stay fixed as you change brands so you can see the target. Primer, lighting, coverage and finish affect the actual paint. Test a small patch before painting an army.
 

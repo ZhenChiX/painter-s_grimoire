@@ -104,7 +104,7 @@ def check_reader(page, url, touch):
     page.wait_for_url("**/#collection")
     if touch and page.viewport_size["width"] == 320:
         page.emulate_media(reduced_motion="reduce")
-        for lang in ("de", "fr", "es", "ja", "zh-Hant", "zh-Hans"):
+        for lang in ("de", "fr", "es", "it", "pl", "ko", "ja", "zh-Hant", "zh-Hans"):
             find("#language").select_option(lang)
             press('[data-show="1"]')
             check_front(page)
