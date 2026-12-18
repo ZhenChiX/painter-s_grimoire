@@ -578,7 +578,7 @@ async function flip(turned){
   card.querySelector('.face').toggleAttribute('inert',turned);
   card.querySelector('.recipe').toggleAttribute('inert',!turned);
   $('.sheet').scrollTop=0;
-  card.querySelector(turned?'#turn':'.turn-hit').focus({preventScroll:true});
+  card.querySelector(turned?'.study':'.turn-hit').focus({preventScroll:true});
   if(animate)await playMotion(turn,'foldOpen',180,'ease-out');
  }finally{
   card.removeAttribute('data-flipping');
@@ -607,6 +607,11 @@ details.addEventListener('click',e=>{
  if(b.classList.contains('enable-motion')){
   chooseMotion('on');
   $('#flip.turned #turn, #flip:not(.turned) .turn-hit').focus({preventScroll:true});
+ }
+ if(b.classList.contains('study')){
+  const changed=b.getAttribute('aria-pressed')!=='true';
+  b.innerHTML=studyPlate(byId(current),changed);
+  b.setAttribute('aria-pressed',String(changed));
  }
  if(b.id==='turn')flip(false);
  if(b.id==='next'||b.id==='prev')step(b.id==='next'?1:-1);
