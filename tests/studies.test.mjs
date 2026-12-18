@@ -55,6 +55,9 @@ test('Harmony markers use valid paints and traditional 12-step relationships',()
 test('Grayscale keeps estimated CIE lightness within 8-bit rounding error',()=>{
   assert.equal(lightness('#000000'),0);
   assert.equal(lightness('#ffffff'),100);
+  assert.equal(neutral(0),'#000000');
+  assert.equal(neutral(100),'#ffffff');
+  for(const L of [7.99,8,8.01])assert.ok(Math.abs(lightness(neutral(L))-L)<.26);
   assert.ok(Math.abs(lightness('#ff0000')-53.24)<.01);
   for(const paint of Object.values(paints)){
     const l=lightness(paint.hex);
@@ -74,6 +77,17 @@ test('High and low key graphs count every pixel and favor the expected half',()=
     const dark=counts.slice(0,10).reduce((a,b)=>a+b);
     assert.equal(dark>pixels/2,c.harmony==='Low key',c.title);
   }
+});
+
+test('A comparison leaves the reference palette unchanged across repeat toggles',()=>{
+  t=messages.en;
+  const original=JSON.stringify({cards,paints,studies});
+  for(const c of cards){
+    const chart=studyPlate(c,true);
+    studyPlate(c,false);
+    assert.equal(studyPlate(c,true),chart,c.title);
+  }
+  assert.equal(JSON.stringify({cards,paints,studies}),original);
 });
 
 test('Only the production hostname loads the analytics module',()=>{

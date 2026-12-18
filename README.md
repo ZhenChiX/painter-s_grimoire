@@ -12,7 +12,7 @@ Highlights show selected painting examples. On The Last Sentinel, for instance, 
 
 Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` (01–10) or `tools/regions.txt` (11–80) and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
 
-Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` with Playwright’s WebKit installed. The reader tests cover the animated flip, the return button, rotation, localized text and short phone viewports with browser bars visible. Run `python tests/motion.py` to check motion preferences and both halves of a draw. It also accepts `firefox`, `webkit` or `--executable /path/to/browser` for Edge and Brave.
+Run `python tests/edge_cases.py` to check recovery from corrupt or unavailable browser storage, a full deck cycle, tour boundaries and interrupted draws. Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` with Playwright’s WebKit installed. The reader tests cover the animated flip, the return button, rotation, localized text and short phone viewports with browser bars visible. Run `python tests/motion.py` to check motion preferences and both halves of a draw. It also accepts `firefox`, `webkit` or `--executable /path/to/browser` for Edge and Brave.
 
 ## Card-back studies
 
@@ -45,7 +45,7 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are 
 
 ## Publish and extend
 
-[Production](https://painters-grimoire.techdemo.workers.dev/) uses `main` through Cloudflare Workers Builds. Cloudflare Web Analytics loads only on the production hostname. The three tabs use hash links for static hosting, so path reports can group these views under the same URL.
+[Production](https://painters-grimoire.techdemo.workers.dev/) uses `main` through Cloudflare Workers Builds. The static Worker is defined in `wrangler.jsonc`. Keep `.assetsignore` in sync when adding runtime files. It limits the published files to the app, artwork, fonts and spotlight masks. Use `npx wrangler dev` to test the same asset rules locally. Cloudflare Web Analytics loads only on the production hostname. The three tabs use hash links for static hosting, so path reports can group these views under the same URL.
 
 [GitHub Pages](https://zhenchix.github.io/painter-s_grimoire/) is the review site. Publish the runtime files from `highlighted_demo` at the root of `gh-pages` including `.nojekyll`, `index.html`, root CSS, JS and SVG files, and the `art`, `fonts` and `spotlights` directories. There is no build step. Keep `main` unchanged until review is complete.
 
