@@ -34,7 +34,7 @@ Visit http://127.0.0.1:8000 in a browser. Artwork, scripts and translations are 
 
 ## Publish and extend
 
-GitHub Pages publishes [Painter’s Grimoire](https://zhenchix.github.io/painter-s_grimoire/) directly from the root of `main`. There is no build step. The collection, favorites and card tour use URL fragments on the same page. The language menu changes the current view in place.
+Merge changes into `main`. GitHub Pages serves [Painter’s Grimoire](https://zhenchix.github.io/painter-s_grimoire/) from the root of the existing `gh-pages` publishing branch. To release, publish a snapshot of the runtime files from `main` there, including `.nojekyll`, `index.html`, the root CSS, JS and SVG files, and the `art`, `fonts` and `spotlights` directories. There is no build step. The collection, favorites and card tour use URL fragments on the same page. The language menu changes the current view in place.
 
 In `deck.js`, each paint entry contains a target hex color and three records, each storing a name, product code, range and URL. A card assigns a role to each of five paint entries. Keep the codes distinct within each brand on a card. Append new cards with consecutive numbers and matching `art/NUMBER.webp` files. Keep existing numbers stable to preserve saved decks.
 
