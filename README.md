@@ -4,7 +4,7 @@ Draw a five-color scheme for a miniature, flip the card for painting tips, or br
 
 ## Color Spotlight demo
 
-[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
+[Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/highlighted_demo/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return.
 
 Hover over a color beneath the illustration or focus it with Tab to preview its placement. Click, tap, or press Space or Enter to keep it selected. Select it again or press Escape to clear it. The small dot marks a pinned color. **Artwork** opens a larger view with the same controls. The swatches in the paint list still copy hex codes.
 
@@ -12,10 +12,13 @@ Highlights show selected painting examples. On The Last Sentinel, for instance, 
 
 Each spotlight uses five local alpha masks in `spotlights/`, numbered in the same order as the card’s paints. Only the open study needs its masks. The original illustrations are unchanged. To refine them, edit the hand-drawn regions and color thresholds in `tools/spotlights.py` (01–10) or `tools/regions.txt` (11–80) and run `python tools/spotlights.py` with Pillow, NumPy and SciPy available. No generation step or dependencies are needed to serve the site. Run `python tests/spotlight.py` with Playwright and Chromium to exercise mouse, touch and keyboard controls.
 
+Run `python tests/reader.py` for Chromium and `python tests/reader.py webkit` with Playwright’s WebKit installed. The reader tests cover the animated flip, the return button, rotation, localized text and short phone viewports with browser bars visible. Run `python tests/motion.py` to check motion preferences and both halves of a draw. It also accepts `firefox`, `webkit` or `--executable /path/to/browser` for Edge and Brave.
+
 ## At the painting table
 
 - Use the language menu in the header to choose English, Spanish, German, French, Japanese, Traditional Chinese or Simplified Chinese. On the first visit the site checks your browser languages and falls back to English. Your selection stays in `grimoire.language` and all languages share the same favorites, card order and draw history.
-- Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide. Reduced motion skips these animations.
+- Hover over one of the five backs to lift it. Click, tap or press Enter on a focused card to turn it face up. **Shuffle & Draw** picks a position for you. The turn takes 420 ms, then the card moves into the paint guide.
+- Card animations follow your device’s reduced motion preference by default. Use **? → Card animations** to choose **On**, **Off** or **Use device setting**. When motion is off, **Enable card animations** on the draw screen turns it back on. The choice is saved in this browser as `grimoire.motion`.
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
 - **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
 - Search the collection by card, color harmony, paint name or code across all three brands. Combine genre, subject and color theory filters. On narrow screens, tap the sliders beside search to expand the filters. The number on the button counts active filters. Navigation and search stay visible as you scroll. Use **Arrange** to reorder cards by dragging or using the arrows.
