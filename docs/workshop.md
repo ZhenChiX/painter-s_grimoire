@@ -1,6 +1,48 @@
-# Workshop prototype plan
+# Workshop sample trial
 
-Status — design only. This document proposes a trial on `highlighted_demo`. No Workshop UI or image processing ships with this change.
+[Open Workshop on the preview branch](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop). Start with the lantern knight in Copper Tide colors. Switch between Original, Repaint and Paint map. Tap a patch to see its paint, or select a swatch to highlight all matching patches. Tap again to clear. Choose any of 80 palettes by name, step through the deck or shuffle independently. The source picker has ten illustrations. There is no user photo input or manual mask editing in this trial.
+
+## What worked
+
+The browser rendered 800 combinations and another 800 with grayscale inputs. Each source produced five populated zones and distinct sampled pixel signatures for all 80 destinations. At 512 × 512 in headless Chromium, analysis took 135–243 ms. Across those 20 runs, the 95th percentile for rendering one palette was 11–19 ms. These timings exclude decoding, worker messaging, painting to the display and network time. Older phone performance remains unmeasured.
+
+The comparison sheet shows the original, Copper Tide paint map, Copper Tide repaint, Mushroom Mage repaint and Swan Galley repaint, left to right. Each pair of rows covers one subject in the table below.
+
+![Ten original illustrations with their computed masks and three recolorings](workshop-trial.jpg)
+
+### Does the palette land in the intended place?
+
+For each original with its own palette, count which assigned swatch covers the most pixels in each existing spotlight, weighted by mask opacity. The expected paint won 27 of 50 comparisons. This measures agreement with selected painted details. It cannot measure whole-object recognition. The app never reads the spotlight masks during analysis. The test reads them afterwards. These same samples guided tuning, so this is a development benchmark.
+
+| Subject | Fantasy matches | Grimdark matches | What to look for |
+| --- | --- | --- | --- |
+| Characters | Sentinel 4/5 | Courier 3/5 | The lantern separates from the knight. Armor and masonry can merge. |
+| Creatures | Mossbound 1/5 | Acid Brood 1/5 | Foliage and bark overlap. Glowing eggs share tones with the creature. |
+| Terrain | Old Mill 2/5 | Furnace Dam 4/5 | The molten streams separate well. Roof and vegetation are harder. |
+| Vehicles | Swan Galley 4/5 | Iron Battalion 1/5 | The sails are distinct. Weathered tank armor fragments into small patches. |
+| Objects | Lion Shield 2/5 | Copper Tide 5/5 | The helmet has distinct hue families. Gold reflections cross material boundaries. |
+
+### Implementation on this branch
+
+- The tab dynamically loads `workshop/ui.mjs` and CSS. A single module worker runs `engine.mjs` per active source. Superseding a source or leaving the tab terminates the worker. No runtime library, model download, CDN or image service is required.
+- One square sample is analyzed at up to 768 px, or 512 px on narrow displays. Browsers without Worker support use 384 px. Worker startup failures use the same engine on the main thread.
+- Edge-aware smoothing at two scales precedes deterministic five-center clustering in OKLab. The closest cluster defines the paint map. Four-way connected components distinguish disjoint patches. The palette assignment scores lightness rank, hue, chroma and area. Grayscale sources and tonal studies prioritize lightness order. Soft weights and precomputed ramps retain shading around transitions.
+- The scene is recolored as a whole. A patch can include several materials or only a small highlight. The engine has no object names, depth or reliable foreground separation.
+- Run `node --test tests/*.mjs` and `python tests/workshop.py --full` with Playwright and Chromium installed. Run the interaction tests with `--browser webkit` or `--browser firefox`. Browser tests cover rapid changes, navigation, keyboard, touch, ten languages, the fallback and deck state.
+
+### Separate local foreground experiment
+
+Tested [U²-NetP](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx) on the ten originals with locally installed ONNX Runtime Web 1.31.1 and single-threaded WASM. The model used 320 × 320 RGB input, scaled to 0–1 and normalized with ImageNet means and standard deviations. The sheet shows raw foreground scores, lighter for higher confidence. Read left to right across both rows in the same order as the comparison sheet above.
+
+![Foreground probabilities for the ten sample images](foreground-trial.png)
+
+The ship, tank and shield have useful silhouettes. At a 0.5 threshold the model kept less than 10% of each creature and less than 1% of each terrain scene. It even missed the knight's lantern. Inference took roughly 1.6–2.0 seconds here. Shipping the 4.6 MB weights plus the roughly 15 MB uncompressed WASM binary would add cost while discarding important parts of these scenes. Neither the model nor its predictions feed the Workshop. Revisit on actual photos against cluttered backgrounds before choosing a cutout model.
+
+---
+
+# Follow-up design for personal photos
+
+The remaining sections describe the broader plan, including editing and photo input that the sample trial leaves out.
 
 ## First experience
 

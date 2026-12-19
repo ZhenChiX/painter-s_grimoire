@@ -554,7 +554,7 @@ header{position:sticky;top:0;z-index:12;background:#061218}
 }
 @media(max-width:800px){
  body.browsing{--header:95px}
- body.browsing header{grid-template-rows:51px 43px}
+ body.browsing header{grid-template-rows:50px 44px}
  .dock{padding:7px 0;margin-bottom:12px}
  .dock .tools,#facets{gap:7px}
  .dock .search{padding-inline:10px}
@@ -703,3 +703,30 @@ header{position:sticky;top:0;z-index:12;background:#061218}
  .recipe .tip{grid-area:4/2}
  .study-switch{font-size:12px}
 }
+
+/* Four navigation links, including longer translations. */
+nav{gap:clamp(12px,2vw,32px)}
+@media(min-width:801px) and (max-width:1250px){
+ header{display:flex;justify-content:space-between;padding-inline:2%}
+ nav{gap:8px}
+ nav a{gap:5px;font-size:14px}
+}
+@media(min-width:801px) and (max-width:1000px){
+ nav svg{display:none}
+ nav a{padding:0 3px;font-size:13px}
+ .brand{font-size:15px}
+ .brand img{width:26px}
+}
+@media(max-width:800px){
+ nav{gap:0;justify-content:space-around;min-width:0}
+ nav a{min-width:44px;font-size:clamp(12px,2.6vw,15px);padding-inline:1px}
+ nav svg{display:block}
+}
+@media(max-width:550px){
+ nav a{flex-direction:column;gap:1px;line-height:1.2}
+ nav svg{height:17px;width:17px}
+}
+@media(max-width:365px){
+ nav a{font-size:11px}
+}
+#workshop{scroll-margin-top:var(--header);margin:auto;text-align:center}

@@ -2,7 +2,7 @@
 
 Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
-See the [Workshop prototype plan](docs/workshop.md) for the proposed local photo workflow, sample cards and test criteria.
+Open [Workshop](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop) on the preview branch to try 80 palettes on ten illustrations. Tap an area to isolate a connected patch or a swatch to see all its patches. See the [trial results and comparison sheets](docs/workshop.md) for the current limits. Personal photo input is deferred.
 
 ## Color Spotlight
 

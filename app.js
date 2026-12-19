@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const paths={
+ brush:'<path d="M10 14c1-3 8-12 11-12 2 2-7 12-9 13M9 13c-6-1-3 6-7 7 6 3 12-1 10-5Z"/>',
  play:'<path d="M6 4l13 8-13 8z"/>',
  spotlight:'<circle cx="12" cy="12" r="7.6"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
  expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
@@ -144,7 +145,8 @@ languagePicker.onchange=()=>{
  soundState();
  remaining();
  hand.forEach(({id,flight})=>flight.querySelector('.face').innerHTML=face(byId(id)));
- if(page!=='draw')render();
+ if(page==='workshop')workshop?.translate();
+ else if(page!=='draw')render();
 };
 let page,category='All',arranging=false,visible=[],busy=false,current,source,toastTimeout,synth;
 function message(text){
@@ -440,22 +442,41 @@ function placePager(){
  }
 }
 compactReader.addEventListener('change',placePager);
+let workshop;
+async function openWorkshop(){
+ const root=$('#workshop');
+ root.textContent='…';
+ try{
+  const {mount}=await import('./workshop/ui.mjs');
+  if(page==='workshop'&&!workshop)workshop=mount(root);
+ }catch(error){
+  root.textContent=t.sampleError;
+  console.error(error);
+ }
+}
 function route(){
  const tour=location.hash.match(tourHash);
  const demo=tour && Number(tour[1] || 1);
  const target=tour?'collection':location.hash.slice(1);
- page=['collection','favorites'].includes(target)?target:'draw';
+ page=['collection','favorites','workshop'].includes(target)?target:'draw';
  if(comparison.open)comparison.close();
  if(artwork.open)artwork.close();
  if(details.open)details.close();
  if(info.open)info.close();
  arranging=false;clearFilters();
  document.body.classList.toggle('browsing',page!=='draw');
- $('#draw').hidden=page!=='draw';$('#library').hidden=page==='draw';
+ $('#draw').hidden=page!=='draw';$('#library').hidden=page==='draw'||page==='workshop';
+ $('#workshop').hidden=page!=='workshop';
+ if(page==='workshop'){
+  if(!workshop)openWorkshop();
+ }else if(workshop){
+  workshop.dispose();
+  workshop=null;
+ }
  for(const a of document.querySelectorAll('nav a')){
   if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- if(page!=='draw')render();
+ if(page==='collection'||page==='favorites')render();
  window.scrollTo(0,0);
  if(hasSpotlight(demo))inspect(demo,'spotlight');
 }

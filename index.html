@@ -10,13 +10,13 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="art/night.webp" as="image">
 <link rel="preload" href="art/back.webp" as="image">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script defer src="deck.js?v=5"></script>
-<script defer src="translations.js?v=11"></script>
+<script defer src="translations.js?v=12"></script>
 <script defer src="regional.js?v=11"></script>
 <script defer src="studies.js?v=11"></script>
 <script defer src="spotlight.js?v=11"></script>
-<script defer src="app.js?v=12"></script>
+<script defer src="app.js?v=13"></script>
 </head>
 <body>
 <div class="world"></div>
@@ -26,6 +26,7 @@
     <a href="#draw" data-icon="deck" data-text="draw">Draw</a>
     <a href="#collection" data-icon="grid" data-text="collection">Collection</a>
     <a href="#favorites" data-icon="heart" data-text="favorites">Favorites</a>
+    <a href="#workshop" data-icon="brush" data-text="workshop">Workshop</a>
   </nav>
   <div class="utilities">
     <label class="language">
@@ -69,6 +70,7 @@
   <button class="enable-motion" id="enableMotion" data-icon="play" data-text="enableMotion">Enable card animations</button>
  </div>
 </section>
+<section id="workshop" hidden data-label="workshop"></section>
 <section id="library" hidden>
  <h1 id="heading"></h1>
  <div class="dock">
