@@ -2,6 +2,8 @@
 
 Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
+See the [Workshop prototype plan](docs/workshop.md) for the proposed local photo workflow, sample cards and test criteria.
+
 ## Color Spotlight
 
 [Try the full spotlight tour](https://zhenchix.github.io/painter-s_grimoire/#spotlight) or open `#spotlight` on a local copy. The arrows cycle through cards 01–80 and update the link so you can share a particular card, such as [Copper Tide](https://zhenchix.github.io/painter-s_grimoire/#spotlight/14). On phones the arrows sit next to **Artwork**. Close the tour to browse the collection. Only the illustration on the card opens the painting guide. Use **Show front** to return. On compact screens, use the flip icon at the top left.

@@ -1,0 +1,60 @@
+# Workshop prototype plan
+
+Status — design only. This document proposes a trial on `highlighted_demo`. No Workshop UI or image processing ships with this change.
+
+## First experience
+
+Add **Workshop** after **Favorites** using the existing hash navigation (`#workshop`). Keep Favorites accessible. On small screens keep four touch targets at least 44 px high, with accessible names and a visible active state. Check translated labels before choosing compact icons.
+
+1. Start with an example already selected. Offer ten local illustrations in a sample picker. A sample is the source image. A separate control chooses any of the 80 destination palettes.
+2. Show an automatic first pass with five swatches. **Shuffle** keeps the image and changes the palette without affecting deck history. **Original** and **Grayscale** let the painter check the result without losing edits.
+3. To correct an area, pick a swatch and tap a region. Offer **Restore original**, **Undo** and **Reset**. Keep region boundaries and manual assignments when switching palettes. Indicate which swatch is selected with a marker and a label.
+4. After the trial, add **Choose photo** through the same image pipeline. Accept one still image at a time. Explain unsupported formats and preserve the current image if decoding its replacement fails. Never require the user to classify an image.
+
+## Test images
+
+Use the original WebPs in `art/`. The two genres cover all five subject categories. These images already contain color, so repeat the tests with grayscale inputs to check reliance on color cues.
+
+| Subject | Fantasy | Grimdark | Inspect |
+| --- | --- | --- | --- |
+| Characters | 01 The Last Sentinel | 18 Midnight Protocol | Armor edges, silhouette, small lights |
+| Creatures | 03 Mossbound | 32 Acid Brood | Similar tones, organic texture, bright accents |
+| Terrain | 09 The Old Mill | 73 Furnace Dam | Thin boundaries, depth, cast light |
+| Vehicles | 54 Swan Galley | 13 Iron Battalion | Repeated panels, rigging, small details |
+| Objects | 50 Lion Shield | 14 Copper Tide | Highlights, patina, reflected light |
+
+## Processing and design
+
+Use native JavaScript, Canvas 2D, typed arrays and one Web Worker. Load the Workshop only when opened. Start without AI, third-party runtime packages or a build step. A static web server can serve the same files locally. Keep every dependency and asset local, including worker scripts. Never load libraries or models from a CDN.
+
+1. **Prepare once.** Decode with orientation correction, preserve transparency and downsample early. Keep an immutable working image. Compute perceptual lightness from linearized sRGB and a gently smoothed edge map for grouping. Preserve the original high-frequency detail for rendering.
+2. **Find regions.** Start with connected patches separated by strong boundaries. Merge adjacent patches using edge strength, lightness and color similarity. Preserve small contrasting details where practical. Estimate background conservatively from connected, consistent border areas. Offer a whole-image option for landscapes and uncertain backgrounds.
+3. **Assign paint.** Map many patches to up to five paint roles. Reuse roles across disconnected regions. Avoid forcing a fifth area on a flat image. Prefer larger coherent areas for dominant colors and small contrasting regions for accents. Keep background and transparency separate. These estimates cannot reliably identify armor, cloth or metal.
+4. **Render.** Use the selected card's five target swatches from `deck.js`. Preserve local light and shade around each assigned paint. For weak boundaries or tonal cards, interpolate between swatches ordered by lightness. A flat image should get a stable simple tint. Offer **Surfaces** and **Values** as overrides. Treat the result as a color study. A single photograph cannot predict physical paint coverage or reconstruct hidden geometry.
+5. **Reuse.** Retain compact region labels, shading and a region-to-slot table. Store undo as assignment changes. Render each new palette from the original, avoiding cumulative color drift. Discard stale worker results and release old buffers when replacing a sample.
+
+Read the harmony and studies as guidance. Add card-specific overrides only where needed. For example, Mossbound suits tonal mapping, while Copper Tide uses several paints on one surface. Do not assume array position implies a universal material. Existing spotlight masks mark selected examples and would give an unfair advantage if used to segment test images. Use them only as visual references during review.
+
+## Configuration and privacy
+
+| Setting | Initial proposal |
+| --- | --- |
+| Source IDs | 1, 3, 9, 13, 14, 18, 32, 50, 54, 73 |
+| Palette IDs | 1–80, read from the existing deck |
+| Working image, longest edge | 768 px on constrained devices, 1024 px by default, up to 1536 px after benchmarking |
+| Analysis, longest edge | 384–512 px on constrained devices, 640–768 px otherwise |
+| Fallback | Reduce resolution and process in small batches if a worker is unavailable |
+| Storage | Session memory only, no automatic persistence |
+| Hosting | Add the future Workshop assets to `.assetsignore`'s allowlist. Keep docs and tests excluded |
+
+Keep image processing isolated from the site's analytics. For real photo input, use a local-only Workshop document with no beacon or third-party scripts, loaded from the tab. Restrict network connections with a document-level Content Security Policy, including `connect-src 'none'`, and permit only locally bundled resources and temporary image URLs as needed. Never include filenames, metadata, pixels, selections or derived data in URLs, logs or analytics. After loading the required assets, verify all editing works with the network disconnected.
+
+Consider optional local AI only if real-photo trials show persistent selection problems. Benchmark one maintained stable package against the native baseline. Pin its version and lockfile, check weight redistribution rights, package its model and runtime files locally and disable remote fetching. Require a measurable reduction in corrections while preserving the lightweight fallback.
+
+## Verification before photo input
+
+- Run all 80 palettes on each of the ten samples sequentially, one source at a time. Check deterministic results, unchanged originals, valid slot indices and repeatable undo. Inspect results by subject and compare **Surfaces** with **Values**.
+- Check blank, transparent, noisy and low-contrast inputs, rapid shuffling, cancellation and repeated source changes. Check that leaving Workshop frees resources and preserves favorites and draw history.
+- Test keyboard, mouse and touch in Chromium, Firefox and WebKit, including a 320 px wide viewport. Measure on an older phone before making device claims. Initial targets are under five seconds for first analysis and under 200 ms per palette switch on the slower device.
+- Record time to first useful preview, visible boundary errors, corrections needed and peak memory. Check network traffic for external requests and photo-derived data. Verify the ordinary deck downloads no Workshop processing code before use.
+- Before enabling general photo selection, test actual gray and zenithal-primed miniatures, a painted model on a cluttered desk and an unrelated object using local fixtures. Card art alone cannot establish real-photo performance.
