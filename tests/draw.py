@@ -54,7 +54,8 @@ def check_draws(page, touch):
     page.keyboard.press("Escape")
     page.locator("#reset").click()
     page.reload()
-    page.locator('a[href="#favorites"]').click()
+    page.locator('nav a[href="#collection"]').click()
+    page.locator('#saved').click()
     page.wait_for_selector("article")
     assert page.locator("article").count() == 1
 

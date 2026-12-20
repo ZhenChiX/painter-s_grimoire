@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const paths={
+ photo:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 17 5-5 4 4 3-3 7 6"/><circle cx="15" cy="9" r="1.6"/>',
  brush:'<path d="M10 14c1-3 8-12 11-12 2 2-7 12-9 13M9 13c-6-1-3 6-7 7 6 3 12-1 10-5Z"/>',
  play:'<path d="M6 4l13 8-13 8z"/>',
  spotlight:'<circle cx="12" cy="12" r="7.6"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
@@ -25,7 +26,7 @@ const paths={
 function icon(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[k]}</svg>`}
 
 const ids=cards.map(c=>c.number),byId=n=>localCards[n-1], num=n=>String(n).padStart(2,'0');
-const details=$('#details'),info=$('#info'),grid=$('#grid'),query=$('input'),fan=$('#fan');
+const details=$('#details'),info=$('#info'),grid=$('#grid'),query=$('.search input'),fan=$('#fan');
 function read(key,fallback){
  try{
   const value=JSON.parse(localStorage.getItem('grimoire.'+key));
@@ -145,7 +146,8 @@ languagePicker.onchange=()=>{
  soundState();
  remaining();
  hand.forEach(({id,flight})=>flight.querySelector('.face').innerHTML=face(byId(id)));
- if(page==='workshop')workshop?.translate();
+ if(page==='workshop-beta')syncLab();
+ else if(page==='workshop')workshop?.translate();
  else if(page!=='draw')render();
 };
 let page,category='All',arranging=false,visible=[],busy=false,current,source,toastTimeout,synth;
@@ -388,10 +390,16 @@ function favoriteButton(id){
 function toggle(id){
  if(favs.has(id))favs.delete(id);else favs.add(id);
  save('favorites',[...favs]);
+ updateSaved();
  document.querySelectorAll('[data-fav="'+id+'"]').forEach(btn=>{
   btn.setAttribute('aria-pressed',favs.has(id));btn.title=favs.has(id)?t.remove:t.add;
  });
- if(page==='favorites'&&!details.open)render();
+ if(page==='favorites'&&!details.open){
+  const index=visible.indexOf(id);
+  render();
+  const next=grid.querySelectorAll('.fav');
+  (next[index]||next[index-1]||$('#saved')).focus({preventScroll:true});
+ }
 }
 function swatches(c){
  return `<span class="swatches">${paintList(c).map(p=>`<i style="background:${p.hex}" title="${p.role} · ${p.hex}"></i>`).join('')}</span>`
@@ -399,6 +407,14 @@ function swatches(c){
 function art(c,lazy){return `<img class="art" loading="${lazy?'lazy':'eager'}" src="art/${c.number}.webp" alt="${c.scene}" width="610" height="610" draggable="false">`}
 function faceTitle(c){return `<span class="overline">${t[c.genre]} &nbsp; ✦ &nbsp; ${num(c.number)}</span><span class="cardName">${c.title}</span>`}
 function face(c,lazy=false){return `${art(c,lazy)}${faceTitle(c)}${swatches(c)}`}
+$('#saved').onclick=()=>{location.hash=page==='favorites'?'collection':'favorites'};
+function updateSaved(){
+ const saved=$('#saved');
+ saved.hidden=arranging;
+ saved.setAttribute('aria-pressed',page==='favorites'?'true':'false');
+ saved.setAttribute('aria-label',t.favorites+' · '+favs.size);
+ saved.querySelector('b').textContent=favs.size;
+}
 function render(){
  const term=normalize(query.value.trim());
  visible=order.filter(id=>{
@@ -406,7 +422,8 @@ function render(){
   const match=searchIndex[id-1];
   return (page!=='favorites'||favs.has(id))&&(category==='All'||category===c.genre)&&(!subject.value||subject.value===c.subject)&&(!theory.value||theory.value===c.harmony)&&match.includes(term)
  });
- $('#heading').textContent=page==='favorites'?t.favorites:t.collection;
+ $('#heading').textContent=t.collection;
+ updateSaved();
  dock.classList.toggle('editing',arranging);
  const active=[category!=='All',subject.value,theory.value].filter(Boolean).length;
  filters.querySelector('b').textContent=active||'';
@@ -454,18 +471,41 @@ async function openWorkshop(){
   console.error(error);
  }
 }
+// Keep the local editor mounted across tab switches, so painters can
+// look up a recipe without losing their photo. Only deck data enters it.
+let labFrame;
+function syncLab(){
+ if(!labFrame){
+  labFrame=document.createElement('iframe');
+  labFrame.src='workshop/beta.html';
+  labFrame.onload=syncLab;
+  $('#photoLab').append(labFrame);
+ }
+ labFrame.title=t.photoLab;
+ const editor=labFrame.contentWindow;
+ if(!editor?.setDeck)return;
+ editor.setDeck(language,t,localCards.map(c=>({
+  id:c.number,title:c.title,theory:t[c.harmony],tonal:!!studies[c.number].tonal,
+  favorite:favs.has(c.number),inks:paintList(c).map(({name,code,hex})=>({name,code,hex}))
+ })));
+}
 function route(){
  const tour=location.hash.match(tourHash);
  const demo=tour && Number(tour[1] || 1);
  const target=tour?'collection':location.hash.slice(1);
- page=['collection','favorites','workshop'].includes(target)?target:'draw';
+ const inLibrary=name=>name==='collection'||name==='favorites';
+ const previous=page;
+ page=['collection','favorites','workshop','workshop-beta'].includes(target)?target:'draw';
  if(comparison.open)comparison.close();
  if(artwork.open)artwork.close();
  if(details.open)details.close();
  if(info.open)info.close();
- arranging=false;clearFilters();
+ arranging=false;
+ if(!inLibrary(previous)||!inLibrary(page)||tour)clearFilters();
  document.body.classList.toggle('browsing',page!=='draw');
- $('#draw').hidden=page!=='draw';$('#library').hidden=page==='draw'||page==='workshop';
+ $('#draw').hidden=page!=='draw';$('#library').hidden=!inLibrary(page);
+ $('#photoLab').hidden=page!=='workshop-beta';
+ if(page==='workshop-beta')syncLab();
  $('#workshop').hidden=page!=='workshop';
  if(page==='workshop'){
   if(!workshop)openWorkshop();
@@ -474,10 +514,12 @@ function route(){
   workshop=null;
  }
  for(const a of document.querySelectorAll('nav a')){
-  if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  if(a.hash==='#'+(inLibrary(page)?'collection':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- if(page==='collection'||page==='favorites')render();
- window.scrollTo(0,0);
+ if(inLibrary(page))render();
+ if(inLibrary(page)&&inLibrary(previous)&&!tour&&dock.getBoundingClientRect().top<=$('header').offsetHeight+1){
+  window.scrollTo(0,scrollY+grid.getBoundingClientRect().top-dock.offsetHeight-$('header').offsetHeight-16);
+ }else window.scrollTo(0,0);
  if(hasSpotlight(demo))inspect(demo,'spotlight');
 }
 addEventListener('hashchange',route);

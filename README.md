@@ -2,7 +2,9 @@
 
 Draw a five-color scheme for a miniature, flip the card for painting tips, or browse 80 illustrations split evenly between Fantasy and Grimdark. The deck draws without repeats until you reset it or finish the last card.
 
-Open [Workshop](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop) on the preview branch to try 80 palettes on ten illustrations. Tap an area to isolate a connected patch or a swatch to see all its patches. See the [trial results and comparison sheets](docs/workshop.md) for the current limits. Personal photo input is deferred.
+Open [Workshop](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop) on the preview branch to try 80 palettes on ten illustrations. Tap an area to isolate a connected patch or a swatch to see all its patches. See the [trial results and comparison sheets](docs/workshop.md) for the current limits.
+
+[Workshop Beta](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop-beta) accepts a personal JPEG, PNG or WebP. The browser estimates paint regions locally. Pick a swatch and tap a region to correct it, or restore its original color. The photo stays in memory while switching tabs and clears on removal or reload.
 
 ## Color Spotlight
 
@@ -35,6 +37,7 @@ Each card’s entry in `studies.js` specifies the crop, diagram and comparison. 
 - Choose Army Painter, Vallejo or Citadel to see all five bottles in one range. **Copy paints** copies just that list, including names, series, product codes and roles.
 - **Compare brands** lines up alternatives for each part of the miniature. Select a paint name to open its product listing or a swatch to copy the target hex color.
 - Search the collection by card, color harmony, paint name or code across all three brands. Combine genre, subject and color theory filters. On narrow screens, tap the sliders beside search to expand the filters. The number on the button counts active filters. Navigation and search stay visible as you scroll. Use **Arrange** to reorder cards by dragging or using the arrows.
+- Use the heart and count in Collection to filter your saved cards while keeping the current search and filters. Older `#favorites` links open this view.
 - Favorites, deck order, chosen brand and draw history stay in local browser storage for this site. The heart toggles a card ID in `grimoire.favorites`. Reloading the page keeps this list. The reset arrow only clears draw history.
 
 ## Run locally

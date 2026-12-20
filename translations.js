@@ -1,6 +1,7 @@
 const messages = {
   "en": {
     "workshop": "Workshop",
+    "photoLab": "Workshop Beta",
     "examples": "Hand-mapped samples",
     "originalPalette": "Original palette",
     "palette": "Palette",
@@ -137,6 +138,7 @@ const messages = {
   },
   "es": {
     "workshop": "Taller",
+    "photoLab": "Taller Beta",
     "examples": "Ejemplos con zonas marcadas a mano",
     "originalPalette": "Paleta original",
     "palette": "Paleta",
@@ -273,6 +275,7 @@ const messages = {
   },
   "de": {
     "workshop": "Werkstatt",
+    "photoLab": "Werkstatt Beta",
     "examples": "Motive mit manuell markierten Flächen",
     "originalPalette": "Originalpalette",
     "palette": "Palette",
@@ -409,6 +412,7 @@ const messages = {
   },
   "fr": {
     "workshop": "Atelier",
+    "photoLab": "Atelier Bêta",
     "examples": "Exemples avec zones tracées à la main",
     "originalPalette": "Palette d’origine",
     "palette": "Palette",
@@ -545,6 +549,7 @@ const messages = {
   },
   "it": {
     "workshop": "Atelier",
+    "photoLab": "Atelier Beta",
     "examples": "Esempi con aree tracciate a mano",
     "originalPalette": "Tavolozza originale",
     "palette": "Tavolozza",
@@ -681,6 +686,7 @@ const messages = {
   },
   "pl": {
     "workshop": "Pracownia",
+    "photoLab": "Pracownia Beta",
     "examples": "Przykłady z ręcznie wyznaczonymi obszarami",
     "originalPalette": "Oryginalna paleta",
     "palette": "Paleta",
@@ -817,6 +823,7 @@ const messages = {
   },
   "ko": {
     "workshop": "작업실",
+    "photoLab": "작업실 베타",
     "examples": "영역을 직접 지정한 예시",
     "originalPalette": "원본 팔레트",
     "palette": "팔레트",
@@ -953,6 +960,7 @@ const messages = {
   },
   "ja": {
     "workshop": "工房",
+    "photoLab": "工房 ベータ",
     "examples": "手作業で塗り分けた作例",
     "originalPalette": "元の配色",
     "palette": "パレット",
@@ -1089,6 +1097,7 @@ const messages = {
   },
   "zh-Hant": {
     "workshop": "工作坊",
+    "photoLab": "工作坊 Beta",
     "examples": "手動劃分區域的範例",
     "originalPalette": "原始配色",
     "palette": "配色",
@@ -1225,6 +1234,7 @@ const messages = {
   },
   "zh-Hans": {
     "workshop": "工作坊",
+    "photoLab": "工作坊 Beta",
     "examples": "手动划分区域的示例",
     "originalPalette": "原始配色",
     "palette": "配色",

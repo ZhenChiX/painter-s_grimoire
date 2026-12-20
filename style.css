@@ -730,3 +730,23 @@ nav{gap:clamp(12px,2vw,32px)}
  nav a{font-size:11px}
 }
 #workshop{scroll-margin-top:var(--header);margin:auto;text-align:center}
+
+#saved{flex:none;min-width:48px;min-height:44px;gap:7px;padding-inline:12px}
+#saved b{font-size:13px;font-variant-numeric:tabular-nums}
+#saved[aria-pressed=true]{background:#e5bb6e22;border-color:var(--gold);color:var(--gold)}
+#saved[aria-pressed=true] svg{fill:currentColor}
+#photoLab iframe{display:block;border:none;width:100%;height:calc(100vh - var(--header));height:calc(100dvh - var(--header))}
+@media(max-width:1380px){
+ #saved span{display:none}
+ #saved{padding-inline:9px;gap:5px}
+}
+@media(min-width:571px) and (max-width:1000px){#saved span{display:inline}}
+@media(max-width:570px){
+ #filters,.dock:not(.editing) #sort{min-height:44px;min-width:44px;padding-inline:8px}
+ #saved{min-width:55px;padding-inline:6px}
+}
+@media(min-width:801px) and (max-width:925px){
+ nav{gap:5px}
+ nav a{padding-inline:2px;font-size:12px}
+}
+@media(max-width:550px){nav a{white-space:nowrap}}

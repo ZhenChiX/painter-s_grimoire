@@ -163,7 +163,8 @@ def exercise(browser, url, full):
                     box('nav').right<=innerWidth && !document.querySelector('#workshop').innerText.includes('undefined') &&
                     (innerWidth<=800 || box('nav').right<=box('.utilities').left+1)
             }"""), (width,lang)
-    page.locator('a[href="#favorites"]').click()
+    page.locator('nav a[href="#collection"]').click()
+    page.locator('#saved').click()
     page.wait_for_selector('#workshop canvas',state='detached')
     assert not errors, errors
     page.close()

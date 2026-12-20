@@ -1,3 +1,43 @@
+# Workshop Beta
+
+[Try a personal photo](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop-beta) or [use the ten prepared samples](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop). Both use the same 80 palettes. The sample tab has hand-drawn guides. The photo tab estimates areas without looking up a card or running a recognition model.
+
+## Try it
+
+1. Choose or drop one still JPEG, PNG or WebP. For best results, use a plain backdrop and soft, even lighting. The editor starts with Copper Tide.
+2. Switch between Original, Repaint and Paint map. The map shows flat assignments. Protected areas appear dim. Turn off background protection if it has swallowed part of the figure. The switch is unavailable when a backdrop cannot be separated with confidence.
+3. Select a swatch and tap a connected area to reassign it. **Keep original** restores the source pixels of the next area you touch. **Undo** reverses a correction. Keyboard users can focus the image, move with the arrows, hold Shift for single pixels and press Enter to apply the selected tool.
+4. Switch palettes without repeating corrections. An assigned region follows the corresponding swatch position. A heart next to a palette marks a favorite. Visit Collection to update favorites without clearing the image.
+5. Change the photo, remove it, or reload to clear the session. An invalid replacement leaves the current image intact. The editor provides a working preview at reduced resolution.
+
+## Local processing
+
+The app loads the editor only after opening the tab. Its same-origin frame uses a separate document with no analytics scripts, a restrictive content security policy and no network connections via fetch or XHR. The parent supplies localized deck and paint data. The editor uses only local modules, Canvas 2D, typed arrays and a module worker. Static assets may be fetched from the site. Files, names, pixel data, masks and corrections stay in memory. No editor data goes into storage or the URL.
+
+| Stage | Implementation |
+| --- | --- |
+| Input | `photo.mjs` reads the first MiB for format and dimensions. Maximum 24 MiB, 50 megapixels and 16,384 px per side. Unsupported formats such as HEIC must be converted first. The browser handles orientation during decoding. |
+| Preview | Preserve aspect ratio and alpha. Long edge up to 900 px, 640 px at viewport widths up to 600 px, or 420 px when workers are unavailable. The decoder may still need memory for a full-size photo. |
+| Background | `background.mjs` samples common border colors, grows edge-connected patches and follows smooth gradients. Uncertain or near-total cutouts fall back to painting the whole frame. |
+| Paint | `engine.mjs` fits up to five OKLab groups on the foreground, using soft color membership and local lightness to preserve shading. Tonal images prioritize brightness order. Each group may contain many disconnected patches. |
+| Corrections | Four-way component labels separate patches and split the foreground from its backdrop. The worker keeps the fitted model. Every change starts with the original working image. New edits override automatic assignments. A main-thread fallback handles worker startup failure. |
+
+## Checks and limits
+
+Run `node --test tests/*.mjs` and `python -B tests/beta.py`. The browser test accepts optional local photo paths, `--browser webkit`, `--browser firefox` and a preview origin ending in a slash via `--url`. It checks local requests, state retention, editing with networking disabled, undo, invalid replacements, worker fallback, all ten languages and widths from 320 to 1,366 px.
+
+Public photographs used for local checks came from Putty & Paint. They are linked here for credit and are excluded from the repository and deployment.
+
+- [When Hope Rides Forth](https://www.puttyandpaint.com/projects/908039-when-hope-rides-forth) tested thin weapons and a rocky base.
+- [Kaelira](https://www.puttyandpaint.com/projects/910521-kaelira) tested saturated lighting on a dark background.
+- [The Rider](https://www.puttyandpaint.com/projects/912319-the-rider) tested skin, cloth and metal against gray.
+- [Nun with a gun](https://www.puttyandpaint.com/projects/912683-nun-with-a-gun) exposed spill onto a studio gradient.
+- [Human Ork #2](https://www.puttyandpaint.com/projects/914940-human-ork-2) tested small details and a display plinth.
+
+These are development examples. A successful repaint means the browser processed a photo and produced a changed preview. Color grouping can split a face by lighting or merge similarly colored armor and cloth. Smooth plinths, backlit scenes and cluttered desks can confuse foreground selection. An unpainted miniature gives the algorithm fewer cues. The next useful validation set is handheld phone photos of primed, painted and partly painted miniatures against actual workbenches.
+
+---
+
 # Workshop repaint trial
 
 [Open Workshop on the preview branch](https://highlighted-demo-painters-grimoire.techdemo.workers.dev/#workshop). It opens on Iron Battalion with Signal Red applied. Compare **Original**, **Repaint** and **Paint map**. Choose **Original palette** under the thumbnails to restore the sample's own paints. Tap a swatch for a material and its current paint, or tap the artwork to isolate a connected patch. Tapping protected scenery leaves the preview untouched.
@@ -45,9 +85,9 @@ The ship, tank and shield have useful silhouettes. At a 0.5 threshold the model 
 
 ---
 
-# Follow-up design for personal photos
+# Earlier design notes for personal photos
 
-The remaining sections describe the broader plan, including editing and photo input that the sample trial leaves out.
+These were the original design options. The opening section documents the current implementation.
 
 ## First experience
 

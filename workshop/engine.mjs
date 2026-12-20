@@ -1,3 +1,4 @@
+import {backdrop} from './background.mjs';
 import {guide,material} from './guides.mjs';
 // OKLab coordinates are scaled to roughly byte units throughout.
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
@@ -163,7 +164,7 @@ function prepare(priors,sample,colors,features,model){
  return {...model,centers,sizes,means,zones,coverage,labels:components(zones,coverage,w)};
 }
 
-export function analyze(data,w,h,{sample,colors}={}){
+export function analyze(data,w,h,{sample,colors,photo=false}={}){
  const n=w*h;
  const alpha=new Uint8Array(n),light=new Uint8ClampedArray(n);
  const input=new Float32Array(n*3);
@@ -179,7 +180,9 @@ export function analyze(data,w,h,{sample,colors}={}){
  const mono=chroma/Math.max(1,count)<4;
  const priors=colors?.length===5&&guide(sample,w,h);
  if(priors)return prepare(priors,sample,colors,features,{w,h,light,alpha,input,mono,original:data.slice()});
- const centers=cluster(features,alpha);
+ const background=photo&&backdrop(features,alpha,w,h);
+ const active=background?alpha.map((v,p)=>background[p]?0:v):alpha;
+ const centers=cluster(features,active);
  const zones=new Uint8Array(n),weights=new Uint8Array(n*centers.length);
  const distances=new Float32Array(centers.length);
  const sizes=new Uint32Array(centers.length);
@@ -197,9 +200,13 @@ export function analyze(data,w,h,{sample,colors}={}){
    sum+=distances[k]=1/((1+d)*(1+d));
   }
   for(let k=0;k<centers.length;k++)weights[k*n+p]=Math.round(255*distances[k]/sum);
-  if(alpha[p])sizes[a]++;
+  if(active[p])sizes[a]++;
  }
- return {w,h,light,alpha,zones,labels:components(zones,alpha,w),weights,centers,sizes,mono};
+ // Separate backdrop patches so a tapped detail can never also edit the sky.
+ const regions=background?zones.map((z,p)=>z+5*background[p]):zones;
+ const model={w,h,light,alpha,zones,labels:components(regions,alpha,w),weights,centers,sizes,mono};
+ if(photo)Object.assign(model,{background,original:data.slice()});
+ return model;
 }
 
 function pigment(hex){
@@ -277,26 +284,34 @@ function shifts(model,inks,slots){
  });
 }
 
-export function render(model,hexes,{mode='paint',focus=-1,point=-1,tonal=false}={}){
+export function render(model,hexes,{mode='paint',focus=-1,point=-1,tonal=false,protect=true,edits}={}){
  const {light,alpha,zones,weights,centers,w,h}=model;
  const inks=hexes.map(pigment);
  const slots=assign(model,inks,tonal||model.mono);
  const changes=model.means&&shifts(model,inks,slots);
  const ramps=!changes&&centers.map((c,i)=>ramp(c,inks[slots[i]]));
+ // An explicit correction refers to a palette slot, not a particular RGB.
+ const corrections=edits?.size?inks.map(ink=>ramp(ink,ink)):null;
  const flat=hexes.map(hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
  const data=model.original?model.original.slice():new Uint8ClampedArray(w*h*4);
  if(changes&&mode==='paint'&&focus<0&&point<0&&changes.every(d=>!d))return {data,slots,selected:-1};
  if(!model.labels[point])point=-1;
  for(let p=0;p<light.length;p++){
-  const i=4*p,l=light[p],a=zones[p],slot=slots[a];
+  const i=4*p,l=light[p],a=zones[p];
+  const edit=corrections?edits.get(model.labels[p]):undefined;
+  const keep=edit===5||(edit===undefined&&protect&&model.background?.[p]);
+  const slot=edit??slots[a];
   data[i+3]=alpha[p];
   if(mode==='gray'||(focus>=0&&slot!==focus)||(point>=0&&model.labels[p]!==model.labels[point])){
    const value=mode==='gray'?l:l*.32;
    data[i]=data[i+1]=data[i+2]=value;
-  }else if(a===255){
+  }else if(a===255||keep){
    if(mode==='map')data[i]=data[i+1]=data[i+2]=l*.32;
   }else if(mode==='map'){
    data[i]=flat[slot][0];data[i+1]=flat[slot][1];data[i+2]=flat[slot][2];
+  }else if(edit!==undefined){
+   const table=corrections[edit];
+   data[i]=table[l*3];data[i+1]=table[l*3+1];data[i+2]=table[l*3+2];
   }else if(changes){
    const d=changes[a];
    if(!d)continue;
