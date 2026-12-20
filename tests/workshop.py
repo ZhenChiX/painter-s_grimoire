@@ -32,16 +32,34 @@ def benchmark(page):
                 }
                 const before=source.slice();
                 const start=performance.now();
-                const m=analyze(source,w,w);
+                const m=analyze(source,w,w,{sample:id,colors:paintList(byId(id)).map(p=>p.hex)});
                 const analysis=Math.round(performance.now()-start);
                 if(gray&&!m.mono)throw Error('Monochrome detection');
                 if(m.centers.length!==5||!m.sizes.every(n=>n>0))throw Error('Empty zone');
+                if(!gray&&id===13){
+                    const at=(x,y)=>Math.floor(y*w/200)*w+Math.floor(x*w/200);
+                    // Fixed landmarks from the original art, independent of the paint map.
+                    const hull=at(165,62),track=at(101,127);
+                    const scenery=[at(10,12),at(135,27),at(25,153),at(122,175)];
+                    if(m.zones[hull]!==0||m.zones[track]!==2||
+                       scenery.some(p=>m.zones[p]!==255))throw Error('Tank landmark misplaced');
+                    const one=paintList(byId(id)).map(p=>p.hex);
+                    one[0]='#ca191d';
+                    const changed=render(m,one).data;
+                    const same=p=>[0,1,2,3].every(c=>changed[p*4+c]===before[p*4+c]);
+                    if(same(hull)||!same(track)||!scenery.every(same))throw Error('Hull repaint leaked');
+                }
                 const hashes=new Set(),times=[];
                 for(const card of cards){
                     const colors=paintList(card).map(p=>p.hex);
                     const t=performance.now();
                     const {data,slots}=render(m,colors,{tonal:!!studies[card.number].tonal});
                     times.push(performance.now()-t);
+                    if(card.number===id&&data.some((v,k)=>before[k]!==v))throw Error('Source palette drift');
+                    for(let k=0;k<data.length;k+=4){
+                        if(m.zones[k/4]===255 && (data[k]!==before[k]||data[k+1]!==before[k+1]||
+                            data[k+2]!==before[k+2]||data[k+3]!==before[k+3]))throw Error('Background drift');
+                    }
                     if(slots.slice().sort().join()!=='0,1,2,3,4')throw Error('Invalid mapping');
                     let hash=0;
                     for(let i=0;i<data.length;i+=212)hash=Math.imul(hash,31)+data[i]+257*data[i+1]+65537*data[i+2]|0;
@@ -62,7 +80,7 @@ def benchmark(page):
                         ctx.drawImage(mask,0,0,w,w);
                         const pixels=ctx.getImageData(0,0,w,w).data;
                         const votes=[0,0,0,0,0];
-                        for(let k=0;k<m.zones.length;k++)votes[slots[m.zones[k]]]+=pixels[k*4+3];
+                        for(let k=0;k<m.zones.length;k++)if(m.zones[k]!==255)votes[slots[m.zones[k]]]+=pixels[k*4+3];
                         if(votes[i] && votes.indexOf(Math.max(...votes))===i)hits++;
                     }
                 }
@@ -98,11 +116,17 @@ def exercise(browser, url, full):
 
     def pixels():
         page.wait_for_selector(done)
-        return page.locator('canvas').evaluate('c=>c.toDataURL("image/png").slice(0,18000)')
+        return page.locator('canvas').evaluate('c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.reduce((h,v)=>Math.imul(h,31)+v|0,0)')
 
     initial = pixels()
     page.locator('[data-mode=original]').tap()
-    assert pixels() != initial
+    original = pixels()
+    assert original != initial
+    page.locator('.ws-reset').tap()
+    assert page.locator('.ws-picker select').input_value() == '13'
+    assert pixels() == original
+    page.locator('.ws-picker select').select_option('19')
+    assert pixels() == initial
     page.locator('[data-mode=map]').tap()
     assert pixels() != initial
     page.locator('[data-mode=paint]').tap()
@@ -115,12 +139,12 @@ def exercise(browser, url, full):
     assert pixels() != initial
     page.locator('.ws-actions .primary').tap()
     assert pixels() != initial
-    assert page.locator('.ws-picker select').input_value() != '14'
-    page.locator('.ws-picker select').select_option('14')
+    assert page.locator('.ws-picker select').input_value() != '19'
+    page.locator('.ws-picker select').select_option('19')
     assert pixels() == initial
     page.locator('[data-step="1"]').press('Enter')
     page.wait_for_selector(done)
-    assert page.locator('.ws-picker select').input_value() == '15'
+    assert page.locator('.ws-picker select').input_value() == '20'
     page.evaluate("""() => {
         for(const b of document.querySelectorAll('[data-sample]'))b.click();
         for(let i=0;i<8;i++)document.querySelector('.ws-actions .primary').click();

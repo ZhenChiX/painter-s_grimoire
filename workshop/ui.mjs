@@ -1,7 +1,7 @@
 // Deck data, translations, icons and paint references come from the existing reader.
 const samples=[1,3,9,54,50,18,32,73,13,14];
 const modes={original:'originalArt',paint:'repaint',map:'paintMap'};
-let sample=1,palette=14;
+let sample=13,palette=19;
 
 export function mount(root){
  const find=s=>root.querySelector(s);
@@ -22,6 +22,7 @@ export function mount(root){
    <div class="ws-label"><span></span><small></small></div>
    <h1></h1>
    <div class="ws-thumbs">${samples.map(id=>`<button data-sample="${id}"><img src="art/${id}.webp" alt=""></button>`).join('')}</div>
+   <button class="ws-reset"><span></span><i aria-hidden="true"></i></button>
   </div>
   <div class="ws-palette">
    <div class="ws-label"><span></span><small></small></div>
@@ -42,6 +43,7 @@ export function mount(root){
  const all=(sel,fn)=>root.querySelectorAll(sel).forEach(fn);
  function translate(){
   find('.ws-sources span').textContent=t.examples;
+  find('.ws-reset span').textContent=t.originalPalette;
   find('.ws-palette span').textContent=t.palette;
   picker.setAttribute('aria-label',t.palette);
   picker.replaceChildren(...localCards.map(c=>new Option(num(c.number)+' · '+c.title,c.number)));
@@ -54,10 +56,18 @@ export function mount(root){
   find('.primary span').textContent=t.shufflePalette;
   if(point>=0)redraw();else describe();
  }
+ function sourceGuide(){
+  return {sample,colors:paintList(byId(sample)).map(p=>p.hex)};
+ }
+ let mapping=[];
  function describe(selected=focus){
   const card=byId(palette),list=paintList(card);
   const title=byId(sample).title;
   find('h1').textContent=title;
+  const reset=find('.ws-reset');
+  reset.setAttribute('aria-label',t.originalPalette+' · '+title);
+  reset.querySelector('i').style.background='linear-gradient(to right,'+
+   sourceGuide().colors.map((hex,i)=>hex+' '+i*20+'% '+(i+1)*20+'%').join(',')+')';
   find('.ws-sources small').textContent=num(samples.indexOf(sample)+1)+' / '+samples.length;
   find('.ws-palette small').textContent=num(palette)+' / '+cards.length;
   picker.value=palette;
@@ -71,7 +81,15 @@ export function mount(root){
    b.setAttribute('aria-label',list[i].name);
    b.setAttribute('aria-pressed',selected===i);
   });
-  find('.ws-hint').textContent=selected<0?t.probeHint:list[selected].name+' · '+list[selected].code;
+  const material=paintList(byId(sample))[mapping.indexOf(selected)]?.role;
+  find('.ws-hint').textContent=selected<0?t.probeHint:
+   [material,list[selected].name,list[selected].code].filter(Boolean).join(' · ');
+ }
+ function finish(pixels,selected,slots){
+  mapping=slots;
+  if(point>=0&&selected<0)point=-1;
+  describe(selected);
+  show(new ImageData(pixels,source.width,source.height));
  }
  function show(image){
   ctx.putImageData(image,0,0);
@@ -97,9 +115,8 @@ export function mount(root){
     inFlight=true;
     worker.postMessage({colors,options,revision});
    }else{
-    const {data:pixels,selected}=fallback.render(fallback.model,colors,options);
-    if(point>=0)describe(selected);
-    show(new ImageData(pixels,source.width,source.height));
+    const {data:pixels,selected,slots}=fallback.render(fallback.model,colors,options);
+    finish(pixels,selected,slots);
    }
   });
  }
@@ -112,7 +129,7 @@ export function mount(root){
   try{
    const engine=await import('./engine.mjs');
    if(token!==generation)return;
-   fallback={render:engine.render,model:engine.analyze(source.data,source.width,source.height)};
+   fallback={render:engine.render,model:engine.analyze(source.data,source.width,source.height,sourceGuide())};
    ready=true;redraw();
   }catch{if(token===generation)fail()}
  }
@@ -146,10 +163,9 @@ export function mount(root){
     if(data.ready){ready=true;redraw();return}
     inFlight=false;
     if(data.revision!==revision){redraw();return}
-    if(point>=0)describe(data.selected);
-    show(new ImageData(data.pixels,source.width,source.height));
+    finish(data.pixels,data.selected,data.slots);
    };
-   worker.postMessage({source});
+   worker.postMessage({source,guide:sourceGuide()});
   }catch{local(token)}
  }
  function change(id){
@@ -166,6 +182,10 @@ export function mount(root){
   focus=-1;
   if(mode==='original')mode='paint';
   redraw();
+ };
+ find('.ws-reset').onclick=()=>{
+  mode='paint';change(sample);
+  if(matchMedia('(max-width:800px)').matches)window.scrollTo(0,0);
  };
  picker.onchange=()=>change(+picker.value);
  all('[data-step]',b=>b.onclick=()=>change(1+(palette-1+cards.length+Number(b.dataset.step))%cards.length));

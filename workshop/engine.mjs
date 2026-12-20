@@ -1,4 +1,4 @@
-// Independent of card identity, original palette and spotlight data.
+import {guide,material} from './guides.mjs';
 // OKLab coordinates are scaled to roughly byte units throughout.
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
 const linear=Float32Array.from({length:256},(_,n)=>{
@@ -14,11 +14,16 @@ function lab(r,g,b,out,i){
  out[i+1]=255*(1.97799850*l-2.42859221*m+.45059371*s);
  out[i+2]=255*(.02590404*l+.78277177*m-.80867577*s);
 }
-const gamma=x=>255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055);
+const gammaTable=Uint8ClampedArray.from({length:8193},(_,i)=>{
+ const x=i/8192;
+ return 255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055);
+});
+const gamma=x=>gammaTable[Math.round(clamp(x)*8192)];
+const cube=x=>x*x*x;
 function rgb(v,a,b,out,i){
- const l=((v+.39633778*a+.21580376*b)/255)**3;
- const m=((v-.10556135*a-.06385417*b)/255)**3;
- const s=((v-.08948418*a-1.29148555*b)/255)**3;
+ const l=cube((v+.39633778*a+.21580376*b)/255);
+ const m=cube((v-.10556135*a-.06385417*b)/255);
+ const s=cube((v-.08948418*a-1.29148555*b)/255);
  out[i]=gamma(4.07674166*l-3.30771159*m+.23096993*s);
  out[i+1]=gamma(-1.268438*l+2.6097574*m-.3413194*s);
  out[i+2]=gamma(-.00419609*l-.70341861*m+1.7076147*s);
@@ -113,7 +118,52 @@ function components(zones,alpha,w){
  }
  return labels;
 }
-export function analyze(data,w,h){
+// A zone index of 255 means this pixel belongs to the protected scene.
+function prepare(priors,sample,colors,features,model){
+ const {w,h,alpha,input,mono}=model;
+ const centers=colors.map(pigment),sizes=new Uint32Array(5);
+ const means=centers.map(()=>[0,0,0]);
+ const zones=new Uint8Array(w*h).fill(255);
+ const coverage=new Uint8Array(w*h);
+ // Without chroma the sample's hue rules are unreliable. Fit only inside
+ // the outline, pairing its tonal groups with the source paints by value.
+ let tones,order;
+ if(mono){
+  tones=cluster(features,alpha.map((a,p)=>priors[p]?a:0)).sort((a,b)=>a[0]-b[0]);
+  order=centers.map((_,k)=>k).sort((a,b)=>centers[a][0]-centers[b][0]);
+ }
+ for(let p=0;p<zones.length;p++){
+  if(!alpha[p]||!priors[p])continue;
+  const i=p*3;
+  let code;
+  if(mono){
+   let k=0;
+   while(k+1<tones.length&&2*features[i]>tones[k][0]+tones[k+1][0])k++;
+   code=order[k]+1;
+  }else code=material(sample,priors[p],features[i],features[i+1],features[i+2]);
+  if(!code)continue;
+  const k=zones[p]=code-1;
+  sizes[k]++;
+  for(let c=0;c<3;c++)means[k][c]+=input[i+c];
+  coverage[p]=255;
+ }
+ // Taper the change near material boundaries without mixing neighboring inks.
+ const offsets=[-1,1,-w,w];
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const p=y*w+x;
+  if(!coverage[p])continue;
+  let strength=255;
+  for(const d of offsets){
+   if(zones[p+d]!==zones[p])strength-=zones[p+d]===255?63:36;
+   else if(x>1&&x<w-2&&y>1&&y<h-2&&zones[p+2*d]!==zones[p])strength-=16;
+  }
+  coverage[p]=Math.max(0,strength);
+ }
+ means.forEach((mean,k)=>mean.forEach((v,c)=>mean[c]=v/Math.max(1,sizes[k])));
+ return {...model,centers,sizes,means,zones,coverage,labels:components(zones,coverage,w)};
+}
+
+export function analyze(data,w,h,{sample,colors}={}){
  const n=w*h;
  const alpha=new Uint8Array(n),light=new Uint8ClampedArray(n);
  const input=new Float32Array(n*3);
@@ -126,6 +176,9 @@ export function analyze(data,w,h){
   if(alpha[p]){chroma+=Math.hypot(input[i+1],input[i+2]);count++}
  }
  const features=smooth(smooth(input,w,h,1),w,h,3);
+ const mono=chroma/Math.max(1,count)<4;
+ const priors=colors?.length===5&&guide(sample,w,h);
+ if(priors)return prepare(priors,sample,colors,features,{w,h,light,alpha,input,mono,original:data.slice()});
  const centers=cluster(features,alpha);
  const zones=new Uint8Array(n),weights=new Uint8Array(n*centers.length);
  const distances=new Float32Array(centers.length);
@@ -146,7 +199,7 @@ export function analyze(data,w,h){
   for(let k=0;k<centers.length;k++)weights[k*n+p]=Math.round(255*distances[k]/sum);
   if(alpha[p])sizes[a]++;
  }
- return {w,h,light,alpha,zones,labels:components(zones,alpha,w),weights,centers,sizes,mono:chroma/Math.max(1,count)<4};
+ return {w,h,light,alpha,zones,labels:components(zones,alpha,w),weights,centers,sizes,mono};
 }
 
 function pigment(hex){
@@ -157,20 +210,32 @@ function pigment(hex){
 
 // Match the five roles jointly. Favor small, colorful accents and respect
 // light/dark order without requiring all palettes to have the same contrast.
-function assign({centers,sizes},inks,tonal){
+function assign({centers,sizes,means},inks,tonal){
  const luminosity=colors=>colors.map(c=>c[0]);
  const order=colors=>luminosity(colors).map((v,i,arr)=>arr.filter(x=>x<v).length);
  const sourceRank=order(centers),targetRank=order(inks);
  const sat=c=>Math.hypot(c[1],c[2]);
  const peak=Math.max(1,...sizes);
+ // Match identical paints before optimizing substitutions. Same-position
+ // matches take precedence when a palette contains the same color twice.
+ const pinned=centers.map(()=>-1);
+ if(means){
+  const equal=(k,j)=>centers[k].every((v,i)=>v===inks[j][i]);
+  centers.forEach((_,k)=>{if(equal(k,k))pinned[k]=k});
+  centers.forEach((_,k)=>{
+   if(pinned[k]<0)pinned[k]=inks.findIndex((_,j)=>!pinned.includes(j)&&equal(k,j));
+  });
+ }
  const costs=centers.map((c,k)=>inks.map((ink,j)=>{
+  if(pinned[k]>=0)return pinned[k]===j?0:Infinity;
   const accent=(sat(c)/40+.18*(1-sizes[k]/peak));
   const rank=centers.length===1 ? 2 : 4*sourceRank[k]/(centers.length-1);
   // Similar hues should stay together when a destination palette contains
   // a close relative. Low-chroma source colors have little hue evidence.
   const agreement=(ink[1]*c[1]+ink[2]*c[2])/Math.max(1,sat(c)*sat(ink));
   const hueCost=(1-agreement)*Math.min(1,sat(c)/14,sat(ink)/14);
-  return (rank-targetRank[j])**2*(tonal?100:.55)+3*hueCost+
+  const roleCost=means&&j!==k?(k===0?6:1):0;
+  return roleCost+(rank-targetRank[j])**2*(tonal?100:.55)+3*hueCost+
    ((ink[0]-c[0])/70)**2+8*(accent-sat(ink)/40)**2+((c[1]-ink[1])**2+(c[2]-ink[2])**2)/1300;
  }));
  let best=Infinity,result;
@@ -198,21 +263,47 @@ function ramp(c,ink){
  return table;
 }
 
+// Preserve local texture and lighting by adding a shift to the original
+// pixel. For large moves, anchor chroma to observed paint on the artwork:
+// the listed bottle color may differ substantially from that illustration.
+function shifts(model,inks,slots){
+ return model.centers.map((c,k)=>{
+  const t=inks[slots[k]],avg=model.means[k];
+  const amount=clamp(Math.hypot(t[0]-c[0],t[1]-c[1],t[2]-c[2])/32);
+  if(!amount)return null;
+  const a=t[1]-c[1]+amount*(c[1]-avg[1]);
+  const b=t[2]-c[2]+amount*(c[2]-avg[2]);
+  return [clamp((t[0]-c[0])*.40,-48,48),a,b];
+ });
+}
+
 export function render(model,hexes,{mode='paint',focus=-1,point=-1,tonal=false}={}){
  const {light,alpha,zones,weights,centers,w,h}=model;
  const inks=hexes.map(pigment);
  const slots=assign(model,inks,tonal||model.mono);
- const ramps=centers.map((c,i)=>ramp(c,inks[slots[i]]));
+ const changes=model.means&&shifts(model,inks,slots);
+ const ramps=!changes&&centers.map((c,i)=>ramp(c,inks[slots[i]]));
  const flat=hexes.map(hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
- const data=new Uint8ClampedArray(w*h*4);
+ const data=model.original?model.original.slice():new Uint8ClampedArray(w*h*4);
+ if(changes&&mode==='paint'&&focus<0&&point<0&&changes.every(d=>!d))return {data,slots,selected:-1};
+ if(!model.labels[point])point=-1;
  for(let p=0;p<light.length;p++){
   const i=4*p,l=light[p],a=zones[p],slot=slots[a];
   data[i+3]=alpha[p];
   if(mode==='gray'||(focus>=0&&slot!==focus)||(point>=0&&model.labels[p]!==model.labels[point])){
    const value=mode==='gray'?l:l*.32;
    data[i]=data[i+1]=data[i+2]=value;
+  }else if(a===255){
+   if(mode==='map')data[i]=data[i+1]=data[i+2]=l*.32;
   }else if(mode==='map'){
    data[i]=flat[slot][0];data[i+1]=flat[slot][1];data[i+2]=flat[slot][2];
+  }else if(changes){
+   const d=changes[a];
+   if(!d)continue;
+   const j=p*3,lab=model.input,level=lab[j],coverage=model.coverage[p]/255;
+   const v=level+d[0]*Math.min(1,level/95,(255-level)/95)*coverage;
+   const fade=coverage*.76*clamp(Math.min(v/130,(255-v)/111));
+   rgb(v,lab[j+1]+d[1]*fade,lab[j+2]+d[2]*fade,data,i);
   }else{
    let r=0,g=0,b=0;
    for(let k=0;k<ramps.length;k++){

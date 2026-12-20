@@ -1,7 +1,8 @@
 const messages = {
   "en": {
     "workshop": "Workshop",
-    "examples": "Sample artwork",
+    "examples": "Hand-mapped samples",
+    "originalPalette": "Original palette",
     "palette": "Palette",
     "probeHint": "Tap the image for one area or a swatch for all",
     "originalArt": "Original",
@@ -136,7 +137,8 @@ const messages = {
   },
   "es": {
     "workshop": "Taller",
-    "examples": "Ilustración de prueba",
+    "examples": "Ejemplos con zonas marcadas a mano",
+    "originalPalette": "Paleta original",
     "palette": "Paleta",
     "probeHint": "Toca la imagen para ver una zona o un color para verlas todas",
     "originalArt": "Original",
@@ -271,7 +273,8 @@ const messages = {
   },
   "de": {
     "workshop": "Werkstatt",
-    "examples": "Beispielmotiv",
+    "examples": "Motive mit manuell markierten Flächen",
+    "originalPalette": "Originalpalette",
     "palette": "Palette",
     "probeHint": "Bild antippen für eine Fläche, Farbe für alle",
     "originalArt": "Original",
@@ -406,7 +409,8 @@ const messages = {
   },
   "fr": {
     "workshop": "Atelier",
-    "examples": "Illustration test",
+    "examples": "Exemples avec zones tracées à la main",
+    "originalPalette": "Palette d’origine",
     "palette": "Palette",
     "probeHint": "Touche une zone ou une couleur pour voir toutes ses zones",
     "originalArt": "Original",
@@ -541,7 +545,8 @@ const messages = {
   },
   "it": {
     "workshop": "Atelier",
-    "examples": "Immagine di prova",
+    "examples": "Esempi con aree tracciate a mano",
+    "originalPalette": "Tavolozza originale",
     "palette": "Tavolozza",
     "probeHint": "Tocca l’immagine per una zona o il colore per tutte",
     "originalArt": "Originale",
@@ -676,7 +681,8 @@ const messages = {
   },
   "pl": {
     "workshop": "Pracownia",
-    "examples": "Przykładowa ilustracja",
+    "examples": "Przykłady z ręcznie wyznaczonymi obszarami",
+    "originalPalette": "Oryginalna paleta",
     "palette": "Paleta",
     "probeHint": "Dotknij obrazu, by zobaczyć obszar, lub koloru, by zobaczyć wszystkie",
     "originalArt": "Oryginał",
@@ -811,7 +817,8 @@ const messages = {
   },
   "ko": {
     "workshop": "작업실",
-    "examples": "샘플 그림",
+    "examples": "영역을 직접 지정한 예시",
+    "originalPalette": "원본 팔레트",
     "palette": "팔레트",
     "probeHint": "그림을 누르면 한 영역, 색을 누르면 해당 색의 모든 영역이 표시됩니다",
     "originalArt": "원본",
@@ -946,7 +953,8 @@ const messages = {
   },
   "ja": {
     "workshop": "工房",
-    "examples": "サンプル画像",
+    "examples": "手作業で塗り分けた作例",
+    "originalPalette": "元の配色",
     "palette": "パレット",
     "probeHint": "絵をタップで一部分、色をタップで同じ色の全範囲を表示",
     "originalArt": "元の絵",
@@ -1081,7 +1089,8 @@ const messages = {
   },
   "zh-Hant": {
     "workshop": "工作坊",
-    "examples": "範例圖",
+    "examples": "手動劃分區域的範例",
+    "originalPalette": "原始配色",
     "palette": "配色",
     "probeHint": "點選圖片看單一區域，點色塊看所有同色區域",
     "originalArt": "原圖",
@@ -1216,7 +1225,8 @@ const messages = {
   },
   "zh-Hans": {
     "workshop": "工作坊",
-    "examples": "示例图",
+    "examples": "手动划分区域的示例",
+    "originalPalette": "原始配色",
     "palette": "配色",
     "probeHint": "点按图片查看单个区域，点按色块查看所有同色区域",
     "originalArt": "原图",
